@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>A Christmas Santa</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #ask { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: #21335f; }
+  #ask[hidden] { display: none; }
+  #ask.over { background: #2d4785; }
+  h1 { margin: 0; font-size: 28px; }
+  p { margin: 0; max-width: 34em; }
+  label { background: #b5201f; border-radius: 8px; padding: 12px 24px; font-weight: 600; cursor: pointer; }
+  label:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #error { color: #ffd2d2; min-height: 1.5em; }
+  .small { font-size: 14px; opacity: .8; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" hidden></canvas>
+<main id="ask" hidden>
+  <h1>A Christmas Santa</h1>
+  <p>Choose the original game's .ipa file (version 1.1.1), or drop it here.</p>
+  <label><input id="file" type="file">Choose file</label>
+  <p id="error" role="alert"></p>
+  <p class="small">The file stays in this browser and is not uploaded. You only do this once.</p>
+</main>
+<script type="module">
+import init, { start, check } from "./santa.js";
+
+const ask = document.getElementById("ask"), error = document.getElementById("error"), canvas = document.getElementById("game");
+window.santaFailed = message => { canvas.hidden = true; ask.hidden = false; error.textContent = message; };
+
+// the original's file is kept in the browser's own database
+const database = () => new Promise((resolve, reject) => {
+  const open = indexedDB.open("a-christmas-santa", 1);
+  open.onupgradeneeded = () => open.result.createObjectStore("files");
+  open.onsuccess = () => resolve(open.result);
+  open.onerror = () => reject(open.error);
+});
+const request = async (mode, action) => {
+  const store = (await database()).transaction("files", mode).objectStore("files");
+  return new Promise((resolve, reject) => {
+    const r = action(store);
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+};
+
+function play(bytes) {
+  ask.hidden = true;
+  canvas.hidden = false;
+  canvas.focus();
+  start(bytes);
+}
+
+async function choose(file) {
+  if (!file) return;
+  error.textContent = "";
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const problem = check(bytes);
+  if (problem) { error.textContent = problem; return; }
+  try { await request("readwrite", s => s.put(bytes, "game.ipa")); } catch (e) { console.warn("not kept for next time", e); }
+  play(bytes);
+}
+
+document.getElementById("file").onchange = e => choose(e.target.files[0]);
+addEventListener("dragover", e => { e.preventDefault(); ask.classList.add("over"); });
+addEventListener("dragleave", () => ask.classList.remove("over"));
+addEventListener("drop", e => { e.preventDefault(); ask.classList.remove("over"); if (!ask.hidden) choose(e.dataTransfer.files[0]); });
+
+try {
+  await init();
+  let kept;
+  try { kept = await request("readonly", s => s.get("game.ipa")); } catch (e) { console.warn(e); }
+  if (kept && !check(kept)) play(kept); else ask.hidden = false;
+} catch (e) {
+  window.santaFailed("The game could not be loaded: " + e);
+}
+</script>
+</body>
+</html>

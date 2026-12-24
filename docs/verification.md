@@ -26,6 +26,11 @@ still missing, use `-k <name> --missed`.
 This rule is there for a reason: at a 95% limit, a deliberately wrong achievement number in a rare branch went unnoticed.
 When adding harness features, plant a few mistakes and check that they are caught.
 
+## The enhanced build
+
+`tests/differential/vectors.py` runs the original's flight code on generated inputs and records the variables before and after
+in `enhanced/tests/physics.tsv`. The Rust simulation must turn each "before" into the same "after".
+
 ## Limits
 
 - What a method does with a reply is only as varied as the replies: a fake object is always non-nil.

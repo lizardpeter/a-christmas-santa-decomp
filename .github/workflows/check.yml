@@ -42,3 +42,62 @@ jobs:
           python3 tools/status.py >/dev/null
           python3 tools/graph/sync.py >/dev/null
           git diff --exit-code --stat || { echo "::error::generated files are stale: run the tools in this step"; exit 1; }
+
+  # The Rust port: tests, and builds for the browser and for Windows. The builds hold nothing of the original game.
+  enhanced:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libasound2-dev libudev-dev >/dev/null
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: enhanced
+      - uses: actions/cache@v4
+        with:
+          path: .work/originals
+          key: originals-${{ hashFiles('target.toml') }}
+      - run: python3 tools/fetch_originals.py iOS_1_1_1 .work/originals
+      - run: cargo fmt --check
+        working-directory: enhanced
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: enhanced
+      - run: cargo test
+        working-directory: enhanced
+      - name: Browser version
+        working-directory: enhanced
+        run: |
+          version=$(grep -A1 'name = "wasm-bindgen"' Cargo.lock | grep version | cut -d'"' -f2)
+          curl -sSfL "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/$version/wasm-bindgen-$version-x86_64-unknown-linux-musl.tar.gz" | tar xz -C /tmp
+          PATH="/tmp/wasm-bindgen-$version-x86_64-unknown-linux-musl:$PATH" ./build-web.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a-christmas-santa-web
+          path: enhanced/dist
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: enhanced
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: enhanced
+      - run: cargo test --release
+      - run: cargo build --release
+      - name: It starts
+        run: |
+          mkdir run && cp target/release/A-Christmas-Santa.exe run/
+          RUST_LOG=info ./run/A-Christmas-Santa.exe 2> log.txt & pid=$!
+          sleep 15; cat log.txt; kill -0 $pid; kill $pid
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a-christmas-santa-windows
+          path: |
+            enhanced/run/A-Christmas-Santa.exe
+            enhanced/assets/VarelaRound-OFL.txt
