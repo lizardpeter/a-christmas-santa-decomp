@@ -298,13 +298,11 @@ void OFFacebookExtendedCredentialController::session_didLogin_
 {
   ID IVar1;
   ID self_00;
-  char *in_r3;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
   
   ::OFFacebookAccountController::setFbuid_
-            ((OFFacebookAccountController *)self,(OFFacebookAccountController *)"setFbuid:",in_r3,
-             CONCAT44(unaff_r5,unaff_r4));
+            ((OFFacebookAccountController *)self,"setFbuid:",CONCAT44(unaff_r5,unaff_r4));
   ::OFFacebookAccountController::setFbSession_
             ((OFFacebookAccountController *)self,"setFbSession:",a1);
   IVar1 = _objc_msgSend((ID)&objc::class_t::OFImageLoader,"loadImage:",

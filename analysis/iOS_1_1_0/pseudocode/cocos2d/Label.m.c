@@ -19,20 +19,17 @@ void * Label::init(Label *self,char *_cmd)
 
 /* Function Stack Size: 0x20 bytes */
 
-void * __thiscall
-Label::labelWithString_dimensions_alignment_fontName_fontSize_
-          (Label *this,void *self,char *_cmd,void *a1,float a2_0,float a2_1,int a3,void *a4,float a5
-          )
+void * Label::labelWithString_dimensions_alignment_fontName_fontSize_
+                 (void *self,char *_cmd,void *a1,float a2_0,float a2_1,int a3,void *a4,float a5)
 
 {
-  Label *this_00;
+  Label *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (Label *)_objc_msgSend((ID)this,"alloc");
+  self_00 = (Label *)_objc_msgSend((ID)self,"alloc");
   pvVar1 = initWithString_dimensions_alignment_fontName_fontSize_
-                     (this_00,(Label *)"initWithString:dimensions:alignment:fontName:fontSize:",_cmd
-                      ,a1,a2_0,a2_1,a3,a4,unaff_r4);
+                     (self_00,"initWithString:dimensions:alignment:fontName:fontSize:",a1,a2_0,a2_1,
+                      a3,a4,a5);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -59,10 +56,8 @@ void * Label::labelWithString_fontName_fontSize_(void *self,char *_cmd,void *a1,
 
 /* Function Stack Size: 0x20 bytes */
 
-void * __thiscall
-Label::initWithString_dimensions_alignment_fontName_fontSize_
-          (Label *this,Label *self,char *_cmd,void *a1,float a2_0,float a2_1,int a3,void *a4,
-          float a5)
+void * Label::initWithString_dimensions_alignment_fontName_fontSize_
+                 (Label *self,char *_cmd,void *a1,float a2_0,float a2_1,int a3,void *a4,float a5)
 
 {
   void *self_00;
@@ -70,16 +65,16 @@ Label::initWithString_dimensions_alignment_fontName_fontSize_
   objc_super local_1c;
   
   local_1c.super_class = &objc::class_t::Label;
-  local_1c.receiver = (ID)this;
+  local_1c.receiver = (ID)self;
   self_00 = (void *)_objc_msgSendSuper2(&local_1c,"init");
   if (self_00 != (void *)0x0) {
-    *(void **)((int)self_00 + 0xa8) = a1;
-    *(float *)((int)self_00 + 0xac) = a2_0;
-    *(float *)((int)self_00 + 0xb0) = a2_1;
-    IVar1 = _objc_msgSend(a3,"retain");
+    *(float *)((int)self_00 + 0xa8) = a2_0;
+    *(float *)((int)self_00 + 0xac) = a2_1;
+    *(int *)((int)self_00 + 0xb0) = a3;
+    IVar1 = _objc_msgSend((ID)a4,"retain");
     *(ID *)((int)self_00 + 0xb4) = IVar1;
-    *(void **)((int)self_00 + 0xb8) = a4;
-    _objc_msgSend((ID)self_00,"setString:",_cmd);
+    *(float *)((int)self_00 + 0xb8) = a5;
+    _objc_msgSend((ID)self_00,"setString:",a1);
   }
   return self_00;
 }

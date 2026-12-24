@@ -4,18 +4,14 @@
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-GridAction::actionWithSize_duration_
-          (GridAction *this,void *self,char *_cmd,int a1_0,int a1_1,float a2)
+void * GridAction::actionWithSize_duration_(void *self,char *_cmd,int a1_0,int a1_1,float a2)
 
 {
-  GridAction *this_00;
+  GridAction *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (GridAction *)_objc_msgSend((ID)this,"alloc");
-  pvVar1 = initWithSize_duration_
-                     (this_00,(GridAction *)"initWithSize:duration:",_cmd,a1_0,a1_1,unaff_r4);
+  self_00 = (GridAction *)_objc_msgSend((ID)self,"alloc");
+  pvVar1 = initWithSize_duration_(self_00,"initWithSize:duration:",a1_0,a1_1,a2);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -25,20 +21,18 @@ GridAction::actionWithSize_duration_
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-GridAction::initWithSize_duration_
-          (GridAction *this,GridAction *self,char *_cmd,int a1_0,int a1_1,float a2)
+void * GridAction::initWithSize_duration_(GridAction *self,char *_cmd,int a1_0,int a1_1,float a2)
 
 {
   void *pvVar1;
   objc_super local_18;
   
   local_18.super_class = &objc::class_t::GridAction;
-  local_18.receiver = (ID)this;
-  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithDuration:",a1_1);
+  local_18.receiver = (ID)self;
+  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithDuration:",a2);
   if (pvVar1 != (void *)0x0) {
-    *(char **)((int)pvVar1 + 0x18) = _cmd;
-    *(int *)((int)pvVar1 + 0x1c) = a1_0;
+    *(int *)((int)pvVar1 + 0x18) = a1_0;
+    *(int *)((int)pvVar1 + 0x1c) = a1_1;
   }
   return pvVar1;
 }
@@ -163,12 +157,11 @@ void GridAction::gridSize(_ccGridSize_conflict *ret,GridAction *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-GridAction::setGridSize_(GridAction *this,GridAction *self,char *_cmd,int a1_0,int a1_1)
+void GridAction::setGridSize_(GridAction *self,char *_cmd,int a1_0,int a1_1)
 
 {
-  *(char **)(this + 0x18) = _cmd;
-  *(int *)(this + 0x1c) = a1_0;
+  (self->gridSize).x = a1_0;
+  (self->gridSize).y = a1_1;
   return;
 }
 
@@ -192,22 +185,20 @@ void * Grid3DAction::grid(Grid3DAction *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-Grid3DAction::vertex_
-          (Grid3DAction *this,_ccVertex3F_conflict *ret,Grid3DAction *self,char *_cmd,int a1_0,
-          int a1_1)
+void Grid3DAction::vertex_
+               (_ccVertex3F_conflict *ret,Grid3DAction *self,char *_cmd,int a1_0,int a1_1)
 
 {
   ID self_00;
-  undefined4 local_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
+  float local_28;
+  float fStack_24;
+  float fStack_20;
   
-  self_00 = _objc_msgSend((ID)ret->field1_0x4,"grid");
-  _objc_msgSend_stret((undefined *)&local_28,self_00,"vertex:",_cmd,a1_0);
-  *(undefined4 *)this = local_28;
-  *(undefined4 *)(this + 4) = uStack_24;
-  *(undefined4 *)(this + 8) = uStack_20;
+  self_00 = _objc_msgSend((ID)self->target,"grid");
+  _objc_msgSend_stret((undefined *)&local_28,self_00,"vertex:",a1_0,a1_1);
+  ret->field0_0x0 = local_28;
+  ret->field1_0x4 = fStack_24;
+  ret->field2_0x8 = fStack_20;
   return;
 }
 
@@ -216,22 +207,20 @@ Grid3DAction::vertex_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-Grid3DAction::originalVertex_
-          (Grid3DAction *this,_ccVertex3F_conflict *ret,Grid3DAction *self,char *_cmd,int a1_0,
-          int a1_1)
+void Grid3DAction::originalVertex_
+               (_ccVertex3F_conflict *ret,Grid3DAction *self,char *_cmd,int a1_0,int a1_1)
 
 {
   ID self_00;
-  undefined4 local_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
+  float local_28;
+  float fStack_24;
+  float fStack_20;
   
-  self_00 = _objc_msgSend((ID)ret->field1_0x4,"grid");
-  _objc_msgSend_stret((undefined *)&local_28,self_00,"originalVertex:",_cmd,a1_0);
-  *(undefined4 *)this = local_28;
-  *(undefined4 *)(this + 4) = uStack_24;
-  *(undefined4 *)(this + 8) = uStack_20;
+  self_00 = _objc_msgSend((ID)self->target,"grid");
+  _objc_msgSend_stret((undefined *)&local_28,self_00,"originalVertex:",a1_0,a1_1);
+  ret->field0_0x0 = local_28;
+  ret->field1_0x4 = fStack_24;
+  ret->field2_0x8 = fStack_20;
   return;
 }
 
@@ -271,40 +260,37 @@ void * TiledGrid3DAction::grid(TiledGrid3DAction *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-TiledGrid3DAction::tile_
-          (TiledGrid3DAction *this,_ccQuad3 *ret,TiledGrid3DAction *self,char *_cmd,int a1_0,
-          int a1_1)
+void TiledGrid3DAction::tile_(_ccQuad3 *ret,TiledGrid3DAction *self,char *_cmd,int a1_0,int a1_1)
 
 {
   ID self_00;
-  undefined4 local_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 local_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 local_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
+  float local_4c;
+  float fStack_48;
+  float fStack_44;
+  float fStack_40;
+  float local_3c;
+  float fStack_38;
+  float fStack_34;
+  float fStack_30;
+  float local_2c;
+  float fStack_28;
+  float fStack_24;
+  float fStack_20;
   
-  self_00 = _objc_msgSend((ID)(ret->field0_0x0).field1_0x4,"grid");
-  _objc_msgSend_stret((undefined *)&local_4c,self_00,"tile:",_cmd,a1_0);
-  *(undefined4 *)this = local_4c;
-  *(undefined4 *)(this + 4) = uStack_48;
-  *(undefined4 *)(this + 8) = uStack_44;
-  *(undefined4 *)(this + 0xc) = uStack_40;
-  *(undefined4 *)(this + 0x10) = local_3c;
-  *(undefined4 *)(this + 0x14) = uStack_38;
-  *(undefined4 *)(this + 0x18) = uStack_34;
-  *(undefined4 *)(this + 0x1c) = uStack_30;
-  *(undefined4 *)(this + 0x20) = local_2c;
-  *(undefined4 *)(this + 0x24) = uStack_28;
-  *(undefined4 *)(this + 0x28) = uStack_24;
-  *(undefined4 *)(this + 0x2c) = uStack_20;
+  self_00 = _objc_msgSend((ID)self->target,"grid");
+  _objc_msgSend_stret((undefined *)&local_4c,self_00,"tile:",a1_0,a1_1);
+  (ret->field0_0x0).field0_0x0 = local_4c;
+  (ret->field0_0x0).field1_0x4 = fStack_48;
+  (ret->field0_0x0).field2_0x8 = fStack_44;
+  (ret->field1_0xc).field0_0x0 = fStack_40;
+  (ret->field1_0xc).field1_0x4 = local_3c;
+  (ret->field1_0xc).field2_0x8 = fStack_38;
+  (ret->field2_0x18).field0_0x0 = fStack_34;
+  (ret->field2_0x18).field1_0x4 = fStack_30;
+  (ret->field2_0x18).field2_0x8 = local_2c;
+  (ret->field3_0x24).field0_0x0 = fStack_28;
+  (ret->field3_0x24).field1_0x4 = fStack_24;
+  (ret->field3_0x24).field2_0x8 = fStack_20;
   return;
 }
 
@@ -313,40 +299,38 @@ TiledGrid3DAction::tile_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-TiledGrid3DAction::originalTile_
-          (TiledGrid3DAction *this,_ccQuad3 *ret,TiledGrid3DAction *self,char *_cmd,int a1_0,
-          int a1_1)
+void TiledGrid3DAction::originalTile_
+               (_ccQuad3 *ret,TiledGrid3DAction *self,char *_cmd,int a1_0,int a1_1)
 
 {
   ID self_00;
-  undefined4 local_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 local_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 local_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
+  float local_4c;
+  float fStack_48;
+  float fStack_44;
+  float fStack_40;
+  float local_3c;
+  float fStack_38;
+  float fStack_34;
+  float fStack_30;
+  float local_2c;
+  float fStack_28;
+  float fStack_24;
+  float fStack_20;
   
-  self_00 = _objc_msgSend((ID)(ret->field0_0x0).field1_0x4,"grid");
-  _objc_msgSend_stret((undefined *)&local_4c,self_00,"originalTile:",_cmd,a1_0);
-  *(undefined4 *)this = local_4c;
-  *(undefined4 *)(this + 4) = uStack_48;
-  *(undefined4 *)(this + 8) = uStack_44;
-  *(undefined4 *)(this + 0xc) = uStack_40;
-  *(undefined4 *)(this + 0x10) = local_3c;
-  *(undefined4 *)(this + 0x14) = uStack_38;
-  *(undefined4 *)(this + 0x18) = uStack_34;
-  *(undefined4 *)(this + 0x1c) = uStack_30;
-  *(undefined4 *)(this + 0x20) = local_2c;
-  *(undefined4 *)(this + 0x24) = uStack_28;
-  *(undefined4 *)(this + 0x28) = uStack_24;
-  *(undefined4 *)(this + 0x2c) = uStack_20;
+  self_00 = _objc_msgSend((ID)self->target,"grid");
+  _objc_msgSend_stret((undefined *)&local_4c,self_00,"originalTile:",a1_0,a1_1);
+  (ret->field0_0x0).field0_0x0 = local_4c;
+  (ret->field0_0x0).field1_0x4 = fStack_48;
+  (ret->field0_0x0).field2_0x8 = fStack_44;
+  (ret->field1_0xc).field0_0x0 = fStack_40;
+  (ret->field1_0xc).field1_0x4 = local_3c;
+  (ret->field1_0xc).field2_0x8 = fStack_38;
+  (ret->field2_0x18).field0_0x0 = fStack_34;
+  (ret->field2_0x18).field1_0x4 = fStack_30;
+  (ret->field2_0x18).field2_0x8 = local_2c;
+  (ret->field3_0x24).field0_0x0 = fStack_28;
+  (ret->field3_0x24).field1_0x4 = fStack_24;
+  (ret->field3_0x24).field2_0x8 = fStack_20;
   return;
 }
 

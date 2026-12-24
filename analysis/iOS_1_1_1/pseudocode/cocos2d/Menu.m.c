@@ -19,16 +19,15 @@ void * Menu::init(Menu *self,char *_cmd)
 
 /* Function Stack Size: 0xc bytes */
 
-void * __thiscall Menu::menuWithItems_(Menu *this,void *self,char *_cmd,void *a1)
+void * Menu::menuWithItems_(void *self,char *_cmd,void *a1)
 
 {
   Menu *self_00;
   void *pvVar1;
-  void *pvStack_4;
+  undefined1 auStack_4 [4];
   
-  pvStack_4 = a1;
-  self_00 = (Menu *)_objc_msgSend((ID)this,"alloc");
-  pvVar1 = initWithItems_vaList_(self_00,"initWithItems:vaList:",_cmd,&pvStack_4);
+  self_00 = (Menu *)_objc_msgSend((ID)self,"alloc");
+  pvVar1 = initWithItems_vaList_(self_00,"initWithItems:vaList:",a1,auStack_4);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -230,13 +229,12 @@ void Menu::alignItemsHorizontally(Menu *self,char *_cmd)
 
 /* Function Stack Size: 0xc bytes */
 
-void __thiscall Menu::alignItemsInColumns_(Menu *this,Menu *self,char *_cmd,void *a1)
+void Menu::alignItemsInColumns_(Menu *self,char *_cmd,void *a1)
 
 {
-  void *pvStack_4;
+  undefined1 auStack_4 [4];
   
-  pvStack_4 = a1;
-  alignItemsInColumns_vaList_((Menu *)this,"alignItemsInColumns:vaList:",_cmd,&pvStack_4);
+  alignItemsInColumns_vaList_(self,"alignItemsInColumns:vaList:",a1,auStack_4);
   return;
 }
 
@@ -245,13 +243,12 @@ void __thiscall Menu::alignItemsInColumns_(Menu *this,Menu *self,char *_cmd,void
 
 /* Function Stack Size: 0xc bytes */
 
-void __thiscall Menu::alignItemsInRows_(Menu *this,Menu *self,char *_cmd,void *a1)
+void Menu::alignItemsInRows_(Menu *self,char *_cmd,void *a1)
 
 {
-  void *pvStack_4;
+  undefined1 auStack_4 [4];
   
-  pvStack_4 = a1;
-  alignItemsInRows_vaList_((Menu *)this,"alignItemsInRows:vaList:",_cmd,&pvStack_4);
+  alignItemsInRows_vaList_(self,"alignItemsInRows:vaList:",a1,auStack_4);
   return;
 }
 

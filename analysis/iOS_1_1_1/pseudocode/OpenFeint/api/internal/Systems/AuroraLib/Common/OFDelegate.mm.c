@@ -28,20 +28,19 @@ void _GLOBAL__I__ZN10OFDelegateC2Ev(void)
 
 /* Function Stack Size: 0x24 bytes */
 
-void * __thiscall
-OFDeferredThreadedCallback::
-deferredThreadedCallbackWith_selector_paramOne_paramTwo_onThread_withDelay_
-          (OFDeferredThreadedCallback *this,void *self,char *_cmd,void *a1,char *a2,void *a3,
-          void *a4,void *a5,double a6)
+void * OFDeferredThreadedCallback::
+       deferredThreadedCallbackWith_selector_paramOne_paramTwo_onThread_withDelay_
+                 (void *self,char *_cmd,void *a1,char *a2,void *a3,void *a4,void *a5,double a6)
 
 {
   ID IVar1;
   void *pvVar2;
+  undefined4 in_stack_0000000c;
   
   IVar1 = _objc_msgSend((ID)&objc::class_t::OFDeferredThreadedCallback,"alloc");
   IVar1 = _objc_msgSend(IVar1,
-                        "initThreadedCallbackWith:selector:paramOne:paramTwo:onThread:withDelay:",
-                        _cmd,a1,a2,a3,a4,a5,a6._0_4_);
+                        "initThreadedCallbackWith:selector:paramOne:paramTwo:onThread:withDelay:",a1
+                        ,a2,a3,a4,a5,in_stack_0000000c,a6._0_4_);
   pvVar2 = (void *)_objc_msgSend(IVar1,"autorelease");
   return pvVar2;
 }

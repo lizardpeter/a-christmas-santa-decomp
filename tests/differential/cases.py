@@ -1,4 +1,5 @@
 """Input ranges that steer branches random values rarely reach. Everything else is generated from the original's types."""
+from harness import f32
 
 
 def near(*values, spread=3.0):
@@ -9,9 +10,26 @@ def near(*values, spread=3.0):
     return pick
 
 
-# saved data shared by all scenes: symbol -> number of 32-bit words, filled from SAVED_VALUES
-SAVED = {"_gGameSaveData": 22, "_gNewGameSaveData": 4}
-SAVED_VALUES = (0, 0, 1, 1, 2, 3, 4, 5, 6)
+def digits(rng):
+    """A whole number of up to seven digits, each length equally likely."""
+    return rng.randint(0, 10 ** rng.randint(1, 7))
+
+
+FLAG, STAGE, LEVEL = (0, 1), (0, 1, 2, 3, 4, 5, 6), tuple(range(12))
+BEST = near(0, 7, 15, 55, 100, 150, 200, 300, 1000, 1500, 2000)
+# globals every method may read, one entry per 32-bit word
+SAVED = {
+    "_gGameSaveData": [digits, (0, 1, 1, 2, 9, 10, 45, 46, 98, 99, 100, 150), FLAG, *[STAGE] * 5, *[LEVEL] * 7,
+                       *[BEST] * 5, digits, (0, 99)],
+    "_gNewGameSaveData": [STAGE] * 4,
+    "_gOptionSave": [FLAG, FLAG],
+    "__appState": [(0, 1, 2)],
+    "_gbBestScore": [FLAG],
+    "_am": [(0x30000710,)],
+    "_soundEngine": [(0x30000810,)],
+}
+# answers to messages whose reply steers a branch; otherwise a value of the declared type
+REPLIES = {"sharedManagerState": (0, 1, 2), "asynchLoadProgress": tuple(f32(x) for x in (0.0, 0.5, 1.0, 1.5))}
 
 # selector -> {instance variable: list of values, or a function of the random generator}
 VARIABLES = {
@@ -29,4 +47,9 @@ VARIABLES = {
         "fRoketRemainingOil": (0.0, 5.0, -1.0),
     },
     "ControlAcceleration": {"fControlPower": near(0, 2, 10)},
+}
+
+# original instructions no input can reach, per method: how many, and why. Counted as covered.
+UNREACHABLE = {
+    "OptionSFX:": (1, "the option is read again right after playSound:, which never changes it"),
 }

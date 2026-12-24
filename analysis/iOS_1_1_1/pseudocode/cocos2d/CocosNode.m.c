@@ -46,14 +46,13 @@ void CocosNode::setScaleY_(CocosNode *self,char *_cmd,float a1)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-CocosNode::setPosition_(CocosNode *this,CocosNode *self,char *_cmd,float a1_0,float a1_1)
+void CocosNode::setPosition_(CocosNode *self,char *_cmd,float a1_0,float a1_1)
 
 {
-  *(char **)(this + 0x10) = _cmd;
-  *(float *)(this + 0x14) = a1_0;
-  this[0x65] = (CocosNode)0x1;
-  this[100] = (CocosNode)0x1;
+  (self->position_).x = a1_0;
+  (self->position_).y = a1_1;
+  self->isInverseDirty_ = '\x01';
+  self->isTransformDirty_ = '\x01';
   return;
 }
 
@@ -62,14 +61,13 @@ CocosNode::setPosition_(CocosNode *this,CocosNode *self,char *_cmd,float a1_0,fl
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-CocosNode::setTransformAnchor_(CocosNode *this,CocosNode *self,char *_cmd,float a1_0,float a1_1)
+void CocosNode::setTransformAnchor_(CocosNode *self,char *_cmd,float a1_0,float a1_1)
 
 {
-  *(char **)(this + 0x1c) = _cmd;
-  *(float *)(this + 0x20) = a1_0;
-  this[0x65] = (CocosNode)0x1;
-  this[100] = (CocosNode)0x1;
+  (self->transformAnchor_).x = a1_0;
+  (self->transformAnchor_).y = a1_1;
+  self->isInverseDirty_ = '\x01';
+  self->isTransformDirty_ = '\x01';
   return;
 }
 
@@ -92,20 +90,16 @@ void CocosNode::setRelativeAnchorPoint_(CocosNode *self,char *_cmd,char a1)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-CocosNode::setAnchorPoint_(CocosNode *this,CocosNode *self,char *_cmd,float a1_0,float a1_1)
+void CocosNode::setAnchorPoint_(CocosNode *self,char *_cmd,float a1_0,float a1_1)
 
 {
-  float unaff_r4;
-  
-  if (((float)_cmd == *(float *)(this + 0x24)) && (*(float *)(this + 0x28) == a1_0)) {
+  if ((a1_0 == (self->anchorPoint_).x) && ((self->anchorPoint_).y == a1_1)) {
     return;
   }
-  *(char **)(this + 0x24) = _cmd;
-  *(float *)(this + 0x28) = a1_0;
-  setTransformAnchor_(this,(CocosNode *)"setTransformAnchor:",
-                      (char *)(*(float *)(this + 0x2c) * *(float *)(this + 0x24)),
-                      *(float *)(this + 0x30) * *(float *)(this + 0x28),unaff_r4);
+  (self->anchorPoint_).x = a1_0;
+  (self->anchorPoint_).y = a1_1;
+  setTransformAnchor_(self,"setTransformAnchor:",(self->contentSize_).width * (self->anchorPoint_).x
+                      ,(self->contentSize_).height * (self->anchorPoint_).y);
   return;
 }
 
@@ -1775,26 +1769,24 @@ void CocosNode::convertToNodeSpace_
 
 /* Function Stack Size: 0xc bytes */
 
-void __thiscall
-CocosNode::convertTouchToNodeSpace_
-          (CocosNode *this,CGPoint_conflict *ret,CocosNode *self,char *_cmd,void *a1)
+void CocosNode::convertTouchToNodeSpace_(CGPoint_conflict *ret,CocosNode *self,char *_cmd,void *a1)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  float fVar1;
+  float fVar2;
   ID IVar3;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
+  float fStack_20;
+  float fStack_1c;
   
-  IVar3 = _objc_msgSend((ID)_cmd,"view");
-  _objc_msgSend_stret((undefined *)&uStack_20,(ID)_cmd,"locationInView:",IVar3);
-  uVar2 = uStack_1c;
-  uVar1 = uStack_20;
+  IVar3 = _objc_msgSend((ID)a1,"view");
+  _objc_msgSend_stret((undefined *)&fStack_20,(ID)a1,"locationInView:",IVar3);
+  fVar2 = fStack_1c;
+  fVar1 = fStack_20;
   IVar3 = _objc_msgSend((ID)&objc::class_t::Director,"sharedDirector");
-  _objc_msgSend_stret((undefined *)&uStack_20,IVar3,"convertCoordinate:",uVar1,uVar2);
-  _objc_msgSend_stret((undefined *)&uStack_20,(ID)ret,"convertToNodeSpace:",uStack_20,uStack_1c);
-  *(undefined4 *)this = uStack_20;
-  *(undefined4 *)(this + 4) = uStack_1c;
+  _objc_msgSend_stret((undefined *)&fStack_20,IVar3,"convertCoordinate:",fVar1,fVar2);
+  _objc_msgSend_stret((undefined *)&fStack_20,(ID)self,"convertToNodeSpace:",fStack_20,fStack_1c);
+  ret->field0_0x0 = fStack_20;
+  ret->field1_0x4 = fStack_1c;
   return;
 }
 
@@ -1803,26 +1795,25 @@ CocosNode::convertTouchToNodeSpace_
 
 /* Function Stack Size: 0xc bytes */
 
-void __thiscall
-CocosNode::convertTouchToNodeSpaceAR_
-          (CocosNode *this,CGPoint_conflict *ret,CocosNode *self,char *_cmd,void *a1)
+void CocosNode::convertTouchToNodeSpaceAR_
+               (CGPoint_conflict *ret,CocosNode *self,char *_cmd,void *a1)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  float fVar1;
+  float fVar2;
   ID IVar3;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
+  float fStack_20;
+  float fStack_1c;
   
-  IVar3 = _objc_msgSend((ID)_cmd,"view");
-  _objc_msgSend_stret((undefined *)&uStack_20,(ID)_cmd,"locationInView:",IVar3);
-  uVar2 = uStack_1c;
-  uVar1 = uStack_20;
+  IVar3 = _objc_msgSend((ID)a1,"view");
+  _objc_msgSend_stret((undefined *)&fStack_20,(ID)a1,"locationInView:",IVar3);
+  fVar2 = fStack_1c;
+  fVar1 = fStack_20;
   IVar3 = _objc_msgSend((ID)&objc::class_t::Director,"sharedDirector");
-  _objc_msgSend_stret((undefined *)&uStack_20,IVar3,"convertCoordinate:",uVar1,uVar2);
-  _objc_msgSend_stret((undefined *)&uStack_20,(ID)ret,"convertToNodeSpaceAR:",uStack_20,uStack_1c);
-  *(undefined4 *)this = uStack_20;
-  *(undefined4 *)(this + 4) = uStack_1c;
+  _objc_msgSend_stret((undefined *)&fStack_20,IVar3,"convertCoordinate:",fVar1,fVar2);
+  _objc_msgSend_stret((undefined *)&fStack_20,(ID)self,"convertToNodeSpaceAR:",fStack_20,fStack_1c);
+  ret->field0_0x0 = fStack_20;
+  ret->field1_0x4 = fStack_1c;
   return;
 }
 
@@ -2095,20 +2086,16 @@ void CocosNode::convertToNodeSpaceAR_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-CocosNode::setContentSize_(CocosNode *this,CocosNode *self,char *_cmd,float a1_0,float a1_1)
+void CocosNode::setContentSize_(CocosNode *self,char *_cmd,float a1_0,float a1_1)
 
 {
-  float unaff_r4;
-  
-  if (((float)_cmd == *(float *)(this + 0x2c)) && (*(float *)(this + 0x30) == a1_0)) {
+  if ((a1_0 == (self->contentSize_).width) && ((self->contentSize_).height == a1_1)) {
     return;
   }
-  *(char **)(this + 0x2c) = _cmd;
-  *(float *)(this + 0x30) = a1_0;
-  setTransformAnchor_(this,(CocosNode *)"setTransformAnchor:",
-                      (char *)(*(float *)(this + 0x2c) * *(float *)(this + 0x24)),
-                      *(float *)(this + 0x30) * *(float *)(this + 0x28),unaff_r4);
+  (self->contentSize_).width = a1_0;
+  (self->contentSize_).height = a1_1;
+  setTransformAnchor_(self,"setTransformAnchor:",(self->contentSize_).width * (self->anchorPoint_).x
+                      ,(self->contentSize_).height * (self->anchorPoint_).y);
   return;
 }
 

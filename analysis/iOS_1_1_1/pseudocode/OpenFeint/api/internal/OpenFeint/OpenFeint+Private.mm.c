@@ -2101,15 +2101,13 @@ void objc::Categories::OpenFeint_Private_::releaseReservedMemory(void *self,char
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-objc::Categories::OpenFeint_Private_::setPollingFrequency_
-          (OpenFeint_Private_ *this,void *self,char *_cmd,double a1)
+void objc::Categories::OpenFeint_Private_::setPollingFrequency_(void *self,char *_cmd,double a1)
 
 {
   ID IVar1;
   
   IVar1 = _objc_msgSend((ID)&class_t::OpenFeint,"sharedInstance");
-  _objc_msgSend(*(ID *)(IVar1 + 0x2c),"changePollingFrequency:",_cmd);
+  _objc_msgSend(*(ID *)(IVar1 + 0x2c),"changePollingFrequency:");
   return;
 }
 

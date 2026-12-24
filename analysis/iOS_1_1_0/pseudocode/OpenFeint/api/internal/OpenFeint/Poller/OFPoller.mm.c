@@ -70,13 +70,10 @@ void OFPoller::resetToDefaultPollingFrequency(OFPoller *self,char *_cmd)
   undefined4 unaff_r4;
   undefined4 unaff_r7;
   uint in_fpscr;
-  undefined8 uVar2;
   
   IVar1 = _objc_msgSend((ID)&objc::class_t::OpenFeint,"getPollingFrequencyDefault");
-  uVar2 = VectorUnsignedToFloat(IVar1,(byte)(in_fpscr >> 0x16) & 3);
-  changePollingFrequency_
-            ((OFPoller *)self,(OFPoller *)"changePollingFrequency:",(char *)uVar2,
-             (double)CONCAT44(unaff_r7,unaff_r4));
+  VectorUnsignedToFloat(IVar1,(byte)(in_fpscr >> 0x16) & 3);
+  changePollingFrequency_(self,"changePollingFrequency:",(double)CONCAT44(unaff_r7,unaff_r4));
   return;
 }
 
@@ -85,25 +82,26 @@ void OFPoller::resetToDefaultPollingFrequency(OFPoller *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-OFPoller::changePollingFrequency_(OFPoller *this,OFPoller *self,char *_cmd,double a1)
+void OFPoller::changePollingFrequency_(OFPoller *self,char *_cmd,double a1)
 
 {
-  ID IVar1;
+  ID self_00;
+  void *pvVar1;
+  undefined4 in_r2;
   undefined4 in_r3;
   undefined4 in_cr8;
   double dVar2;
   undefined1 auStack_18 [12];
   
   coprocessor_store(0xb,in_cr8,auStack_18);
-  dVar2 = (double)CONCAT44(in_r3,_cmd);
-  stopPolling((OFPoller *)this,"stopPolling");
+  dVar2 = (double)CONCAT44(in_r3,in_r2);
+  stopPolling(self,"stopPolling");
   if (dVar2 != 0.0) {
-    IVar1 = _objc_msgSend((ID)&objc::class_t::OFTimerHeartbeat,
-                          "scheduledTimerWithInterval:target:selector:",SUB84(dVar2,0),
-                          (int)((ulonglong)dVar2 >> 0x20),this,"pollNow");
-    IVar1 = _objc_msgSend(IVar1,"retain");
-    *(ID *)(this + 0x20) = IVar1;
+    self_00 = _objc_msgSend((ID)&objc::class_t::OFTimerHeartbeat,
+                            "scheduledTimerWithInterval:target:selector:",SUB84(dVar2,0),
+                            (int)((ulonglong)dVar2 >> 0x20),self,"pollNow");
+    pvVar1 = (void *)_objc_msgSend(self_00,"retain");
+    self->mHeartbeat = pvVar1;
   }
   coprocessor_load(0xb,in_cr8,auStack_18);
   return;

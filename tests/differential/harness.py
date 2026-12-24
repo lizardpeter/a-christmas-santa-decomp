@@ -8,6 +8,8 @@ therefore produce the same log.
 """
 import csv
 import math
+import random
+import re
 import struct
 import sys
 from pathlib import Path
@@ -19,6 +21,7 @@ from unicorn.arm_const import (UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_ARM_REG_
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from macho.image import Image  # noqa: E402
+from messages import ENCODINGS, FORMAT, UNTIL_NIL  # noqa: E402
 
 RECON, TRAMP, FAKE, HEAP, STACK = 0x10000000, 0x20000000, 0x30000000, 0x40000000, 0x50000000
 STACK_SIZE, RETURN = 0x40000, 0x2FFF0000
@@ -73,12 +76,13 @@ def words(t):
 
 class Machine:
     # imported C functions: argument kinds (s string, w word, d double, f float, o output buffer, b data of size*count)
-    C = {"NSSearchPathForDirectoriesInDomains": "www", "fopen": "ss", "fclose": "w", "fwrite": "bwww", "sprintf": "oss",
-         "rand": "", "srand": "w", "time": "w"}
+    C = {"NSSearchPathForDirectoriesInDomains": "www", "fopen": "ss", "fclose": "w", "fwrite": "bwww", "fread": "owww", "srand": "w", "sprintf": "oss",
+         "rand": "", "time": "w"}
     MATH = {"sin": math.sin, "cos": math.cos, "sqrt": math.sqrt, "fabs": math.fabs, "tan": math.tan, "atan": math.atan}
     MATHF = {"acosf": math.acos, "sqrtf": math.sqrt, "fabsf": math.fabs, "sinf": math.sin, "cosf": math.cos}
 
-    def __init__(self, build, objects):
+    def __init__(self, build, objects, replies=()):
+        self.replies = dict(replies)
         self.img = Image(ROOT / ".work" / "originals" / f"{build}.macho")
         self.mu = mu = Uc(UC_ARCH_ARM, UC_MODE_ARM)
         mu.ctl_set_cpu_model(UC_CPU_ARM_1176)
@@ -94,9 +98,21 @@ class Machine:
         for a, name in self.img.imports.items():
             if self.img.section_at(a).flags & 0xFF != 8:  # pointer slots; stubs jump through them
                 self.put(a, self.import_addr(name))
+        self.img._extern_ref(0)
+        # relocation addresses count from the image's start or from its first writable segment; the slots to fill are 0
+        ext = self.img._ext
+        bases = [0] + [va for _n, va, *_r in self.img.segments]
+        base = max(bases, key=lambda b: sum(self.img.section_at(b + a) is not None and self.img.u32(b + a) == 0 for a in ext))
+        for a, name in ext.items():
+            sect = self.img.section_at(base + a)
+            if sect and sect.name in ("__objc_classrefs", "__objc_superrefs", "__objc_data"):
+                self.put(base + a, self.import_addr(name))
         self.data_sections = [(s.addr, s.size) for s in self.img.sections
                               if s.segment == "__DATA" and s.name in ("__data", "__common", "__bss")]
+        self.class_names = {a: n for a, n in self.img.symbols.items() if n.startswith("_OBJC_CLASS_$_")}
         self.cfstrings = []
+        s = self.img.section("__cstring")
+        self.cstrings = (s.addr, s.addr + s.size)
         s = self.img.section("__cfstring")
         self.cfstrings.append((s.addr, s.size))
         self.recon_symbols, self.recon_end = {}, RECON
@@ -107,6 +123,7 @@ class Machine:
             for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE):
                 self.methods[r["va"]] = r
                 self.encodings.setdefault(r["selector"], r["encoding"])
+        self.encodings.update(ENCODINGS)
         mu.reg_write(UC_ARM_REG_C1_C0_2, 0xF << 20)
         mu.reg_write(UC_ARM_REG_FPEXC, 1 << 30)
         mu.hook_add(UC_HOOK_CODE, self._import, begin=TRAMP, end=TRAMP + 0xFFFF)
@@ -149,7 +166,14 @@ class Machine:
             if s.name == "__cfstring":
                 self.cfstrings.append((base + s.addr, s.size))
             self.recon_end = max(self.recon_end, base + s.addr + s.size)
+        shared = []  # globals the object defines that the original has too: both sides must use the original's
         for a, n in obj.symbols.items():
+            if n.startswith("_OBJC_CLASS_$_"):
+                self.class_names[base + a] = n
+            sect = obj.section_at(a)
+            if sect and sect.segment == "__DATA" and n in self.img.addr and not n.startswith("_OBJC_"):
+                later = [x for x in obj.symbols if x > a] + [sect.addr + sect.size]
+                shared.append((a, min(later), self.img.addr[n]))
             if n.startswith(("-[", "+[", "_")) and not n.startswith("_OBJC_"):
                 self.recon_symbols[n] = base + a
         for a, name in obj.imports.items():  # non-lazy pointers to symbols of other files: no relocation entry
@@ -169,7 +193,10 @@ class Machine:
                             raise ValueError(f"{path}: scattered relocation; build with -mdynamic-no-pic")
                         kind, ext, sym, at = info >> 28, info >> 27 & 1, info & 0xFFFFFF, base + saddr + r
                         if kind == 0:      # ARM_RELOC_VANILLA
-                            self.put(at, self.get(at) + (self.resolve(obj.nlist[sym][0]) if ext else base))
+                            v = self.get(at)
+                            to = self.resolve(obj.nlist[sym][0]) if ext else \
+                                next((g - a for a, b, g in shared if a <= v < b), base)
+                            self.put(at, v + to)
                         elif kind == 5:    # ARM_RELOC_BR24
                             if ext:
                                 self._branch(at, self.resolve(obj.nlist[sym][0]))
@@ -197,6 +224,12 @@ class Machine:
 
     def canon(self, v):
         """A pointer that legitimately differs between the two sides, as what it stands for."""
+        if v in self.class_names:
+            return self.class_names[v]
+        if v in self.tramp_name:
+            return self.tramp_name[v]
+        if self.cstrings[0] <= v < self.cstrings[1]:
+            return "'" + self.cstr(v)
         for a, n in self.cfstrings:
             if a <= v < a + n:
                 return "@" + repr(self.cstr(self.get(v + 8)))
@@ -219,19 +252,41 @@ class Machine:
     def _import(self, mu, addr, _size, _):
         name = self.tramp_name.get(addr)
         ret = 0
-        if name in ("_objc_msgSend", "_objc_msgSend_stret"):
+        if name in ("_objc_msgSend", "_objc_msgSend_stret", "_objc_msgSendSuper2"):
             st = name.endswith("stret")
             out, recv, sel = (self._args(3) if st else [0] + self._args(2))
             sel = self.cstr(sel)
+            if name.endswith("Super2"):
+                cls = self.canon(self.get(recv + 4))
+                self.log.append(("super", self.get(recv), cls))
+                recv = self.get(recv)
             enc = self.encodings.get(sel)
             types = split_types(enc) if enc else ["@", "@", ":"] + ["@"] * sel.count(":")
             args = self._args(sum(words(t) for t in types[3:]), 3 if st else 2)
-            self.log.append(("msg", self.canon(recv), sel, tuple(self.canon(a) for a in args)))
+            if sel in UNTIL_NIL:
+                while args[-1]:
+                    args += self._args(1, 2 + len(args))
+            elif sel in FORMAT:
+                kinds = re.findall(r"%[-0-9.]*l*([a-zA-Z@])", str(self.canon(args[0])))
+                args += self._args(sum(2 if c in "feg" else 1 for c in kinds), 3)
+            # callers may leave the upper bits of a small argument undefined
+            k = 0
+            for t in types[3:]:
+                if t == ":":
+                    args[k] = "@selector " + self.cstr(args[k])
+                elif t[0] in "cCB":
+                    args[k] &= 0xFF
+                elif t[0] in "sS":
+                    args[k] &= 0xFFFF
+                k += words(t)
+            self.log.append(("msg", self.canon(recv), sel, tuple(a if isinstance(a, str) else self.canon(a) for a in args)))
             if st:
                 for i in range(words(types[0])):
                     self.put(out + 4 * i, f32(float((len(self.log) * 31 + i * 7 + self.seed) % 300)))
             else:
-                ret = self._answer(types[0][0])
+                ret = self.replies[sel][(len(self.log) + self.seed) % len(self.replies[sel])] if sel in self.replies else \
+                    recv if name.endswith("Super2") and sel == "init" and self.seed % 7 else \
+                    0 if name.endswith("Super2") and sel == "init" else self._answer(types[0][0])
         elif name and name[1:] in self.MATH:
             a, b = self._args(2)
             x = struct.unpack("<d", struct.pack("<2I", a, b))[0]
@@ -250,10 +305,13 @@ class Machine:
                     raise NotImplementedError("sprintf format " + vals[1])
                 mu.mem_write(raw[0], vals[2].encode("latin1") + b"\0")
                 ret = len(vals[2])
+            elif name == "_fread":
+                mu.mem_write(raw[0], bytes((self.seed * 13 + 7 * i) & 0xFF for i in range(raw[1] * raw[2])))
+                ret = raw[2]
             elif name == "_fopen" and self.seed % 5 == 0:
                 ret = 0  # the file can't be opened
             elif name in ("_rand", "_time"):
-                ret = (len(self.log) * 7919 + self.seed * 104729) & 0x7FFFFFFF
+                ret = random.Random(len(self.log) * 1000003 + self.seed).getrandbits(31)
             else:
                 ret = self._answer()
         else:

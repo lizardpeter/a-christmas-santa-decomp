@@ -1376,11 +1376,11 @@ LAB_00004a20:
 
 ; 002ACA03  appendData:
 
-; 002ACA04  alloc
+; 002ACA04  bytes
 
-; 002ACA05  init
+; 002ACA05  alloc
 
-; 002ACA06  bytes
+; 002ACA06  init
 
 ; 002ACA07  new
 
@@ -1614,9 +1614,9 @@ LAB_00004a20:
 
 ; 002ADE0A  boolValue
 
-; 002ADE0B  setBool:forKey:
+; 002ADE0B  setInteger:forKey:
 
-; 002ADE0C  setInteger:forKey:
+; 002ADE0C  setBool:forKey:
 
 ; 002ADE0D  synchronize
 
@@ -1780,13 +1780,13 @@ LAB_00004a20:
 
 ; 002AE905  systemVersion
 
-; 002AE906  uniqueIdentifier
+; 002AE906  componentsSeparatedByString:
 
-; 002AE907  componentsSeparatedByString:
+; 002AE907  objectAtIndex:
 
-; 002AE908  objectAtIndex:
+; 002AE908  isEqualToString:
 
-; 002AE909  isEqualToString:
+; 002AE909  uniqueIdentifier
 
 ; 002AEA01  fontWithName:size:
 

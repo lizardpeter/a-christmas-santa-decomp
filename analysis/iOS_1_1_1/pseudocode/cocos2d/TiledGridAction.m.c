@@ -4,19 +4,16 @@
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-ShakyTiles3D::actionWithRange_shakeZ_grid_duration_
-          (ShakyTiles3D *this,void *self,char *_cmd,int a1,char a2,int a3_0,int a3_1,float a4)
+void * ShakyTiles3D::actionWithRange_shakeZ_grid_duration_
+                 (void *self,char *_cmd,int a1,char a2,int a3_0,int a3_1,float a4)
 
 {
-  ShakyTiles3D *this_00;
+  ShakyTiles3D *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (ShakyTiles3D *)_objc_msgSend((ID)this,"alloc");
+  self_00 = (ShakyTiles3D *)_objc_msgSend((ID)self,"alloc");
   pvVar1 = initWithRange_shakeZ_grid_duration_
-                     (this_00,(ShakyTiles3D *)"initWithRange:shakeZ:grid:duration:",_cmd,
-                      (int)(char)a1,a2,a3_0,a3_1,unaff_r4);
+                     (self_00,"initWithRange:shakeZ:grid:duration:",a1,a2,a3_0,a3_1,a4);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -26,22 +23,19 @@ ShakyTiles3D::actionWithRange_shakeZ_grid_duration_
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-ShakyTiles3D::initWithRange_shakeZ_grid_duration_
-          (ShakyTiles3D *this,ShakyTiles3D *self,char *_cmd,int a1,char a2,int a3_0,int a3_1,
-          float a4)
+void * ShakyTiles3D::initWithRange_shakeZ_grid_duration_
+                 (ShakyTiles3D *self,char *_cmd,int a1,char a2,int a3_0,int a3_1,float a4)
 
 {
   void *pvVar1;
-  undefined3 in_stack_00000001;
   objc_super local_18;
   
   local_18.super_class = &objc::class_t::ShakyTiles3D;
-  local_18.receiver = (ID)this;
-  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",_a2,a3_0,a3_1);
+  local_18.receiver = (ID)self;
+  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a3_0,a3_1,a4);
   if (pvVar1 != (void *)0x0) {
-    *(char **)((int)pvVar1 + 0x20) = _cmd;
-    *(char *)((int)pvVar1 + 0x24) = (char)a1;
+    *(int *)((int)pvVar1 + 0x20) = a1;
+    *(char *)((int)pvVar1 + 0x24) = a2;
   }
   return pvVar1;
 }
@@ -51,19 +45,16 @@ ShakyTiles3D::initWithRange_shakeZ_grid_duration_
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-ShatteredTiles3D::actionWithRange_shatterZ_grid_duration_
-          (ShatteredTiles3D *this,void *self,char *_cmd,int a1,char a2,int a3_0,int a3_1,float a4)
+void * ShatteredTiles3D::actionWithRange_shatterZ_grid_duration_
+                 (void *self,char *_cmd,int a1,char a2,int a3_0,int a3_1,float a4)
 
 {
-  ShatteredTiles3D *this_00;
+  ShatteredTiles3D *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (ShatteredTiles3D *)_objc_msgSend((ID)this,"alloc");
+  self_00 = (ShatteredTiles3D *)_objc_msgSend((ID)self,"alloc");
   pvVar1 = initWithRange_shatterZ_grid_duration_
-                     (this_00,(ShatteredTiles3D *)"initWithRange:shatterZ:grid:duration:",_cmd,
-                      (int)(char)a1,a2,a3_0,a3_1,unaff_r4);
+                     (self_00,"initWithRange:shatterZ:grid:duration:",a1,a2,a3_0,a3_1,a4);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -73,23 +64,20 @@ ShatteredTiles3D::actionWithRange_shatterZ_grid_duration_
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-ShatteredTiles3D::initWithRange_shatterZ_grid_duration_
-          (ShatteredTiles3D *this,ShatteredTiles3D *self,char *_cmd,int a1,char a2,int a3_0,int a3_1
-          ,float a4)
+void * ShatteredTiles3D::initWithRange_shatterZ_grid_duration_
+                 (ShatteredTiles3D *self,char *_cmd,int a1,char a2,int a3_0,int a3_1,float a4)
 
 {
   void *pvVar1;
-  undefined3 in_stack_00000001;
   objc_super local_18;
   
   local_18.super_class = &objc::class_t::ShatteredTiles3D;
-  local_18.receiver = (ID)this;
-  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",_a2,a3_0,a3_1);
+  local_18.receiver = (ID)self;
+  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a3_0,a3_1,a4);
   if (pvVar1 != (void *)0x0) {
     *(undefined1 *)((int)pvVar1 + 0x24) = 0;
-    *(char **)((int)pvVar1 + 0x20) = _cmd;
-    *(char *)((int)pvVar1 + 0x25) = (char)a1;
+    *(int *)((int)pvVar1 + 0x20) = a1;
+    *(char *)((int)pvVar1 + 0x25) = a2;
   }
   return pvVar1;
 }
@@ -99,19 +87,15 @@ ShatteredTiles3D::initWithRange_shatterZ_grid_duration_
 
 /* Function Stack Size: 0x18 bytes */
 
-void * __thiscall
-ShuffleTiles::actionWithSeed_grid_duration_
-          (ShuffleTiles *this,void *self,char *_cmd,int a1,int a2_0,int a2_1,float a3)
+void * ShuffleTiles::actionWithSeed_grid_duration_
+                 (void *self,char *_cmd,int a1,int a2_0,int a2_1,float a3)
 
 {
-  ShuffleTiles *this_00;
+  ShuffleTiles *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (ShuffleTiles *)_objc_msgSend((ID)this,"alloc");
-  pvVar1 = initWithSeed_grid_duration_
-                     (this_00,(ShuffleTiles *)"initWithSeed:grid:duration:",_cmd,a1,a2_0,a2_1,
-                      unaff_r4);
+  self_00 = (ShuffleTiles *)_objc_msgSend((ID)self,"alloc");
+  pvVar1 = initWithSeed_grid_duration_(self_00,"initWithSeed:grid:duration:",a1,a2_0,a2_1,a3);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -121,19 +105,18 @@ ShuffleTiles::actionWithSeed_grid_duration_
 
 /* Function Stack Size: 0x18 bytes */
 
-void * __thiscall
-ShuffleTiles::initWithSeed_grid_duration_
-          (ShuffleTiles *this,ShuffleTiles *self,char *_cmd,int a1,int a2_0,int a2_1,float a3)
+void * ShuffleTiles::initWithSeed_grid_duration_
+                 (ShuffleTiles *self,char *_cmd,int a1,int a2_0,int a2_1,float a3)
 
 {
   void *pvVar1;
   objc_super local_18;
   
   local_18.super_class = &objc::class_t::ShuffleTiles;
-  local_18.receiver = (ID)this;
-  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a1,a2_0,a2_1);
+  local_18.receiver = (ID)self;
+  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a2_0,a2_1,a3);
   if (pvVar1 != (void *)0x0) {
-    *(char **)((int)pvVar1 + 0x20) = _cmd;
+    *(int *)((int)pvVar1 + 0x20) = a1;
     *(undefined4 *)((int)pvVar1 + 0x28) = 0;
     *(undefined4 *)((int)pvVar1 + 0x2c) = 0;
   }
@@ -204,21 +187,9 @@ void ShuffleTiles::placeTile_tile_
   undefined4 in_cr8;
   float fVar1;
   float fVar2;
-  int in_stack_ffffff48;
   float local_8c;
   float fStack_88;
-  float local_84;
-  float fStack_80;
-  float fStack_7c;
-  float fStack_78;
-  float local_74;
-  float fStack_70;
-  float fStack_6c;
-  float fStack_68;
-  float local_64;
-  float fStack_60;
-  float fStack_5c;
-  float fStack_58;
+  _ccQuad3 local_84;
   float local_54;
   float local_50;
   float fStack_4c;
@@ -234,21 +205,19 @@ void ShuffleTiles::placeTile_tile_
   undefined1 auStack_24 [12];
   
   coprocessor_store(0xb,in_cr8,auStack_24);
-  TiledGrid3DAction::originalTile_
-            ((TiledGrid3DAction *)&local_84,(_ccQuad3 *)self,(TiledGrid3DAction *)"originalTile:",
-             (char *)a1_0,a1_1,in_stack_ffffff48);
-  local_54 = local_84;
-  local_50 = fStack_80;
-  fStack_4c = fStack_7c;
-  local_48 = fStack_78;
-  local_44 = local_74;
-  fStack_40 = fStack_70;
-  local_3c = fStack_6c;
-  local_38 = fStack_68;
-  local_34 = local_64;
-  local_30 = fStack_60;
-  local_2c = fStack_5c;
-  fStack_28 = fStack_58;
+  TiledGrid3DAction::originalTile_(&local_84,(TiledGrid3DAction *)self,"originalTile:",a1_0,a1_1);
+  local_54 = local_84.field0_0x0.field0_0x0;
+  local_50 = local_84.field0_0x0.field1_0x4;
+  fStack_4c = local_84.field0_0x0.field2_0x8;
+  local_48 = local_84.field1_0xc.field0_0x0;
+  local_44 = local_84.field1_0xc.field1_0x4;
+  fStack_40 = local_84.field1_0xc.field2_0x8;
+  local_3c = local_84.field2_0x18.field0_0x0;
+  local_38 = local_84.field2_0x18.field1_0x4;
+  local_34 = local_84.field2_0x18.field2_0x8;
+  local_30 = local_84.field3_0x24.field0_0x0;
+  local_2c = local_84.field3_0x24.field1_0x4;
+  fStack_28 = local_84.field3_0x24.field2_0x8;
   self_00 = _objc_msgSend((ID)self->target,"grid");
   _objc_msgSend_stret((undefined *)&local_8c,self_00,"step");
   fVar1 = (float)VectorSignedToFloat((int)(a2_0 * local_8c),(byte)(in_fpscr >> 0x16) & 3);
@@ -273,23 +242,10 @@ void ShuffleTiles::placeTile_tile_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-FadeOutTRTiles::turnOnTile_(FadeOutTRTiles *this,FadeOutTRTiles *self,char *_cmd,int a1_0,int a1_1)
+void FadeOutTRTiles::turnOnTile_(FadeOutTRTiles *self,char *_cmd,int a1_0,int a1_1)
 
 {
-  int in_stack_ffffff58;
-  float local_7c;
-  float fStack_78;
-  float fStack_74;
-  float fStack_70;
-  float local_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
-  float local_5c;
-  float fStack_58;
-  float fStack_54;
-  float fStack_50;
+  _ccQuad3 local_7c;
   float local_4c;
   float fStack_48;
   float fStack_44;
@@ -303,25 +259,27 @@ FadeOutTRTiles::turnOnTile_(FadeOutTRTiles *this,FadeOutTRTiles *self,char *_cmd
   float fStack_24;
   float fStack_20;
   
-  TiledGrid3DAction::originalTile_
-            ((TiledGrid3DAction *)&local_7c,(_ccQuad3 *)this,(TiledGrid3DAction *)"originalTile:",
-             _cmd,a1_0,in_stack_ffffff58);
-  local_4c = local_7c;
-  fStack_48 = fStack_78;
-  fStack_44 = fStack_74;
-  fStack_40 = fStack_70;
-  local_3c = local_6c;
-  fStack_38 = fStack_68;
-  fStack_34 = fStack_64;
-  fStack_30 = fStack_60;
-  local_2c = local_5c;
-  fStack_28 = fStack_58;
-  fStack_24 = fStack_54;
-  fStack_20 = fStack_50;
+  TiledGrid3DAction::originalTile_(&local_7c,(TiledGrid3DAction *)self,"originalTile:",a1_0,a1_1);
+  local_4c = local_7c.field0_0x0.field0_0x0;
+  fStack_48 = local_7c.field0_0x0.field1_0x4;
+  fStack_44 = local_7c.field0_0x0.field2_0x8;
+  fStack_40 = local_7c.field1_0xc.field0_0x0;
+  local_3c = local_7c.field1_0xc.field1_0x4;
+  fStack_38 = local_7c.field1_0xc.field2_0x8;
+  fStack_34 = local_7c.field2_0x18.field0_0x0;
+  fStack_30 = local_7c.field2_0x18.field1_0x4;
+  local_2c = local_7c.field2_0x18.field2_0x8;
+  fStack_28 = local_7c.field3_0x24.field0_0x0;
+  fStack_24 = local_7c.field3_0x24.field1_0x4;
+  fStack_20 = local_7c.field3_0x24.field2_0x8;
   TiledGrid3DAction::setTile_coords_
-            ((TiledGrid3DAction *)this,"setTile:coords:",(int)_cmd,a1_0,local_7c,fStack_78,fStack_74
-             ,fStack_70,local_6c,fStack_68,fStack_64,fStack_60,local_5c,fStack_58,fStack_54,
-             fStack_50);
+            ((TiledGrid3DAction *)self,"setTile:coords:",a1_0,a1_1,local_7c.field0_0x0.field0_0x0,
+             local_7c.field0_0x0.field1_0x4,local_7c.field0_0x0.field2_0x8,
+             local_7c.field1_0xc.field0_0x0,local_7c.field1_0xc.field1_0x4,
+             local_7c.field1_0xc.field2_0x8,local_7c.field2_0x18.field0_0x0,
+             local_7c.field2_0x18.field1_0x4,local_7c.field2_0x18.field2_0x8,
+             local_7c.field3_0x24.field0_0x0,local_7c.field3_0x24.field1_0x4,
+             local_7c.field3_0x24.field2_0x8);
   return;
 }
 
@@ -359,9 +317,8 @@ void FadeOutTRTiles::turnOffTile_(FadeOutTRTiles *self,char *_cmd,int a1_0,int a
 
 /* Function Stack Size: 0x14 bytes */
 
-void __thiscall
-FadeOutTRTiles::transformTile_distance_
-          (FadeOutTRTiles *this,FadeOutTRTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
+void FadeOutTRTiles::transformTile_distance_
+               (FadeOutTRTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
 
 {
   ID self_00;
@@ -369,21 +326,9 @@ FadeOutTRTiles::transformTile_distance_
   float fVar2;
   float fVar3;
   float fVar4;
-  int in_stack_ffffff54;
   float local_80;
   float fStack_7c;
-  float local_78;
-  float fStack_74;
-  float fStack_70;
-  float fStack_6c;
-  float local_68;
-  float fStack_64;
-  float fStack_60;
-  float fStack_5c;
-  float local_58;
-  float fStack_54;
-  float fStack_50;
-  float fStack_4c;
+  _ccQuad3 local_78;
   float local_48;
   float local_44;
   float fStack_40;
@@ -397,24 +342,22 @@ FadeOutTRTiles::transformTile_distance_
   float local_20;
   float fStack_1c;
   
-  TiledGrid3DAction::originalTile_
-            ((TiledGrid3DAction *)&local_78,(_ccQuad3 *)this,(TiledGrid3DAction *)"originalTile:",
-             _cmd,a1_0,in_stack_ffffff54);
-  local_48 = local_78;
-  local_44 = fStack_74;
-  fStack_40 = fStack_70;
-  local_3c = fStack_6c;
-  local_38 = local_68;
-  fStack_34 = fStack_64;
-  local_30 = fStack_60;
-  local_2c = fStack_5c;
-  local_28 = local_58;
-  local_24 = fStack_54;
-  local_20 = fStack_50;
-  fStack_1c = fStack_4c;
-  self_00 = _objc_msgSend(*(ID *)(this + 4),"grid");
+  TiledGrid3DAction::originalTile_(&local_78,(TiledGrid3DAction *)self,"originalTile:",a1_0,a1_1);
+  local_48 = local_78.field0_0x0.field0_0x0;
+  local_44 = local_78.field0_0x0.field1_0x4;
+  fStack_40 = local_78.field0_0x0.field2_0x8;
+  local_3c = local_78.field1_0xc.field0_0x0;
+  local_38 = local_78.field1_0xc.field1_0x4;
+  fStack_34 = local_78.field1_0xc.field2_0x8;
+  local_30 = local_78.field2_0x18.field0_0x0;
+  local_2c = local_78.field2_0x18.field1_0x4;
+  local_28 = local_78.field2_0x18.field2_0x8;
+  local_24 = local_78.field3_0x24.field0_0x0;
+  local_20 = local_78.field3_0x24.field1_0x4;
+  fStack_1c = local_78.field3_0x24.field2_0x8;
+  self_00 = _objc_msgSend((ID)self->target,"grid");
   _objc_msgSend_stret((undefined *)&local_80,self_00,"step");
-  fVar4 = 1.0 - (float)a1_1;
+  fVar4 = 1.0 - a2;
   fVar1 = local_80 * 0.5 * fVar4;
   local_48 = fVar1 + local_48;
   fVar3 = fVar4 * fStack_7c * 0.5;
@@ -428,7 +371,7 @@ FadeOutTRTiles::transformTile_distance_
   local_24 = fVar2 + local_24;
   local_20 = fVar4 + local_20;
   TiledGrid3DAction::setTile_coords_
-            ((TiledGrid3DAction *)this,"setTile:coords:",(int)_cmd,a1_0,local_48,local_44,fStack_40,
+            ((TiledGrid3DAction *)self,"setTile:coords:",a1_0,a1_1,local_48,local_44,fStack_40,
              local_3c,local_38,fStack_34,local_30,local_2c,local_28,local_24,local_20,fStack_1c);
   return;
 }
@@ -438,28 +381,15 @@ FadeOutTRTiles::transformTile_distance_
 
 /* Function Stack Size: 0x14 bytes */
 
-void __thiscall
-FadeOutUpTiles::transformTile_distance_
-          (FadeOutUpTiles *this,FadeOutUpTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
+void FadeOutUpTiles::transformTile_distance_
+               (FadeOutUpTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
 
 {
   ID self_00;
   float fVar1;
-  int in_stack_ffffff54;
   undefined auStack_80 [4];
   float local_7c;
-  float local_78;
-  float fStack_74;
-  float fStack_70;
-  float fStack_6c;
-  float local_68;
-  float fStack_64;
-  float fStack_60;
-  float fStack_5c;
-  float local_58;
-  float fStack_54;
-  float fStack_50;
-  float fStack_4c;
+  _ccQuad3 local_78;
   float local_48;
   float local_44;
   float fStack_40;
@@ -473,31 +403,29 @@ FadeOutUpTiles::transformTile_distance_
   float local_20;
   float fStack_1c;
   
-  TiledGrid3DAction::originalTile_
-            ((TiledGrid3DAction *)&local_78,(_ccQuad3 *)this,(TiledGrid3DAction *)"originalTile:",
-             _cmd,a1_0,in_stack_ffffff54);
-  local_48 = local_78;
-  local_44 = fStack_74;
-  fStack_40 = fStack_70;
-  fStack_3c = fStack_6c;
-  local_38 = local_68;
-  fStack_34 = fStack_64;
-  fStack_30 = fStack_60;
-  local_2c = fStack_5c;
-  local_28 = local_58;
-  fStack_24 = fStack_54;
-  local_20 = fStack_50;
-  fStack_1c = fStack_4c;
-  self_00 = _objc_msgSend(*(ID *)(this + 4),"grid");
+  TiledGrid3DAction::originalTile_(&local_78,(TiledGrid3DAction *)self,"originalTile:",a1_0,a1_1);
+  local_48 = local_78.field0_0x0.field0_0x0;
+  local_44 = local_78.field0_0x0.field1_0x4;
+  fStack_40 = local_78.field0_0x0.field2_0x8;
+  fStack_3c = local_78.field1_0xc.field0_0x0;
+  local_38 = local_78.field1_0xc.field1_0x4;
+  fStack_34 = local_78.field1_0xc.field2_0x8;
+  fStack_30 = local_78.field2_0x18.field0_0x0;
+  local_2c = local_78.field2_0x18.field1_0x4;
+  local_28 = local_78.field2_0x18.field2_0x8;
+  fStack_24 = local_78.field3_0x24.field0_0x0;
+  local_20 = local_78.field3_0x24.field1_0x4;
+  fStack_1c = local_78.field3_0x24.field2_0x8;
+  self_00 = _objc_msgSend((ID)self->target,"grid");
   _objc_msgSend_stret(auStack_80,self_00,"step");
-  fVar1 = local_7c * 0.5 * (1.0 - (float)a1_1);
+  fVar1 = local_7c * 0.5 * (1.0 - a2);
   local_44 = fVar1 + local_44;
   local_38 = fVar1 + local_38;
-  fVar1 = (1.0 - (float)a1_1) * local_7c * -0.5;
+  fVar1 = (1.0 - a2) * local_7c * -0.5;
   local_2c = fVar1 + local_2c;
   local_20 = fVar1 + local_20;
   TiledGrid3DAction::setTile_coords_
-            ((TiledGrid3DAction *)this,"setTile:coords:",(int)_cmd,a1_0,local_48,local_44,fStack_40,
+            ((TiledGrid3DAction *)self,"setTile:coords:",a1_0,a1_1,local_48,local_44,fStack_40,
              fStack_3c,local_38,fStack_34,fStack_30,local_2c,local_28,fStack_24,local_20,fStack_1c);
   return;
 }
@@ -507,19 +435,15 @@ FadeOutUpTiles::transformTile_distance_
 
 /* Function Stack Size: 0x18 bytes */
 
-void * __thiscall
-TurnOffTiles::actionWithSeed_grid_duration_
-          (TurnOffTiles *this,void *self,char *_cmd,int a1,int a2_0,int a2_1,float a3)
+void * TurnOffTiles::actionWithSeed_grid_duration_
+                 (void *self,char *_cmd,int a1,int a2_0,int a2_1,float a3)
 
 {
-  TurnOffTiles *this_00;
+  TurnOffTiles *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (TurnOffTiles *)_objc_msgSend((ID)this,"alloc");
-  pvVar1 = initWithSeed_grid_duration_
-                     (this_00,(TurnOffTiles *)"initWithSeed:grid:duration:",_cmd,a1,a2_0,a2_1,
-                      unaff_r4);
+  self_00 = (TurnOffTiles *)_objc_msgSend((ID)self,"alloc");
+  pvVar1 = initWithSeed_grid_duration_(self_00,"initWithSeed:grid:duration:",a1,a2_0,a2_1,a3);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -529,19 +453,18 @@ TurnOffTiles::actionWithSeed_grid_duration_
 
 /* Function Stack Size: 0x18 bytes */
 
-void * __thiscall
-TurnOffTiles::initWithSeed_grid_duration_
-          (TurnOffTiles *this,TurnOffTiles *self,char *_cmd,int a1,int a2_0,int a2_1,float a3)
+void * TurnOffTiles::initWithSeed_grid_duration_
+                 (TurnOffTiles *self,char *_cmd,int a1,int a2_0,int a2_1,float a3)
 
 {
   void *pvVar1;
   objc_super local_18;
   
   local_18.super_class = &objc::class_t::TurnOffTiles;
-  local_18.receiver = (ID)this;
-  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a1,a2_0,a2_1);
+  local_18.receiver = (ID)self;
+  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a2_0,a2_1,a3);
   if (pvVar1 != (void *)0x0) {
-    *(char **)((int)pvVar1 + 0x20) = _cmd;
+    *(int *)((int)pvVar1 + 0x20) = a1;
     *(undefined4 *)((int)pvVar1 + 0x28) = 0;
   }
   return pvVar1;
@@ -598,23 +521,10 @@ void TurnOffTiles::shuffle_count_(TurnOffTiles *self,char *_cmd,void *a1,int a2)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-TurnOffTiles::turnOnTile_(TurnOffTiles *this,TurnOffTiles *self,char *_cmd,int a1_0,int a1_1)
+void TurnOffTiles::turnOnTile_(TurnOffTiles *self,char *_cmd,int a1_0,int a1_1)
 
 {
-  int in_stack_ffffff58;
-  float local_7c;
-  float fStack_78;
-  float fStack_74;
-  float fStack_70;
-  float local_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
-  float local_5c;
-  float fStack_58;
-  float fStack_54;
-  float fStack_50;
+  _ccQuad3 local_7c;
   float local_4c;
   float fStack_48;
   float fStack_44;
@@ -628,25 +538,27 @@ TurnOffTiles::turnOnTile_(TurnOffTiles *this,TurnOffTiles *self,char *_cmd,int a
   float fStack_24;
   float fStack_20;
   
-  TiledGrid3DAction::originalTile_
-            ((TiledGrid3DAction *)&local_7c,(_ccQuad3 *)this,(TiledGrid3DAction *)"originalTile:",
-             _cmd,a1_0,in_stack_ffffff58);
-  local_4c = local_7c;
-  fStack_48 = fStack_78;
-  fStack_44 = fStack_74;
-  fStack_40 = fStack_70;
-  local_3c = local_6c;
-  fStack_38 = fStack_68;
-  fStack_34 = fStack_64;
-  fStack_30 = fStack_60;
-  local_2c = local_5c;
-  fStack_28 = fStack_58;
-  fStack_24 = fStack_54;
-  fStack_20 = fStack_50;
+  TiledGrid3DAction::originalTile_(&local_7c,(TiledGrid3DAction *)self,"originalTile:",a1_0,a1_1);
+  local_4c = local_7c.field0_0x0.field0_0x0;
+  fStack_48 = local_7c.field0_0x0.field1_0x4;
+  fStack_44 = local_7c.field0_0x0.field2_0x8;
+  fStack_40 = local_7c.field1_0xc.field0_0x0;
+  local_3c = local_7c.field1_0xc.field1_0x4;
+  fStack_38 = local_7c.field1_0xc.field2_0x8;
+  fStack_34 = local_7c.field2_0x18.field0_0x0;
+  fStack_30 = local_7c.field2_0x18.field1_0x4;
+  local_2c = local_7c.field2_0x18.field2_0x8;
+  fStack_28 = local_7c.field3_0x24.field0_0x0;
+  fStack_24 = local_7c.field3_0x24.field1_0x4;
+  fStack_20 = local_7c.field3_0x24.field2_0x8;
   TiledGrid3DAction::setTile_coords_
-            ((TiledGrid3DAction *)this,"setTile:coords:",(int)_cmd,a1_0,local_7c,fStack_78,fStack_74
-             ,fStack_70,local_6c,fStack_68,fStack_64,fStack_60,local_5c,fStack_58,fStack_54,
-             fStack_50);
+            ((TiledGrid3DAction *)self,"setTile:coords:",a1_0,a1_1,local_7c.field0_0x0.field0_0x0,
+             local_7c.field0_0x0.field1_0x4,local_7c.field0_0x0.field2_0x8,
+             local_7c.field1_0xc.field0_0x0,local_7c.field1_0xc.field1_0x4,
+             local_7c.field1_0xc.field2_0x8,local_7c.field2_0x18.field0_0x0,
+             local_7c.field2_0x18.field1_0x4,local_7c.field2_0x18.field2_0x8,
+             local_7c.field3_0x24.field0_0x0,local_7c.field3_0x24.field1_0x4,
+             local_7c.field3_0x24.field2_0x8);
   return;
 }
 
@@ -716,19 +628,16 @@ void TurnOffTiles::start(TurnOffTiles *self,char *_cmd)
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-WavesTiles3D::actionWithWaves_amplitude_grid_duration_
-          (WavesTiles3D *this,void *self,char *_cmd,int a1,float a2,int a3_0,int a3_1,float a4)
+void * WavesTiles3D::actionWithWaves_amplitude_grid_duration_
+                 (void *self,char *_cmd,int a1,float a2,int a3_0,int a3_1,float a4)
 
 {
-  WavesTiles3D *this_00;
+  WavesTiles3D *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (WavesTiles3D *)_objc_msgSend((ID)this,"alloc");
+  self_00 = (WavesTiles3D *)_objc_msgSend((ID)self,"alloc");
   pvVar1 = initWithWaves_amplitude_grid_duration_
-                     (this_00,(WavesTiles3D *)"initWithWaves:amplitude:grid:duration:",_cmd,a1,a2,
-                      a3_0,a3_1,unaff_r4);
+                     (self_00,"initWithWaves:amplitude:grid:duration:",a1,a2,a3_0,a3_1,a4);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -738,21 +647,19 @@ WavesTiles3D::actionWithWaves_amplitude_grid_duration_
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-WavesTiles3D::initWithWaves_amplitude_grid_duration_
-          (WavesTiles3D *this,WavesTiles3D *self,char *_cmd,int a1,float a2,int a3_0,int a3_1,
-          float a4)
+void * WavesTiles3D::initWithWaves_amplitude_grid_duration_
+                 (WavesTiles3D *self,char *_cmd,int a1,float a2,int a3_0,int a3_1,float a4)
 
 {
   void *pvVar1;
   objc_super local_18;
   
   local_18.super_class = &objc::class_t::WavesTiles3D;
-  local_18.receiver = (ID)this;
-  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a2,a3_0,a3_1);
+  local_18.receiver = (ID)self;
+  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a3_0,a3_1,a4);
   if (pvVar1 != (void *)0x0) {
-    *(char **)((int)pvVar1 + 0x20) = _cmd;
-    *(int *)((int)pvVar1 + 0x24) = a1;
+    *(int *)((int)pvVar1 + 0x20) = a1;
+    *(float *)((int)pvVar1 + 0x24) = a2;
     *(undefined4 *)((int)pvVar1 + 0x28) = 0x3f800000;
   }
   return pvVar1;
@@ -809,19 +716,16 @@ void WavesTiles3D::setAmplitude_(WavesTiles3D *self,char *_cmd,float a1)
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-JumpTiles3D::actionWithJumps_amplitude_grid_duration_
-          (JumpTiles3D *this,void *self,char *_cmd,int a1,float a2,int a3_0,int a3_1,float a4)
+void * JumpTiles3D::actionWithJumps_amplitude_grid_duration_
+                 (void *self,char *_cmd,int a1,float a2,int a3_0,int a3_1,float a4)
 
 {
-  JumpTiles3D *this_00;
+  JumpTiles3D *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (JumpTiles3D *)_objc_msgSend((ID)this,"alloc");
+  self_00 = (JumpTiles3D *)_objc_msgSend((ID)self,"alloc");
   pvVar1 = initWithJumps_amplitude_grid_duration_
-                     (this_00,(JumpTiles3D *)"initWithJumps:amplitude:grid:duration:",_cmd,a1,a2,
-                      a3_0,a3_1,unaff_r4);
+                     (self_00,"initWithJumps:amplitude:grid:duration:",a1,a2,a3_0,a3_1,a4);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -831,21 +735,19 @@ JumpTiles3D::actionWithJumps_amplitude_grid_duration_
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-JumpTiles3D::initWithJumps_amplitude_grid_duration_
-          (JumpTiles3D *this,JumpTiles3D *self,char *_cmd,int a1,float a2,int a3_0,int a3_1,float a4
-          )
+void * JumpTiles3D::initWithJumps_amplitude_grid_duration_
+                 (JumpTiles3D *self,char *_cmd,int a1,float a2,int a3_0,int a3_1,float a4)
 
 {
   void *pvVar1;
   objc_super local_18;
   
   local_18.super_class = &objc::class_t::JumpTiles3D;
-  local_18.receiver = (ID)this;
-  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a2,a3_0,a3_1);
+  local_18.receiver = (ID)self;
+  pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"initWithSize:duration:",a3_0,a3_1,a4);
   if (pvVar1 != (void *)0x0) {
-    *(char **)((int)pvVar1 + 0x20) = _cmd;
-    *(int *)((int)pvVar1 + 0x24) = a1;
+    *(int *)((int)pvVar1 + 0x20) = a1;
+    *(float *)((int)pvVar1 + 0x24) = a2;
     *(undefined4 *)((int)pvVar1 + 0x28) = 0x3f800000;
   }
   return pvVar1;
@@ -987,20 +889,8 @@ void SplitCols::update_(SplitCols *self,char *_cmd,float a1)
 {
   undefined4 in_cr8;
   float fVar1;
-  float in_stack_ffffff28;
-  char *local_90;
-  float local_8c;
-  float fStack_88;
-  float fStack_84;
-  float fStack_80;
-  float local_7c;
-  float fStack_78;
-  float fStack_74;
-  float fStack_70;
-  float local_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
+  uint local_90;
+  _ccQuad3 local_8c;
   float local_58;
   float local_4c;
   float local_40;
@@ -1009,25 +899,25 @@ void SplitCols::update_(SplitCols *self,char *_cmd,float a1)
   
   coprocessor_store(0xb,in_cr8,auStack_2c);
   if (0 < (self->gridSize).x) {
-    local_90 = (char *)0x0;
+    local_90 = 0;
     do {
       TiledGrid3DAction::originalTile_
-                ((TiledGrid3DAction *)&local_8c,(_ccQuad3 *)self,
-                 (TiledGrid3DAction *)"originalTile:",local_90,0,(int)in_stack_ffffff28);
+                (&local_8c,(TiledGrid3DAction *)self,"originalTile:",local_90,0);
       fVar1 = -1.0;
-      if (((uint)local_90 & 1) != 0) {
+      if ((local_90 & 1) != 0) {
         fVar1 = 1.0;
       }
       local_34 = fVar1 * (self->winSize).height * a1;
-      in_stack_ffffff28 = local_34 + fStack_88;
-      local_4c = local_34 + local_7c;
-      local_40 = local_34 + fStack_70;
-      local_34 = local_34 + fStack_64;
-      local_58 = in_stack_ffffff28;
+      local_58 = local_34 + local_8c.field0_0x0.field1_0x4;
+      local_4c = local_34 + local_8c.field1_0xc.field1_0x4;
+      local_40 = local_34 + local_8c.field2_0x18.field1_0x4;
+      local_34 = local_34 + local_8c.field3_0x24.field1_0x4;
       TiledGrid3DAction::setTile_coords_
-                ((TiledGrid3DAction *)self,"setTile:coords:",(int)local_90,0,local_8c,
-                 in_stack_ffffff28,fStack_84,fStack_80,local_4c,fStack_78,fStack_74,local_40,
-                 local_6c,fStack_68,local_34,fStack_60);
+                ((TiledGrid3DAction *)self,"setTile:coords:",local_90,0,
+                 local_8c.field0_0x0.field0_0x0,local_58,local_8c.field0_0x0.field2_0x8,
+                 local_8c.field1_0xc.field0_0x0,local_4c,local_8c.field1_0xc.field2_0x8,
+                 local_8c.field2_0x18.field0_0x0,local_40,local_8c.field2_0x18.field2_0x8,
+                 local_8c.field3_0x24.field0_0x0,local_34,local_8c.field3_0x24.field2_0x8);
       local_90 = local_90 + 1;
     } while ((int)local_90 < (self->gridSize).x);
   }
@@ -1062,20 +952,8 @@ void SplitRows::update_(SplitRows *self,char *_cmd,float a1)
 {
   undefined4 in_cr8;
   float fVar1;
-  float in_stack_ffffff28;
   uint local_90;
-  float local_8c;
-  float fStack_88;
-  float fStack_84;
-  float fStack_80;
-  float local_7c;
-  float fStack_78;
-  float fStack_74;
-  float fStack_70;
-  float local_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
+  _ccQuad3 local_8c;
   float local_5c;
   float local_50;
   float local_44;
@@ -1087,22 +965,22 @@ void SplitRows::update_(SplitRows *self,char *_cmd,float a1)
     local_90 = 0;
     do {
       TiledGrid3DAction::originalTile_
-                ((TiledGrid3DAction *)&local_8c,(_ccQuad3 *)self,
-                 (TiledGrid3DAction *)"originalTile:",(char *)0x0,local_90,(int)in_stack_ffffff28);
+                (&local_8c,(TiledGrid3DAction *)self,"originalTile:",0,local_90);
       fVar1 = -1.0;
       if ((local_90 & 1) != 0) {
         fVar1 = 1.0;
       }
       local_38 = fVar1 * (self->winSize).width * a1;
-      local_5c = local_38 + local_8c;
-      local_50 = local_38 + fStack_80;
-      local_44 = local_38 + fStack_74;
-      local_38 = local_38 + fStack_68;
-      in_stack_ffffff28 = fStack_88;
+      local_5c = local_38 + local_8c.field0_0x0.field0_0x0;
+      local_50 = local_38 + local_8c.field1_0xc.field0_0x0;
+      local_44 = local_38 + local_8c.field2_0x18.field0_0x0;
+      local_38 = local_38 + local_8c.field3_0x24.field0_0x0;
       TiledGrid3DAction::setTile_coords_
-                ((TiledGrid3DAction *)self,"setTile:coords:",0,local_90,local_5c,fStack_88,fStack_84
-                 ,local_50,local_7c,fStack_78,local_44,fStack_70,local_6c,local_38,fStack_64,
-                 fStack_60);
+                ((TiledGrid3DAction *)self,"setTile:coords:",0,local_90,local_5c,
+                 local_8c.field0_0x0.field1_0x4,local_8c.field0_0x0.field2_0x8,local_50,
+                 local_8c.field1_0xc.field1_0x4,local_8c.field1_0xc.field2_0x8,local_44,
+                 local_8c.field2_0x18.field1_0x4,local_8c.field2_0x18.field2_0x8,local_38,
+                 local_8c.field3_0x24.field1_0x4,local_8c.field3_0x24.field2_0x8);
       local_90 = local_90 + 1;
     } while ((int)local_90 < (self->gridSize).y);
   }
@@ -1146,20 +1024,8 @@ void JumpTiles3D::update_(JumpTiles3D *self,char *_cmd,float a1)
   float fVar6;
   float fVar7;
   float fVar8;
-  float in_stack_ffffff2c;
-  char *local_a0;
-  float local_9c;
-  float fStack_98;
-  float fStack_94;
-  float fStack_90;
-  float local_8c;
-  float fStack_88;
-  float fStack_84;
-  float fStack_80;
-  float local_7c;
-  float fStack_78;
-  float fStack_74;
-  float fStack_70;
+  int local_a0;
+  _ccQuad3 local_9c;
   float local_6c;
   float fStack_68;
   float local_64;
@@ -1185,7 +1051,7 @@ void JumpTiles3D::update_(JumpTiles3D *self,char *_cmd,float a1)
   fVar3 = (float)_sinf(fVar4 + (a1 * fVar8 + a1 * fVar8) * fVar4);
   iVar1 = (self->gridSize).x;
   if (0 < iVar1) {
-    local_a0 = (char *)0x0;
+    local_a0 = 0;
   }
   fVar6 = fVar6 * fVar7 * fVar3;
   if (0 < iVar1) {
@@ -1194,35 +1060,37 @@ void JumpTiles3D::update_(JumpTiles3D *self,char *_cmd,float a1)
         iVar1 = 0;
         do {
           TiledGrid3DAction::originalTile_
-                    ((TiledGrid3DAction *)&local_9c,(_ccQuad3 *)self,
-                     (TiledGrid3DAction *)"originalTile:",local_a0,iVar1,(int)in_stack_ffffff2c);
-          local_6c = local_9c;
-          fStack_68 = fStack_98;
-          fStack_60 = fStack_90;
-          local_5c = local_8c;
-          fStack_54 = fStack_84;
-          fStack_50 = fStack_80;
-          fStack_48 = fStack_78;
-          fStack_44 = fStack_74;
+                    (&local_9c,(TiledGrid3DAction *)self,"originalTile:",local_a0,iVar1);
+          local_6c = local_9c.field0_0x0.field0_0x0;
+          fStack_68 = local_9c.field0_0x0.field1_0x4;
+          fStack_60 = local_9c.field1_0xc.field0_0x0;
+          local_5c = local_9c.field1_0xc.field1_0x4;
+          fStack_54 = local_9c.field2_0x18.field0_0x0;
+          fStack_50 = local_9c.field2_0x18.field1_0x4;
+          fStack_48 = local_9c.field3_0x24.field0_0x0;
+          fStack_44 = local_9c.field3_0x24.field1_0x4;
           fVar3 = fVar5;
-          if (((uint)(local_a0 + iVar1) & 1) != 0) {
+          if ((local_a0 + iVar1 & 1U) != 0) {
             fVar3 = fVar6;
           }
-          local_40 = fVar3 + fStack_70;
-          local_64 = fVar3 + fStack_94;
-          local_58 = fVar3 + fStack_88;
-          local_4c = fVar3 + local_7c;
+          local_40 = fVar3 + local_9c.field3_0x24.field2_0x8;
+          local_64 = fVar3 + local_9c.field0_0x0.field2_0x8;
+          local_58 = fVar3 + local_9c.field1_0xc.field2_0x8;
+          local_4c = fVar3 + local_9c.field2_0x18.field2_0x8;
           iVar2 = iVar1 + 1;
-          in_stack_ffffff2c = fStack_98;
           TiledGrid3DAction::setTile_coords_
-                    ((TiledGrid3DAction *)self,"setTile:coords:",(int)local_a0,iVar1,local_9c,
-                     fStack_98,fVar3 + fStack_94,fStack_90,local_8c,fVar3 + fStack_88,fStack_84,
-                     fStack_80,fVar3 + local_7c,fStack_78,fStack_74,fVar3 + fStack_70);
+                    ((TiledGrid3DAction *)self,"setTile:coords:",local_a0,iVar1,
+                     local_9c.field0_0x0.field0_0x0,local_9c.field0_0x0.field1_0x4,
+                     fVar3 + local_9c.field0_0x0.field2_0x8,local_9c.field1_0xc.field0_0x0,
+                     local_9c.field1_0xc.field1_0x4,fVar3 + local_9c.field1_0xc.field2_0x8,
+                     local_9c.field2_0x18.field0_0x0,local_9c.field2_0x18.field1_0x4,
+                     fVar3 + local_9c.field2_0x18.field2_0x8,local_9c.field3_0x24.field0_0x0,
+                     local_9c.field3_0x24.field1_0x4,fVar3 + local_9c.field3_0x24.field2_0x8);
           iVar1 = iVar2;
         } while (iVar2 < (self->gridSize).y);
       }
       local_a0 = local_a0 + 1;
-    } while ((int)local_a0 < (self->gridSize).x);
+    } while (local_a0 < (self->gridSize).x);
   }
   coprocessor_load(0xb,in_cr8,auStack_3c);
   return;
@@ -1236,22 +1104,14 @@ void JumpTiles3D::update_(JumpTiles3D *self,char *_cmd,float a1)
 void WavesTiles3D::update_(WavesTiles3D *self,char *_cmd,float a1)
 
 {
-  int a1_0;
+  int a1_1;
   int iVar1;
   uint in_fpscr;
   undefined4 in_cr8;
   float fVar2;
   float fVar3;
-  float in_stack_ffffff3c;
-  char *local_90;
-  float local_8c;
-  float fStack_88;
-  float fStack_80;
-  float local_7c;
-  float fStack_74;
-  float fStack_70;
-  float fStack_68;
-  float fStack_64;
+  int local_90;
+  _ccQuad3 local_8c;
   float local_5c;
   float local_58;
   float local_54;
@@ -1268,40 +1128,40 @@ void WavesTiles3D::update_(WavesTiles3D *self,char *_cmd,float a1)
   
   coprocessor_store(0xb,in_cr8,auStack_2c);
   if (0 < (self->gridSize).x) {
-    local_90 = (char *)0x0;
+    local_90 = 0;
     fVar3 = a1 * 3.1415927;
-    local_58 = in_stack_ffffff3c;
     do {
       if (0 < (self->gridSize).y) {
-        a1_0 = 0;
+        a1_1 = 0;
         do {
           TiledGrid3DAction::originalTile_
-                    ((TiledGrid3DAction *)&local_8c,(_ccQuad3 *)self,
-                     (TiledGrid3DAction *)"originalTile:",local_90,a1_0,(int)local_58);
-          local_5c = local_8c;
-          local_58 = fStack_88;
-          fStack_50 = fStack_80;
-          local_4c = local_7c;
-          fStack_44 = fStack_74;
-          fStack_40 = fStack_70;
-          fStack_38 = fStack_68;
-          fStack_34 = fStack_64;
+                    (&local_8c,(TiledGrid3DAction *)self,"originalTile:",local_90,a1_1);
+          local_5c = local_8c.field0_0x0.field0_0x0;
+          local_58 = local_8c.field0_0x0.field1_0x4;
+          fStack_50 = local_8c.field1_0xc.field0_0x0;
+          local_4c = local_8c.field1_0xc.field1_0x4;
+          fStack_44 = local_8c.field2_0x18.field0_0x0;
+          fStack_40 = local_8c.field2_0x18.field1_0x4;
+          fStack_38 = local_8c.field3_0x24.field0_0x0;
+          fStack_34 = local_8c.field3_0x24.field1_0x4;
           fVar2 = (float)VectorSignedToFloat(self->waves,(byte)(in_fpscr >> 0x16) & 3);
-          fVar2 = (float)_sinf(fVar2 * fVar3 + fVar2 * fVar3 + (fStack_88 + local_8c) * 0.01);
-          iVar1 = a1_0 + 1;
+          fVar2 = (float)_sinf(fVar2 * fVar3 + fVar2 * fVar3 +
+                               (local_8c.field0_0x0.field1_0x4 + local_8c.field0_0x0.field0_0x0) *
+                               0.01);
+          iVar1 = a1_1 + 1;
           local_54 = fVar2 * self->amplitude * self->amplitudeRate;
           local_48 = local_54;
           local_3c = local_54;
           local_30 = local_54;
           TiledGrid3DAction::setTile_coords_
-                    ((TiledGrid3DAction *)self,"setTile:coords:",(int)local_90,a1_0,local_5c,
-                     local_58,local_54,fStack_50,local_4c,local_54,fStack_44,fStack_40,local_54,
-                     fStack_38,fStack_34,local_54);
-          a1_0 = iVar1;
+                    ((TiledGrid3DAction *)self,"setTile:coords:",local_90,a1_1,local_5c,local_58,
+                     local_54,fStack_50,local_4c,local_54,fStack_44,fStack_40,local_54,fStack_38,
+                     fStack_34,local_54);
+          a1_1 = iVar1;
         } while (iVar1 < (self->gridSize).y);
       }
       local_90 = local_90 + 1;
-    } while ((int)local_90 < (self->gridSize).x);
+    } while (local_90 < (self->gridSize).x);
   }
   coprocessor_load(0xb,in_cr8,auStack_2c);
   return;
@@ -1316,8 +1176,6 @@ void TurnOffTiles::update_(TurnOffTiles *self,char *_cmd,float a1)
 
 {
   int a1_1;
-  char *_cmd_00;
-  int *a1_1_00;
   int iVar1;
   undefined4 uVar2;
   int iVar3;
@@ -1331,22 +1189,21 @@ void TurnOffTiles::update_(TurnOffTiles *self,char *_cmd,float a1)
   fVar4 = (float)VectorSignedToFloat(self->tilesCount,(byte)(in_fpscr >> 0x16) & 3);
   iVar5 = (int)(fVar4 * a1);
   if (0 < self->tilesCount) {
-    a1_1_00 = &tilesCount;
     iVar3 = 0;
     do {
       while( true ) {
         uVar2 = *(undefined4 *)((int)self->tilesOrder + iVar3 * 4);
         iVar1 = (self->gridSize).y;
         a1_1 = ___modsi3(uVar2,iVar1);
-        _cmd_00 = (char *)___divsi3(uVar2,iVar1);
+        iVar1 = ___divsi3(uVar2,iVar1);
         if (iVar3 < iVar5) break;
-        turnOnTile_((TurnOffTiles *)self,(TurnOffTiles *)"turnOnTile:",_cmd_00,a1_1,(int)a1_1_00);
+        turnOnTile_(self,"turnOnTile:",iVar1,a1_1);
         iVar3 = iVar3 + 1;
-        if (*(int *)((int)&self->isa + *a1_1_00) <= iVar3) goto LAB_00132058;
+        if (self->tilesCount <= iVar3) goto LAB_00132058;
       }
-      turnOffTile_(self,"turnOffTile:",(int)_cmd_00,a1_1);
+      turnOffTile_(self,"turnOffTile:",iVar1,a1_1);
       iVar3 = iVar3 + 1;
-    } while (iVar3 < *(int *)((int)&self->isa + *a1_1_00));
+    } while (iVar3 < self->tilesCount);
   }
 LAB_00132058:
   coprocessor_load(0xb,in_cr8,auStack_2c);
@@ -1361,39 +1218,31 @@ LAB_00132058:
 void FadeOutTRTiles::update_(FadeOutTRTiles *self,char *_cmd,float a1)
 
 {
-  float a1_1;
-  int a1_0;
   float a2;
-  char *local_24;
+  int a1_1;
+  int local_24;
   
   if (0 < (self->gridSize).x) {
-    local_24 = (char *)0x0;
+    local_24 = 0;
     do {
       if (0 < (self->gridSize).y) {
-        a1_0 = 0;
-        a2 = a1;
+        a1_1 = 0;
         do {
-          a1 = a2;
-          a1_1 = testFunc_time_((FadeOutTRTiles *)self,(FadeOutTRTiles *)"testFunc:time:",local_24,
-                                a1_0,(int)a2,a2);
-          if (a1_1 == 0.0) {
-            turnOffTile_(self,"turnOffTile:",(int)local_24,a1_0);
+          a2 = testFunc_time_(self,"testFunc:time:",local_24,a1_1,a1);
+          if (a2 == 0.0) {
+            turnOffTile_(self,"turnOffTile:",local_24,a1_1);
           }
-          else if (a1_1 < 1.0) {
-            transformTile_distance_
-                      ((FadeOutTRTiles *)self,(FadeOutTRTiles *)"transformTile:distance:",local_24,
-                       a1_0,(int)a1_1,a1);
+          else if (a2 < 1.0) {
+            transformTile_distance_(self,"transformTile:distance:",local_24,a1_1,a2);
           }
           else {
-            turnOnTile_((FadeOutTRTiles *)self,(FadeOutTRTiles *)"turnOnTile:",local_24,a1_0,(int)a2
-                       );
+            turnOnTile_(self,"turnOnTile:",local_24,a1_1);
           }
-          a1_0 = a1_0 + 1;
-          a2 = a1;
-        } while (a1_0 < (self->gridSize).y);
+          a1_1 = a1_1 + 1;
+        } while (a1_1 < (self->gridSize).y);
       }
       local_24 = local_24 + 1;
-    } while ((int)local_24 < (self->gridSize).x);
+    } while (local_24 < (self->gridSize).x);
   }
   return;
 }
@@ -1447,21 +1296,9 @@ void ShatteredTiles3D::update_(ShatteredTiles3D *self,char *_cmd,float a1)
   uint in_fpscr;
   undefined4 in_cr8;
   float fVar3;
-  float in_stack_ffffff38;
-  char *local_94;
+  int local_94;
   int local_90;
-  float local_8c;
-  float fStack_88;
-  float fStack_84;
-  float fStack_80;
-  float local_7c;
-  float fStack_78;
-  float fStack_74;
-  float fStack_70;
-  float local_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
+  _ccQuad3 local_8c;
   float local_5c;
   float local_58;
   float local_54;
@@ -1479,27 +1316,25 @@ void ShatteredTiles3D::update_(ShatteredTiles3D *self,char *_cmd,float a1)
   coprocessor_store(0xb,in_cr8,auStack_2c);
   if (self->once == '\0') {
     if (0 < (self->gridSize).x) {
-      local_94 = (char *)0x0;
+      local_94 = 0;
       do {
         if (0 < (self->gridSize).y) {
           local_90 = 0;
           do {
             TiledGrid3DAction::originalTile_
-                      ((TiledGrid3DAction *)&local_8c,(_ccQuad3 *)self,
-                       (TiledGrid3DAction *)"originalTile:",local_94,local_90,(int)in_stack_ffffff38
-                      );
-            local_58 = fStack_88;
-            local_54 = fStack_84;
-            local_50 = fStack_80;
-            local_4c = local_7c;
-            local_48 = fStack_78;
-            local_44 = fStack_74;
-            local_40 = fStack_70;
-            local_3c = local_6c;
-            local_38 = fStack_68;
-            local_34 = fStack_64;
-            local_30 = fStack_60;
-            fVar3 = local_8c;
+                      (&local_8c,(TiledGrid3DAction *)self,"originalTile:",local_94,local_90);
+            local_58 = local_8c.field0_0x0.field1_0x4;
+            local_54 = local_8c.field0_0x0.field2_0x8;
+            local_50 = local_8c.field1_0xc.field0_0x0;
+            local_4c = local_8c.field1_0xc.field1_0x4;
+            local_48 = local_8c.field1_0xc.field2_0x8;
+            local_44 = local_8c.field2_0x18.field0_0x0;
+            local_40 = local_8c.field2_0x18.field1_0x4;
+            local_3c = local_8c.field2_0x18.field2_0x8;
+            local_38 = local_8c.field3_0x24.field0_0x0;
+            local_34 = local_8c.field3_0x24.field1_0x4;
+            local_30 = local_8c.field3_0x24.field2_0x8;
+            fVar3 = local_8c.field0_0x0.field0_0x0;
             iVar1 = _rand();
             iVar2 = self->randrange;
             iVar1 = ___modsi3(iVar1,iVar2 << 1);
@@ -1562,16 +1397,15 @@ void ShatteredTiles3D::update_(ShatteredTiles3D *self,char *_cmd,float a1)
               fVar3 = (float)VectorSignedToFloat(iVar1 - iVar2,(byte)(in_fpscr >> 0x16) & 3);
               local_30 = local_30 + fVar3;
             }
-            in_stack_ffffff38 = local_58;
             TiledGrid3DAction::setTile_coords_
-                      ((TiledGrid3DAction *)self,"setTile:coords:",(int)local_94,local_90,local_5c,
+                      ((TiledGrid3DAction *)self,"setTile:coords:",local_94,local_90,local_5c,
                        local_58,local_54,local_50,local_4c,local_48,local_44,local_40,local_3c,
                        local_38,local_34,local_30);
             local_90 = local_90 + 1;
           } while (local_90 < (self->gridSize).y);
         }
         local_94 = local_94 + 1;
-      } while ((int)local_94 < (self->gridSize).x);
+      } while (local_94 < (self->gridSize).x);
     }
     self->once = '\x01';
   }
@@ -1593,21 +1427,9 @@ void ShakyTiles3D::update_(ShakyTiles3D *self,char *_cmd,float a1)
   uint in_fpscr;
   undefined4 in_cr8;
   float fVar3;
-  float in_stack_ffffff38;
-  char *local_94;
+  int local_94;
   int local_90;
-  float local_8c;
-  float fStack_88;
-  float fStack_84;
-  float fStack_80;
-  float local_7c;
-  float fStack_78;
-  float fStack_74;
-  float fStack_70;
-  float local_6c;
-  float fStack_68;
-  float fStack_64;
-  float fStack_60;
+  _ccQuad3 local_8c;
   float local_5c;
   float local_58;
   float local_54;
@@ -1624,26 +1446,25 @@ void ShakyTiles3D::update_(ShakyTiles3D *self,char *_cmd,float a1)
   
   coprocessor_store(0xb,in_cr8,auStack_2c);
   if (0 < (self->gridSize).x) {
-    local_94 = (char *)0x0;
+    local_94 = 0;
     do {
       if (0 < (self->gridSize).y) {
         local_90 = 0;
         do {
           TiledGrid3DAction::originalTile_
-                    ((TiledGrid3DAction *)&local_8c,(_ccQuad3 *)self,
-                     (TiledGrid3DAction *)"originalTile:",local_94,local_90,(int)in_stack_ffffff38);
-          local_58 = fStack_88;
-          local_54 = fStack_84;
-          local_50 = fStack_80;
-          local_4c = local_7c;
-          local_48 = fStack_78;
-          local_44 = fStack_74;
-          local_40 = fStack_70;
-          local_3c = local_6c;
-          local_38 = fStack_68;
-          local_34 = fStack_64;
-          local_30 = fStack_60;
-          fVar3 = local_8c;
+                    (&local_8c,(TiledGrid3DAction *)self,"originalTile:",local_94,local_90);
+          local_58 = local_8c.field0_0x0.field1_0x4;
+          local_54 = local_8c.field0_0x0.field2_0x8;
+          local_50 = local_8c.field1_0xc.field0_0x0;
+          local_4c = local_8c.field1_0xc.field1_0x4;
+          local_48 = local_8c.field1_0xc.field2_0x8;
+          local_44 = local_8c.field2_0x18.field0_0x0;
+          local_40 = local_8c.field2_0x18.field1_0x4;
+          local_3c = local_8c.field2_0x18.field2_0x8;
+          local_38 = local_8c.field3_0x24.field0_0x0;
+          local_34 = local_8c.field3_0x24.field1_0x4;
+          local_30 = local_8c.field3_0x24.field2_0x8;
+          fVar3 = local_8c.field0_0x0.field0_0x0;
           iVar1 = _rand();
           iVar2 = self->randrange;
           iVar1 = ___modsi3(iVar1,iVar2 << 1);
@@ -1706,16 +1527,15 @@ void ShakyTiles3D::update_(ShakyTiles3D *self,char *_cmd,float a1)
             fVar3 = (float)VectorSignedToFloat(iVar1 - iVar2,(byte)(in_fpscr >> 0x16) & 3);
             local_30 = local_30 + fVar3;
           }
-          in_stack_ffffff38 = local_58;
           TiledGrid3DAction::setTile_coords_
-                    ((TiledGrid3DAction *)self,"setTile:coords:",(int)local_94,local_90,local_5c,
-                     local_58,local_54,local_50,local_4c,local_48,local_44,local_40,local_3c,
-                     local_38,local_34,local_30);
+                    ((TiledGrid3DAction *)self,"setTile:coords:",local_94,local_90,local_5c,local_58
+                     ,local_54,local_50,local_4c,local_48,local_44,local_40,local_3c,local_38,
+                     local_34,local_30);
           local_90 = local_90 + 1;
         } while (local_90 < (self->gridSize).y);
       }
       local_94 = local_94 + 1;
-    } while ((int)local_94 < (self->gridSize).x);
+    } while (local_94 < (self->gridSize).x);
   }
   coprocessor_load(0xb,in_cr8,auStack_2c);
   return;
@@ -1840,27 +1660,25 @@ void ShuffleTiles::start(ShuffleTiles *self,char *_cmd)
 
 /* Function Stack Size: 0x14 bytes */
 
-float __thiscall
-FadeOutDownTiles::testFunc_time_
-          (FadeOutDownTiles *this,FadeOutDownTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
+float FadeOutDownTiles::testFunc_time_(FadeOutDownTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
 
 {
-  uint in_fpscr;
   float fVar1;
+  uint in_fpscr;
   float fVar2;
   
-  VectorSignedToFloat(*(undefined4 *)(this + 0x18),(byte)(in_fpscr >> 0x16) & 3);
-  fVar1 = (float)VectorSignedToFloat(*(float *)(this + 0x1c),(byte)(in_fpscr >> 0x16) & 3);
-  fVar2 = *(float *)(this + 0x1c);
-  if (a1_0 == 0) {
-    fVar2 = 1.0;
+  fVar1 = (float)(self->gridSize).y;
+  VectorSignedToFloat((self->gridSize).x,(byte)(in_fpscr >> 0x16) & 3);
+  fVar2 = (float)VectorSignedToFloat(fVar1,(byte)(in_fpscr >> 0x16) & 3);
+  if (a1_1 == 0) {
+    fVar1 = 1.0;
   }
-  if (a1_0 == 0) {
-    return fVar2;
+  if (a1_1 == 0) {
+    return fVar1;
   }
-  fVar2 = (float)VectorSignedToFloat(a1_0,(byte)(in_fpscr >> 0x16) & 3);
-  fVar2 = (float)_powf(((1.0 - (float)a1_1) * fVar1) / fVar2,0x40c00000);
-  return fVar2;
+  fVar1 = (float)VectorSignedToFloat(a1_1,(byte)(in_fpscr >> 0x16) & 3);
+  fVar1 = (float)_powf(((1.0 - a2) * fVar2) / fVar1,0x40c00000);
+  return fVar1;
 }
 
 
@@ -1868,9 +1686,7 @@ FadeOutDownTiles::testFunc_time_
 
 /* Function Stack Size: 0x14 bytes */
 
-float __thiscall
-FadeOutUpTiles::testFunc_time_
-          (FadeOutUpTiles *this,FadeOutUpTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
+float FadeOutUpTiles::testFunc_time_(FadeOutUpTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
 
 {
   uint uVar1;
@@ -1878,11 +1694,11 @@ FadeOutUpTiles::testFunc_time_
   float fVar2;
   float fVar3;
   
-  fVar2 = (float)VectorSignedToFloat(*(undefined4 *)(this + 0x1c),(byte)(in_fpscr >> 0x16) & 3);
-  uVar1 = in_fpscr & 0xfffffff | (uint)((float)a1_1 * fVar2 == 0.0) << 0x1e;
+  fVar2 = (float)VectorSignedToFloat((self->gridSize).y,(byte)(in_fpscr >> 0x16) & 3);
+  uVar1 = in_fpscr & 0xfffffff | (uint)(a2 * fVar2 == 0.0) << 0x1e;
   if (!SUB41(uVar1 >> 0x1e,0)) {
-    fVar3 = (float)VectorSignedToFloat(a1_0,(byte)(uVar1 >> 0x16) & 3);
-    fVar2 = (float)_powf(fVar3 / ((float)a1_1 * fVar2),0x40c00000);
+    fVar3 = (float)VectorSignedToFloat(a1_1,(byte)(uVar1 >> 0x16) & 3);
+    fVar2 = (float)_powf(fVar3 / (a2 * fVar2),0x40c00000);
     return fVar2;
   }
   return 1.0;
@@ -1893,31 +1709,28 @@ FadeOutUpTiles::testFunc_time_
 
 /* Function Stack Size: 0x14 bytes */
 
-float __thiscall
-FadeOutBLTiles::testFunc_time_
-          (FadeOutBLTiles *this,FadeOutBLTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
+float FadeOutBLTiles::testFunc_time_(FadeOutBLTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
 
 {
-  char *pcVar1;
+  float fVar1;
+  int iVar2;
   uint in_fpscr;
-  float fVar2;
   float fVar3;
   float fVar4;
   
-  pcVar1 = _cmd + a1_0;
-  fVar3 = (float)VectorSignedToFloat(*(undefined4 *)(this + 0x18),(byte)(in_fpscr >> 0x16) & 3);
-  fVar2 = (float)VectorSignedToFloat(*(float *)(this + 0x1c),(byte)(in_fpscr >> 0x16) & 3);
-  fVar4 = *(float *)(this + 0x1c);
-  if (pcVar1 == (char *)0x0) {
-    fVar4 = 1.0;
+  fVar1 = (float)(self->gridSize).y;
+  iVar2 = a1_0 + a1_1;
+  fVar4 = (float)VectorSignedToFloat((self->gridSize).x,(byte)(in_fpscr >> 0x16) & 3);
+  fVar3 = (float)VectorSignedToFloat(fVar1,(byte)(in_fpscr >> 0x16) & 3);
+  if (iVar2 == 0) {
+    fVar1 = 1.0;
   }
-  if (pcVar1 == (char *)0x0) {
-    return fVar4;
+  if (iVar2 == 0) {
+    return fVar1;
   }
-  fVar4 = (float)VectorSignedToFloat(pcVar1,(byte)(in_fpscr >> 0x16) & 3);
-  fVar4 = (float)_powf(((1.0 - (float)a1_1) * fVar2 + (1.0 - (float)a1_1) * fVar3) / fVar4,
-                       0x40c00000);
-  return fVar4;
+  fVar1 = (float)VectorSignedToFloat(iVar2,(byte)(in_fpscr >> 0x16) & 3);
+  fVar1 = (float)_powf(((1.0 - a2) * fVar3 + (1.0 - a2) * fVar4) / fVar1,0x40c00000);
+  return fVar1;
 }
 
 
@@ -1925,9 +1738,7 @@ FadeOutBLTiles::testFunc_time_
 
 /* Function Stack Size: 0x14 bytes */
 
-float __thiscall
-FadeOutTRTiles::testFunc_time_
-          (FadeOutTRTiles *this,FadeOutTRTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
+float FadeOutTRTiles::testFunc_time_(FadeOutTRTiles *self,char *_cmd,int a1_0,int a1_1,float a2)
 
 {
   uint uVar1;
@@ -1935,12 +1746,12 @@ FadeOutTRTiles::testFunc_time_
   float fVar2;
   float fVar3;
   
-  fVar3 = (float)VectorSignedToFloat(*(undefined4 *)(this + 0x18),(byte)(in_fpscr >> 0x16) & 3);
-  fVar2 = (float)VectorSignedToFloat(*(undefined4 *)(this + 0x1c),(byte)(in_fpscr >> 0x16) & 3);
-  fVar2 = (float)a1_1 * fVar2 + (float)a1_1 * fVar3;
+  fVar3 = (float)VectorSignedToFloat((self->gridSize).x,(byte)(in_fpscr >> 0x16) & 3);
+  fVar2 = (float)VectorSignedToFloat((self->gridSize).y,(byte)(in_fpscr >> 0x16) & 3);
+  fVar2 = a2 * fVar2 + a2 * fVar3;
   uVar1 = in_fpscr & 0xfffffff | (uint)(fVar2 == 0.0) << 0x1e;
   if (!SUB41(uVar1 >> 0x1e,0)) {
-    fVar3 = (float)VectorSignedToFloat(_cmd + a1_0,(byte)(uVar1 >> 0x16) & 3);
+    fVar3 = (float)VectorSignedToFloat(a1_0 + a1_1,(byte)(uVar1 >> 0x16) & 3);
     fVar2 = (float)_powf(fVar3 / fVar2,0x40c00000);
     return fVar2;
   }

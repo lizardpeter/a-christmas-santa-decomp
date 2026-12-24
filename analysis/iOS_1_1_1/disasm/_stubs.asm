@@ -1674,11 +1674,11 @@ LAB_000043b8:
 
 ; 00349006  release
 
-; 00349007  init
+; 00349007  dictionaryWithCapacity:
 
-; 00349008  autorelease
+; 00349008  init
 
-; 00349009  dictionaryWithCapacity:
+; 00349009  autorelease
 
 ; 0034900A  new
 
@@ -1710,11 +1710,11 @@ LAB_000043b8:
 
 ; 00349205  initWithCapacity:
 
-; 00349206  init
+; 00349206  stringWithString:
 
-; 00349207  stringWithString:
+; 00349207  dataUsingEncoding:
 
-; 00349208  dataUsingEncoding:
+; 00349208  init
 
 ; 00349209  UTF8String
 
@@ -1908,15 +1908,15 @@ LAB_000043b8:
 
 ; 0034A505  setObject:forKey:
 
-; 0034A506  boolForKey:
+; 0034A506  stringForKey:
 
-; 0034A507  stringForKey:
+; 0034A507  boolForKey:
 
 ; 0034A508  isEqualToString:
 
-; 0034A509  removeObjectForKey:
+; 0034A509  setBool:forKey:
 
-; 0034A50A  setBool:forKey:
+; 0034A50A  removeObjectForKey:
 
 ; 0034A50B  objectForKey:
 
@@ -2028,11 +2028,11 @@ LAB_000043b8:
 
 ; 0034AB09  setApplicationIconBadgeNumber:
 
-; 0034AB0A  statusBarOrientation
+; 0034AB0A  setStatusBarOrientation:animated:
 
-; 0034AB0B  setStatusBarOrientation:
+; 0034AB0B  statusBarOrientation
 
-; 0034AB0C  setStatusBarOrientation:animated:
+; 0034AB0C  setStatusBarOrientation:
 
 ; 0034AB0D  setNetworkActivityIndicatorVisible:
 
@@ -2042,9 +2042,9 @@ LAB_000043b8:
 
 ; 0034AB10  addSubview:
 
-; 0034AB11  setStatusBarStyle:animated:
+; 0034AB11  statusBarStyle
 
-; 0034AB12  statusBarStyle
+; 0034AB12  setStatusBarStyle:animated:
 
 ; 0034AC01  alloc
 

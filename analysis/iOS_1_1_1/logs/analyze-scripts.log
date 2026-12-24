@@ -1,4 +1,4 @@
-2026-12-23 20:44:37 INFO  PrepAnalysis.java> JVM max heap: 5120 MB, processors: 2  
-2026-12-23 20:47:03 INFO  ApplyObjC.java> ApplyObjC: 145 functions created, 466 classes, 6187 prototypes (0 failed), 4390 constants  
-2026-12-23 20:47:07 INFO  ExportAll.java> exported 5000 functions  
-2026-12-23 20:47:08 INFO  ExportAll.java> functions: 7563  
+2026-12-23 21:16:51 INFO  PrepAnalysis.java> JVM max heap: 5120 MB, processors: 2  
+2026-12-23 21:19:11 INFO  ApplyObjC.java> ApplyObjC: 145 functions created, 466 classes, 6187 prototypes (0 failed), 4390 constants  
+2026-12-23 21:19:15 INFO  ExportAll.java> exported 5000 functions  
+2026-12-23 21:19:16 INFO  ExportAll.java> functions: 7563  

@@ -228,7 +228,8 @@ public class ApplyObjC extends GhidraScript {
 					}
 					n++;
 				}
-				f.updateFunction(null, new ReturnParameterImpl(ret == null ? VoidDataType.dataType : ret, currentProgram),
+				// not the default for a function in a class namespace, which would add a C++ `this`
+				f.updateFunction("__stdcall", new ReturnParameterImpl(ret == null ? VoidDataType.dataType : ret, currentProgram),
 						ps, FunctionUpdateType.DYNAMIC_STORAGE_ALL_PARAMS, true, SourceType.IMPORTED);
 				typed++;
 			}

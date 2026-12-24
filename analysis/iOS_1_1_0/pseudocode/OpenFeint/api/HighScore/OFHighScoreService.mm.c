@@ -149,14 +149,13 @@ void OFHighScoreService::_onSetHighScore_nextCall_
 
 /* Function Stack Size: 0x1c bytes */
 
-void __thiscall
-OFHighScoreService::setHighScore_forLeaderboard_onSuccess_onFailure_
-          (OFHighScoreService *this,void *self,char *_cmd,longlong a1,void *a2,void *a3,void *a4)
+void OFHighScoreService::setHighScore_forLeaderboard_onSuccess_onFailure_
+               (void *self,char *_cmd,longlong a1,void *a2,void *a3,void *a4)
 
 {
   _objc_msgSend((ID)&objc::class_t::OFHighScoreService,
-                "setHighScore:withDisplayText:forLeaderboard:silently:onSuccess:onFailure:",_cmd,a2,
-                0,(undefined4)a1,0,a1._4_4_,a3);
+                "setHighScore:withDisplayText:forLeaderboard:silently:onSuccess:onFailure:",a2,a3,0,
+                (undefined4)a1,0,a1._4_4_,a4);
   return;
 }
 
@@ -165,17 +164,13 @@ OFHighScoreService::setHighScore_forLeaderboard_onSuccess_onFailure_
 
 /* Function Stack Size: 0x20 bytes */
 
-void __thiscall
-OFHighScoreService::setHighScore_forLeaderboard_silently_onSuccess_onFailure_
-          (OFHighScoreService *this,void *self,char *_cmd,longlong a1,void *a2,char a3,void *a4,
-          void *a5)
+void OFHighScoreService::setHighScore_forLeaderboard_silently_onSuccess_onFailure_
+               (void *self,char *_cmd,longlong a1,void *a2,char a3,void *a4,void *a5)
 
 {
-  undefined3 in_stack_00000009;
-  
   _objc_msgSend((ID)&objc::class_t::OFHighScoreService,
-                "setHighScore:withDisplayText:forLeaderboard:silently:onSuccess:onFailure:",_cmd,a2,
-                0,(undefined4)a1,(int)a1._4_1_,_a3,a4);
+                "setHighScore:withDisplayText:forLeaderboard:silently:onSuccess:onFailure:",a2,
+                (int)a3,0,(undefined4)a1,(int)a1._4_1_,a4,a5);
   return;
 }
 
@@ -184,15 +179,13 @@ OFHighScoreService::setHighScore_forLeaderboard_silently_onSuccess_onFailure_
 
 /* Function Stack Size: 0x20 bytes */
 
-void __thiscall
-OFHighScoreService::setHighScore_withDisplayText_forLeaderboard_onSuccess_onFailure_
-          (OFHighScoreService *this,void *self,char *_cmd,longlong a1,void *a2,void *a3,void *a4,
-          void *a5)
+void OFHighScoreService::setHighScore_withDisplayText_forLeaderboard_onSuccess_onFailure_
+               (void *self,char *_cmd,longlong a1,void *a2,void *a3,void *a4,void *a5)
 
 {
   _objc_msgSend((ID)&objc::class_t::OFHighScoreService,
-                "setHighScore:withDisplayText:forLeaderboard:silently:onSuccess:onFailure:",_cmd,a2,
-                (undefined4)a1,a1._4_4_,0,a3,a4);
+                "setHighScore:withDisplayText:forLeaderboard:silently:onSuccess:onFailure:",a2,a3,
+                (undefined4)a1,a1._4_4_,0,a4,a5);
   return;
 }
 
@@ -406,24 +399,21 @@ void OFHighScoreService::getAllHighScoresForLoggedInUser_onFailure_optionalMessa
 
 /* Function Stack Size: 0x24 bytes */
 
-void __thiscall
-OFHighScoreService::setHighScore_withDisplayText_forLeaderboard_silently_onSuccess_onFailure_
-          (OFHighScoreService *this,void *self,char *_cmd,longlong a1,void *a2,void *a3,char a4,
-          void *a5,void *a6)
+void OFHighScoreService::setHighScore_withDisplayText_forLeaderboard_silently_onSuccess_onFailure_
+               (void *self,char *_cmd,longlong a1,void *a2,void *a3,char a4,void *a5,void *a6)
 
 {
   NSObject *pNVar1;
   ID IVar2;
   cfstringStruct *pcVar3;
   undefined4 in_cr8;
-  undefined3 in_stack_0000000d;
   OFDelegate *local_f8;
   void *local_f4;
   NSString *local_f0;
   undefined4 local_ec;
   undefined4 local_e8;
   uint local_e0;
-  OFHighScoreService *local_dc;
+  void *local_dc;
   OFHttpNestedQueryStringWriter *local_d8;
   class_t *local_d4;
   SEL local_d0;
@@ -436,7 +426,7 @@ OFHighScoreService::setHighScore_withDisplayText_forLeaderboard_silently_onSucce
   undefined1 *local_9c;
   undefined1 *local_98;
   undefined1 *local_94;
-  char *local_88;
+  void *local_88;
   void *local_84;
   OFDelegate OStack_80;
   Scope aSStack_70 [8];
@@ -446,13 +436,13 @@ OFHighScoreService::setHighScore_withDisplayText_forLeaderboard_silently_onSucce
   local_9c = &stack0xfffffff8;
   coprocessor_store(0xb,in_cr8,auStack_64);
   local_94 = (undefined1 *)&local_f8;
-  local_e0 = (uint)a3 & 0xff;
+  local_e0 = (uint)(byte)a4;
   local_a4 = PTR_001380b4;
   local_a0 = &::GCC_except_table3;
   local_98 = &LAB_00040cc0;
-  local_dc = this;
-  local_88 = _cmd;
-  local_84 = a2;
+  local_dc = self;
+  local_88 = a2;
+  local_84 = a3;
   __Unwind_SjLj_Register(auStack_bc);
   local_b8 = 0xffffffff;
   local_d8 = operator_new(0x24);
@@ -486,7 +476,7 @@ OFHighScoreService::setHighScore_withDisplayText_forLeaderboard_silently_onSucce
                 "localSetHighScore:forLeaderboard:forUser:displayText:serverDate:addToExisting:",
                 local_88,local_84);
   pNVar1 = (NSObject *)_objc_msgSend((ID)local_dc,"sharedInstance");
-  OFDelegate::OFDelegate(&OStack_80,pNVar1,(objc_selector *)"_onSetHighScore:nextCall:",_a4);
+  OFDelegate::OFDelegate(&OStack_80,pNVar1,(objc_selector *)"_onSetHighScore:nextCall:",a5);
   if (local_e0 == 0) {
     local_d4 = &objc::class_t::OFNotificationData;
     local_d0 = "dataWithText:andCategory:andType:";
@@ -508,7 +498,7 @@ OFHighScoreService::setHighScore_withDisplayText_forLeaderboard_silently_onSucce
   IVar2 = _objc_msgSend((ID)local_dc,"sharedInstance");
   local_f8 = &OStack_80;
   local_f0 = (NSString *)0x0;
-  local_f4 = a5;
+  local_f4 = a6;
   local_ec = 0;
   _objc_msgSend(IVar2,
                 "postAction:withParameters:withSuccess:withFailure:withRequestType:withNotice:",

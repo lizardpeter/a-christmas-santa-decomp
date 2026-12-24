@@ -315,18 +315,17 @@ void * ColorLayer::initWithColor_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-ColorLayer::setContentSize_(ColorLayer *this,ColorLayer *self,char *_cmd,float a1_0,float a1_1)
+void ColorLayer::setContentSize_(ColorLayer *self,char *_cmd,float a1_0,float a1_1)
 
 {
   objc_super local_10;
   
-  *(char **)(this + 0xa4) = _cmd;
-  *(float *)(this + 0xb0) = a1_0;
-  *(char **)(this + 0xb4) = _cmd;
-  *(float *)(this + 0xb8) = a1_0;
+  self->squareVertices[2] = a1_0;
+  self->squareVertices[5] = a1_1;
+  self->squareVertices[6] = a1_0;
+  self->squareVertices[7] = a1_1;
   local_10.super_class = &objc::class_t::ColorLayer;
-  local_10.receiver = (ID)this;
+  local_10.receiver = (ID)self;
   _objc_msgSendSuper2(&local_10,"setContentSize:");
   return;
 }
@@ -456,17 +455,15 @@ uchar ColorLayer::opacity(ColorLayer *self,char *_cmd)
 
 /* Function Stack Size: 0xc bytes */
 
-void * __thiscall
-MultiplexLayer::layerWithLayers_(MultiplexLayer *this,void *self,char *_cmd,void *a1)
+void * MultiplexLayer::layerWithLayers_(void *self,char *_cmd,void *a1)
 
 {
   MultiplexLayer *self_00;
   void *pvVar1;
-  void *pvStack_4;
+  undefined1 auStack_4 [4];
   
-  pvStack_4 = a1;
-  self_00 = (MultiplexLayer *)_objc_msgSend((ID)this,"alloc");
-  pvVar1 = initWithLayers_vaList_(self_00,"initWithLayers:vaList:",_cmd,&pvStack_4);
+  self_00 = (MultiplexLayer *)_objc_msgSend((ID)self,"alloc");
+  pvVar1 = initWithLayers_vaList_(self_00,"initWithLayers:vaList:",a1,auStack_4);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -599,11 +596,10 @@ void MultiplexLayer::switchToAndReleaseMe_(MultiplexLayer *self,char *_cmd,uint 
 void ColorLayer::changeHeight_(ColorLayer *self,char *_cmd,float a1)
 
 {
-  char *in_stack_ffffffe4;
+  CGSize_conflict local_1c;
   
-  CocosNode::contentSize((CGSize_conflict *)&stack0xffffffe4,(CocosNode *)self,"contentSize");
-  setContentSize_((ColorLayer *)self,(ColorLayer *)"setContentSize:",in_stack_ffffffe4,a1,
-                  (float)in_stack_ffffffe4);
+  CocosNode::contentSize(&local_1c,(CocosNode *)self,"contentSize");
+  setContentSize_(self,"setContentSize:",local_1c.field0_0x0,a1);
   return;
 }
 
@@ -615,12 +611,10 @@ void ColorLayer::changeHeight_(ColorLayer *self,char *_cmd,float a1)
 void ColorLayer::changeWidth_(ColorLayer *self,char *_cmd,float a1)
 
 {
-  float in_stack_ffffffe0;
-  float local_1c;
+  CGSize_conflict CStack_20;
   
-  CocosNode::contentSize((CGSize_conflict *)&stack0xffffffe0,(CocosNode *)self,"contentSize");
-  setContentSize_((ColorLayer *)self,(ColorLayer *)"setContentSize:",(char *)a1,local_1c,
-                  in_stack_ffffffe0);
+  CocosNode::contentSize(&CStack_20,(CocosNode *)self,"contentSize");
+  setContentSize_(self,"setContentSize:",a1,CStack_20.field1_0x4);
   return;
 }
 
@@ -632,9 +626,7 @@ void ColorLayer::changeWidth_(ColorLayer *self,char *_cmd,float a1)
 void ColorLayer::changeWidth_height_(ColorLayer *self,char *_cmd,float a1,float a2)
 
 {
-  float unaff_r4;
-  
-  setContentSize_((ColorLayer *)self,(ColorLayer *)"setContentSize:",(char *)a1,a2,unaff_r4);
+  setContentSize_(self,"setContentSize:",a1,a2);
   return;
 }
 

@@ -176,17 +176,19 @@ void * Sequence::actionOne_two_(void *self,char *_cmd,void *a1,void *a2)
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 /* Function Stack Size: 0xc bytes */
 
-void * __thiscall Sequence::actions_(Sequence *this,void *self,char *_cmd,void *a1)
+void * Sequence::actions_(void *self,char *_cmd,void *a1)
 
 {
-  if (_cmd != (char *)0x0) {
-    while (a1 != (void *)0x0) {
-      _cmd = (char *)_objc_msgSend((ID)&objc::class_t::Sequence,"actionOne:two:",_cmd);
-      a1 = *(void **)register0x00000054;
+  int in_r3;
+  
+  if (a1 != (void *)0x0) {
+    while (in_r3 != 0) {
+      a1 = (void *)_objc_msgSend((ID)&objc::class_t::Sequence,"actionOne:two:",a1);
+      in_r3 = *(int *)register0x00000054;
       register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + 4);
     }
   }
-  return _cmd;
+  return a1;
 }
 
 
@@ -608,17 +610,19 @@ void * Repeat::reverse(Repeat *self,char *_cmd)
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 /* Function Stack Size: 0xc bytes */
 
-void * __thiscall Spawn::actions_(Spawn *this,void *self,char *_cmd,void *a1)
+void * Spawn::actions_(void *self,char *_cmd,void *a1)
 
 {
-  if (_cmd != (char *)0x0) {
-    while (a1 != (void *)0x0) {
-      _cmd = (char *)_objc_msgSend((ID)&objc::class_t::Spawn,"actionOne:two:",_cmd);
-      a1 = *(void **)register0x00000054;
+  int in_r3;
+  
+  if (a1 != (void *)0x0) {
+    while (in_r3 != 0) {
+      a1 = (void *)_objc_msgSend((ID)&objc::class_t::Spawn,"actionOne:two:",a1);
+      in_r3 = *(int *)register0x00000054;
       register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + 4);
     }
   }
-  return _cmd;
+  return a1;
 }
 
 
@@ -1013,18 +1017,14 @@ void * RotateBy::reverse(RotateBy *self,char *_cmd)
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-MoveTo::actionWithDuration_position_
-          (MoveTo *this,void *self,char *_cmd,float a1,float a2_0,float a2_1)
+void * MoveTo::actionWithDuration_position_(void *self,char *_cmd,float a1,float a2_0,float a2_1)
 
 {
-  MoveTo *this_00;
+  MoveTo *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (MoveTo *)_objc_msgSend((ID)this,"alloc");
-  pvVar1 = initWithDuration_position_
-                     (this_00,(MoveTo *)"initWithDuration:position:",_cmd,a1,a2_0,unaff_r4);
+  self_00 = (MoveTo *)_objc_msgSend((ID)self,"alloc");
+  pvVar1 = initWithDuration_position_(self_00,"initWithDuration:position:",a1,a2_0,a2_1);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -1034,20 +1034,18 @@ MoveTo::actionWithDuration_position_
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-MoveTo::initWithDuration_position_
-          (MoveTo *this,MoveTo *self,char *_cmd,float a1,float a2_0,float a2_1)
+void * MoveTo::initWithDuration_position_(MoveTo *self,char *_cmd,float a1,float a2_0,float a2_1)
 
 {
   void *pvVar1;
   objc_super local_14;
   
   local_14.super_class = &objc::class_t::MoveTo;
-  local_14.receiver = (ID)this;
+  local_14.receiver = (ID)self;
   pvVar1 = (void *)_objc_msgSendSuper2(&local_14,"initWithDuration:");
   if (pvVar1 != (void *)0x0) {
-    *(float *)((int)pvVar1 + 0x18) = a1;
-    *(float *)((int)pvVar1 + 0x1c) = a2_0;
+    *(float *)((int)pvVar1 + 0x18) = a2_0;
+    *(float *)((int)pvVar1 + 0x1c) = a2_1;
   }
   return pvVar1;
 }
@@ -1061,17 +1059,16 @@ void * MoveTo::copyWithZone_(MoveTo *self,char *_cmd,void *a1)
 
 {
   ID self_00;
-  MoveTo *this;
-  char *_cmd_00;
+  MoveTo *self_01;
+  float a1_00;
   void *pvVar1;
-  float unaff_r8;
   
   self_00 = _objc_msgSend((ID)self,"class");
-  this = (MoveTo *)_objc_msgSend(self_00,"allocWithZone:",a1);
-  _cmd_00 = (char *)_objc_msgSend((ID)self,"duration");
+  self_01 = (MoveTo *)_objc_msgSend(self_00,"allocWithZone:",a1);
+  a1_00 = (float)_objc_msgSend((ID)self,"duration");
   pvVar1 = initWithDuration_position_
-                     (this,(MoveTo *)"initWithDuration:position:",_cmd_00,(self->endPosition).x,
-                      (self->endPosition).y,unaff_r8);
+                     (self_01,"initWithDuration:position:",a1_00,(self->endPosition).x,
+                      (self->endPosition).y);
   return pvVar1;
 }
 
@@ -1107,18 +1104,14 @@ void MoveTo::start(MoveTo *self,char *_cmd)
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-MoveBy::actionWithDuration_position_
-          (MoveBy *this,void *self,char *_cmd,float a1,float a2_0,float a2_1)
+void * MoveBy::actionWithDuration_position_(void *self,char *_cmd,float a1,float a2_0,float a2_1)
 
 {
-  MoveBy *this_00;
+  MoveBy *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this_00 = (MoveBy *)_objc_msgSend((ID)this,"alloc");
-  pvVar1 = initWithDuration_position_
-                     (this_00,(MoveBy *)"initWithDuration:position:",_cmd,a1,a2_0,unaff_r4);
+  self_00 = (MoveBy *)_objc_msgSend((ID)self,"alloc");
+  pvVar1 = initWithDuration_position_(self_00,"initWithDuration:position:",a1,a2_0,a2_1);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -1128,20 +1121,18 @@ MoveBy::actionWithDuration_position_
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-MoveBy::initWithDuration_position_
-          (MoveBy *this,MoveBy *self,char *_cmd,float a1,float a2_0,float a2_1)
+void * MoveBy::initWithDuration_position_(MoveBy *self,char *_cmd,float a1,float a2_0,float a2_1)
 
 {
   void *pvVar1;
   objc_super local_14;
   
   local_14.super_class = &objc::class_t::MoveBy;
-  local_14.receiver = (ID)this;
+  local_14.receiver = (ID)self;
   pvVar1 = (void *)_objc_msgSendSuper2(&local_14,"initWithDuration:");
   if (pvVar1 != (void *)0x0) {
-    *(float *)((int)pvVar1 + 0x28) = a1;
-    *(float *)((int)pvVar1 + 0x2c) = a2_0;
+    *(float *)((int)pvVar1 + 0x28) = a2_0;
+    *(float *)((int)pvVar1 + 0x2c) = a2_1;
   }
   return pvVar1;
 }
@@ -1155,17 +1146,15 @@ void * MoveBy::copyWithZone_(MoveBy *self,char *_cmd,void *a1)
 
 {
   ID self_00;
-  MoveBy *this;
-  char *_cmd_00;
+  MoveBy *self_01;
+  float a1_00;
   void *pvVar1;
-  float unaff_r8;
   
   self_00 = _objc_msgSend((ID)self,"class");
-  this = (MoveBy *)_objc_msgSend(self_00,"allocWithZone:",a1);
-  _cmd_00 = (char *)_objc_msgSend((ID)self,"duration");
+  self_01 = (MoveBy *)_objc_msgSend(self_00,"allocWithZone:",a1);
+  a1_00 = (float)_objc_msgSend((ID)self,"duration");
   pvVar1 = initWithDuration_position_
-                     (this,(MoveBy *)"initWithDuration:position:",_cmd_00,(self->delta).x,
-                      (self->delta).y,unaff_r8);
+                     (self_01,"initWithDuration:position:",a1_00,(self->delta).x,(self->delta).y);
   return pvVar1;
 }
 
@@ -1196,19 +1185,16 @@ void MoveBy::start(MoveBy *self,char *_cmd)
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-JumpBy::actionWithDuration_position_height_jumps_
-          (JumpBy *this,void *self,char *_cmd,float a1,float a2_0,float a2_1,float a3,int a4)
+void * JumpBy::actionWithDuration_position_height_jumps_
+                 (void *self,char *_cmd,float a1,float a2_0,float a2_1,float a3,int a4)
 
 {
-  JumpBy *this_00;
+  JumpBy *self_00;
   void *pvVar1;
-  int unaff_r4;
   
-  this_00 = (JumpBy *)_objc_msgSend((ID)this,"alloc");
+  self_00 = (JumpBy *)_objc_msgSend((ID)self,"alloc");
   pvVar1 = initWithDuration_position_height_jumps_
-                     (this_00,(JumpBy *)"initWithDuration:position:height:jumps:",_cmd,a1,a2_0,a2_1,
-                      a3,unaff_r4);
+                     (self_00,"initWithDuration:position:height:jumps:",a1,a2_0,a2_1,a3,a4);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -1218,22 +1204,21 @@ JumpBy::actionWithDuration_position_height_jumps_
 
 /* Function Stack Size: 0x1c bytes */
 
-void * __thiscall
-JumpBy::initWithDuration_position_height_jumps_
-          (JumpBy *this,JumpBy *self,char *_cmd,float a1,float a2_0,float a2_1,float a3,int a4)
+void * JumpBy::initWithDuration_position_height_jumps_
+                 (JumpBy *self,char *_cmd,float a1,float a2_0,float a2_1,float a3,int a4)
 
 {
   void *pvVar1;
   objc_super local_1c;
   
   local_1c.super_class = &objc::class_t::JumpBy;
-  local_1c.receiver = (ID)this;
+  local_1c.receiver = (ID)self;
   pvVar1 = (void *)_objc_msgSendSuper2(&local_1c,"initWithDuration:");
   if (pvVar1 != (void *)0x0) {
-    *(float *)((int)pvVar1 + 0x20) = a1;
-    *(float *)((int)pvVar1 + 0x24) = a2_0;
-    *(float *)((int)pvVar1 + 0x28) = a2_1;
-    *(float *)((int)pvVar1 + 0x2c) = a3;
+    *(float *)((int)pvVar1 + 0x20) = a2_0;
+    *(float *)((int)pvVar1 + 0x24) = a2_1;
+    *(float *)((int)pvVar1 + 0x28) = a3;
+    *(int *)((int)pvVar1 + 0x2c) = a4;
   }
   return pvVar1;
 }
@@ -1247,17 +1232,16 @@ void * JumpBy::copyWithZone_(JumpBy *self,char *_cmd,void *a1)
 
 {
   ID self_00;
-  JumpBy *this;
-  char *_cmd_00;
+  JumpBy *self_01;
+  float a1_00;
   void *pvVar1;
-  int unaff_r8;
   
   self_00 = _objc_msgSend((ID)self,"class");
-  this = (JumpBy *)_objc_msgSend(self_00,"allocWithZone:",a1);
-  _cmd_00 = (char *)_objc_msgSend((ID)self,"duration");
+  self_01 = (JumpBy *)_objc_msgSend(self_00,"allocWithZone:",a1);
+  a1_00 = (float)_objc_msgSend((ID)self,"duration");
   pvVar1 = initWithDuration_position_height_jumps_
-                     (this,(JumpBy *)"initWithDuration:position:height:jumps:",_cmd_00,
-                      (self->delta).x,(self->delta).y,self->height,(float)self->jumps,unaff_r8);
+                     (self_01,"initWithDuration:position:height:jumps:",a1_00,(self->delta).x,
+                      (self->delta).y,self->height,self->jumps);
   return pvVar1;
 }
 

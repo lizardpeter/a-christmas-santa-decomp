@@ -2,17 +2,9 @@
 // Original behaviour only, bugs included: fixes go in enhanced/ (AGENTS.md).
 #include "Classes/GameLoopScene.h"
 #include "Classes/GameData.h"
+#include "Classes/EndingScene.h"
+#include "OpenFeint/OpenFeint.h"
 
-@interface CDAudioManager : NSObject
-- (void)pauseBackgroundMusic;
-@end
-@interface Ending : Layer
-@end
-@interface OFAchievementService : NSObject
-+ (void)unlockAchievement:(NSString *)achievementId;
-@end
-
-extern "C" CDAudioManager *am;  // Classes/LoadingScene.m
 extern "C" float cpvlengthsq(CGPoint v);  // Chipmunk/src/cpVect.c
 
 static const double kDegToRad = M_PI / 180.0;

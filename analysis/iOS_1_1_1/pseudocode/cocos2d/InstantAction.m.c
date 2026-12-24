@@ -175,12 +175,11 @@ void ToggleVisibility::start(ToggleVisibility *self,char *_cmd)
 void * Place::actionWithPosition_(void *self,char *_cmd,float a1_0,float a1_1)
 
 {
-  Place *this;
+  Place *self_00;
   void *pvVar1;
-  float unaff_r4;
   
-  this = (Place *)_objc_msgSend((ID)self,"alloc");
-  pvVar1 = initWithPosition_(this,(Place *)"initWithPosition:",(char *)a1_0,a1_1,unaff_r4);
+  self_00 = (Place *)_objc_msgSend((ID)self,"alloc");
+  pvVar1 = initWithPosition_(self_00,"initWithPosition:",a1_0,a1_1);
   pvVar1 = (void *)_objc_msgSend((ID)pvVar1,"autorelease");
   return pvVar1;
 }
@@ -190,18 +189,18 @@ void * Place::actionWithPosition_(void *self,char *_cmd,float a1_0,float a1_1)
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall Place::initWithPosition_(Place *this,Place *self,char *_cmd,float a1_0,float a1_1)
+void * Place::initWithPosition_(Place *self,char *_cmd,float a1_0,float a1_1)
 
 {
   void *pvVar1;
   objc_super local_18;
   
   local_18.super_class = &objc::class_t::Place;
-  local_18.receiver = (ID)this;
+  local_18.receiver = (ID)self;
   pvVar1 = (void *)_objc_msgSendSuper2(&local_18,"init");
   if (pvVar1 != (void *)0x0) {
-    *(char **)((int)pvVar1 + 0x10) = _cmd;
-    *(float *)((int)pvVar1 + 0x14) = a1_0;
+    *(float *)((int)pvVar1 + 0x10) = a1_0;
+    *(float *)((int)pvVar1 + 0x14) = a1_1;
   }
   return pvVar1;
 }
@@ -215,14 +214,12 @@ void * Place::copyWithZone_(Place *self,char *_cmd,void *a1)
 
 {
   ID self_00;
-  Place *this;
+  Place *self_01;
   void *pvVar1;
-  float unaff_r4;
   
   self_00 = _objc_msgSend((ID)self,"class");
-  this = (Place *)_objc_msgSend(self_00,"allocWithZone:",a1);
-  pvVar1 = initWithPosition_(this,(Place *)"initWithPosition:",(char *)(self->position).x,
-                             (self->position).y,unaff_r4);
+  self_01 = (Place *)_objc_msgSend(self_00,"allocWithZone:",a1);
+  pvVar1 = initWithPosition_(self_01,"initWithPosition:",(self->position).x,(self->position).y);
   return pvVar1;
 }
 

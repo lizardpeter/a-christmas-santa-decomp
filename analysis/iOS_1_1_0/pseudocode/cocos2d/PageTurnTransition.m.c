@@ -61,9 +61,8 @@ void PageTurnTransition::onEnter(PageTurnTransition *self,char *_cmd)
   Scene *pSVar3;
   ID IVar4;
   ID IVar5;
-  char *_cmd_00;
   int a1_0;
-  int in_stack_ffffffb4;
+  int a1_1;
   float local_30;
   float fStack_2c;
   objc_super local_28;
@@ -74,15 +73,14 @@ void PageTurnTransition::onEnter(PageTurnTransition *self,char *_cmd)
   IVar1 = _objc_msgSend((ID)&objc::class_t::Director,"sharedDirector");
   _objc_msgSend_stret((undefined *)&local_30,IVar1,"winSize");
   if (fStack_2c < local_30) {
-    a1_0 = 0xc;
-    _cmd_00 = &DAT_00000010;
+    a1_1 = 0xc;
+    a1_0 = 0x10;
   }
   else {
-    a1_0 = 0x10;
-    _cmd_00 = (char *)0xc;
+    a1_1 = 0x10;
+    a1_0 = 0xc;
   }
-  pvVar2 = actionWithSize_((PageTurnTransition *)self,(PageTurnTransition *)"actionWithSize:",
-                           _cmd_00,a1_0,in_stack_ffffffb4);
+  pvVar2 = actionWithSize_(self,"actionWithSize:",a1_0,a1_1);
   if (self->back_ == '\0') {
     pSVar3 = self->outScene;
     IVar1 = _objc_msgSend((ID)&objc::class_t::CallFunc,"actionWithTarget:selector:",self,"finish");
@@ -107,21 +105,19 @@ void PageTurnTransition::onEnter(PageTurnTransition *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall
-PageTurnTransition::actionWithSize_
-          (PageTurnTransition *this,PageTurnTransition *self,char *_cmd,int a1_0,int a1_1)
+void * PageTurnTransition::actionWithSize_(PageTurnTransition *self,char *_cmd,int a1_0,int a1_1)
 
 {
   ID IVar1;
   void *pvVar2;
   
-  if (this[0xa1] == (PageTurnTransition)0x0) {
-    pvVar2 = (void *)_objc_msgSend((ID)&objc::class_t::PageTurn3D,"actionWithSize:duration:",_cmd,
-                                   a1_0,*(undefined4 *)(this + 0x9c));
+  if (self->back_ == '\0') {
+    pvVar2 = (void *)_objc_msgSend((ID)&objc::class_t::PageTurn3D,"actionWithSize:duration:",a1_0,
+                                   a1_1,self->duration);
   }
   else {
-    IVar1 = _objc_msgSend((ID)&objc::class_t::PageTurn3D,"actionWithSize:duration:",_cmd,a1_0,
-                          *(undefined4 *)(this + 0x9c));
+    IVar1 = _objc_msgSend((ID)&objc::class_t::PageTurn3D,"actionWithSize:duration:",a1_0,a1_1,
+                          self->duration);
     pvVar2 = (void *)_objc_msgSend((ID)&objc::class_t::ReverseTime,"actionWithAction:",IVar1);
   }
   return pvVar2;

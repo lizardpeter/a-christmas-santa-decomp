@@ -4,9 +4,7 @@
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-OFTableView::hitTest_withEvent_
-          (OFTableView *this,OFTableView *self,char *_cmd,float a1_0,float a1_1,void *a2)
+void * OFTableView::hitTest_withEvent_(OFTableView *self,char *_cmd,float a1_0,float a1_1,void *a2)
 
 {
   ID IVar1;
@@ -14,17 +12,17 @@ OFTableView::hitTest_withEvent_
   void *pvVar3;
   objc_super local_20;
   
-  IVar1 = _objc_msgSend((ID)this,"indexPathForRowAtPoint:");
-  IVar1 = _objc_msgSend((ID)this,"cellForRowAtIndexPath:",IVar1);
-  IVar2 = _objc_msgSend((ID)this,"isDecelerating");
-  if ((((IVar2 & 0xff) == 0) && (IVar2 = _objc_msgSend((ID)this,"isEditing"), (IVar2 & 0xff) == 0))
+  IVar1 = _objc_msgSend((ID)self,"indexPathForRowAtPoint:");
+  IVar1 = _objc_msgSend((ID)self,"cellForRowAtIndexPath:",IVar1);
+  IVar2 = _objc_msgSend((ID)self,"isDecelerating");
+  if ((((IVar2 & 0xff) == 0) && (IVar2 = _objc_msgSend((ID)self,"isEditing"), (IVar2 & 0xff) == 0))
      && (IVar1 != 0)) {
     pvVar3 = (void *)_objc_msgSend(IVar1,"contentView");
   }
   else {
     local_20.super_class = &objc::class_t::OFTableView;
-    local_20.receiver = (ID)this;
-    pvVar3 = (void *)_objc_msgSendSuper2(&local_20,"hitTest:withEvent:",_cmd,a1_0,a1_1);
+    local_20.receiver = (ID)self;
+    pvVar3 = (void *)_objc_msgSendSuper2(&local_20,"hitTest:withEvent:",a1_0,a1_1,a2);
   }
   return pvVar3;
 }

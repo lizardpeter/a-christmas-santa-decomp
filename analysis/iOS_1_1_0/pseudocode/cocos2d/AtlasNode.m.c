@@ -311,12 +311,11 @@ void AtlasNode::blendFunc(_ccBlendFunc_conflict *ret,AtlasNode *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-AtlasNode::setBlendFunc_(AtlasNode *this,AtlasNode *self,char *_cmd,uint a1_0,uint a1_1)
+void AtlasNode::setBlendFunc_(AtlasNode *self,char *_cmd,uint a1_0,uint a1_1)
 
 {
-  *(char **)(this + 0xb0) = _cmd;
-  *(uint *)(this + 0xb4) = a1_0;
+  (self->blendFunc_).src = a1_0;
+  (self->blendFunc_).dst = a1_1;
   return;
 }
 

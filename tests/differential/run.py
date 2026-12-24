@@ -94,7 +94,7 @@ def test(m, fn, layout, inputs):
     size, ivars = layout[meth["class"]]
     code = {i for i in range(va, va + int(fn["size"]), 4)}
     covered, usable = set(), 0
-    total = CODE.get(fn["va"], len(code))
+    total = CODE.get(fn["va"], len(code)) - cases.UNREACHABLE.get(meth["selector"], (0,))[0]
     for n in range(MAX_INPUTS):
         if n >= inputs and len(covered) >= total * MIN_COVERAGE:
             break
@@ -107,8 +107,11 @@ def test(m, fn, layout, inputs):
         args = [HEAP, 0x30000000]
         for t in types[3:]:
             args += struct.unpack(f"<{words(t)}I", value(t, rng).ljust(4 * words(t), b"\0"))
-        glob = [(m.img.addr[g] + 4 * i, v) for g, count in cases.SAVED.items() for i, v in
-                enumerate(rng.choice(cases.SAVED_VALUES) for _ in range(count))]
+        glob = []
+        for g, fields in cases.SAVED.items():
+            for i, f in enumerate(fields):
+                v = f(rng) if callable(f) else rng.choice(f)
+                glob.append((m.img.addr[g] + 4 * i, f32(v) if isinstance(v, float) else v))
         call = (args, bytes(obj), glob, n, words(types[0]), types[0][0] == "{")
         try:
             a = m.call(va, *call)
@@ -148,7 +151,7 @@ CODE = {r["va"]: int(r["instructions"]) for r in read_tsv(ROOT / "analysis" / BU
 
 
 def main():
-    m = Machine(BUILD, sorted((ROOT / "build" / "faithful").rglob("*.o")))
+    m = Machine(BUILD, sorted((ROOT / "build" / "faithful").rglob("*.o")), cases.REPLIES)
     base = ROOT / "analysis" / BUILD / "macho"
     parents = {r["class"]: (r["superclass"], int(r["instance_size"])) for r in read_tsv(base / "classes.tsv")}
     own = {}

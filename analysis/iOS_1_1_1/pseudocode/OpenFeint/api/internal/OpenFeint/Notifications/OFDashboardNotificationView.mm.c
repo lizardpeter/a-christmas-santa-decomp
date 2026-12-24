@@ -22,21 +22,19 @@ void * OFDashboardNotificationView::notificationWithText_andInputResponse_
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-OFDashboardNotificationView::hitTest_withEvent_
-          (OFDashboardNotificationView *this,OFDashboardNotificationView *self,char *_cmd,float a1_0
-          ,float a1_1,void *a2)
+void * OFDashboardNotificationView::hitTest_withEvent_
+                 (OFDashboardNotificationView *self,char *_cmd,float a1_0,float a1_1,void *a2)
 
 {
   OFDashboardNotificationView *pOVar1;
   objc_super oStack_18;
   
   oStack_18.super_class = &objc::class_t::OFDashboardNotificationView;
-  oStack_18.receiver = (ID)this;
+  oStack_18.receiver = (ID)self;
   pOVar1 = (OFDashboardNotificationView *)
-           _objc_msgSendSuper2(&oStack_18,"hitTest:withEvent:",_cmd,a1_0,a1_1);
-  if (pOVar1 == this) {
-    _objc_msgSend(*(ID *)(pOVar1 + 0x20),"respondToInput");
+           _objc_msgSendSuper2(&oStack_18,"hitTest:withEvent:",a1_0,a1_1,a2);
+  if (pOVar1 == self) {
+    _objc_msgSend((ID)pOVar1->mInputResponse,"respondToInput");
   }
   return pOVar1;
 }

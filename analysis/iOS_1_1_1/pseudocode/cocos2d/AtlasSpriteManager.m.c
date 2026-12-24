@@ -692,13 +692,11 @@ void AtlasSpriteManager::blendFunc(_ccBlendFunc_conflict *ret,AtlasSpriteManager
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-AtlasSpriteManager::setBlendFunc_
-          (AtlasSpriteManager *this,AtlasSpriteManager *self,char *_cmd,uint a1_0,uint a1_1)
+void AtlasSpriteManager::setBlendFunc_(AtlasSpriteManager *self,char *_cmd,uint a1_0,uint a1_1)
 
 {
-  *(char **)(this + 0x9c) = _cmd;
-  *(uint *)(this + 0xa0) = a1_0;
+  (self->blendFunc_).src = a1_0;
+  (self->blendFunc_).dst = a1_1;
   return;
 }
 

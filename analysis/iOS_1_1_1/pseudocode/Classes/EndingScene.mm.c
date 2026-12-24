@@ -89,16 +89,15 @@ void Ending::EndingTimer_(Ending *self,char *_cmd,float a1)
 {
   CocosNode *pCVar1;
   ID IVar2;
-  CocosNode *pCVar3;
-  void *pvVar4;
-  int *piVar5;
+  void *pvVar3;
+  int *piVar4;
+  int iVar5;
   int iVar6;
-  int iVar7;
-  float fVar8;
-  undefined4 uVar9;
+  float fVar7;
+  undefined4 uVar8;
   undefined4 in_cr8;
-  char *pcVar10;
-  float in_stack_ffffffb8;
+  float fVar9;
+  float fVar10;
   CGPoint_conflict CStack_34;
   undefined1 auStack_2c [12];
   
@@ -118,402 +117,342 @@ void Ending::EndingTimer_(Ending *self,char *_cmd,float a1)
       _objc_msgSend(_am,"pauseBackgroundMusic");
     }
   }
-  piVar5 = &self->nFrames;
+  piVar4 = &self->nFrames;
   switch(self->nFrames) {
   case 0:
-    *piVar5 = 1;
+    *piVar4 = 1;
     goto switchD_0002c7ec_caseD_1c;
   case 1:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_opening_white_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43200000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",200);
-    _objc_msgSend((ID)pvVar4,"setScale:",0x41200000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,2,1000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43200000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",200);
+    _objc_msgSend((ID)pvVar3,"setScale:",0x41200000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,2,1000);
     break;
   case 2:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_opening_white_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43200000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",100);
-    _objc_msgSend((ID)pvVar4,"setScale:",0x41200000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,2,1000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43200000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",100);
+    _objc_msgSend((ID)pvVar3,"setScale:",0x41200000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,2,1000);
     break;
   case 3:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
     break;
   case 4:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_ending_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43f00000,0x438c0000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,2,2000);
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43f00000,0x438c0000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,2,2000);
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_ending_face_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,1,0x3ea);
+    _objc_msgSend((ID)pvVar3,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,1,0x3ea);
     break;
   case 5:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x438c0000,280.0,in_stack_ffffffb8);
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    CocosNode::setPosition_(pCVar1,"setPosition:",280.0,280.0);
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_ending_face_2_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,1,0x3ea);
+    _objc_msgSend((ID)pvVar3,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,1,0x3ea);
     break;
   case 6:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x42f00000,280.0,in_stack_ffffffb8);
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_face_normal_png)
+    CocosNode::setPosition_(pCVar1,"setPosition:",120.0,280.0);
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_face_normal_png)
     ;
-    _objc_msgSend((ID)pvVar4,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,1,0x3ea);
+    _objc_msgSend((ID)pvVar3,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,1,0x3ea);
     break;
   case 7:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43020000,280.0,in_stack_ffffffb8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",130.0,280.0);
     break;
   case 8:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_ending_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43f00000,0x438c0000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,2,0x7d1);
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43f00000,0x438c0000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,2,0x7d1);
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_ending_face_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,1,0x3ea);
+    _objc_msgSend((ID)pvVar3,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,1,0x3ea);
     break;
   case 9:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43a00000,280.0,in_stack_ffffffb8);
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    CocosNode::setPosition_(pCVar1,"setPosition:",320.0,280.0);
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_ending_face_2_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,1,0x3ea);
+    _objc_msgSend((ID)pvVar3,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,1,0x3ea);
     break;
   case 10:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43a50000,280.0,in_stack_ffffffb8);
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_face_normal_png)
+    CocosNode::setPosition_(pCVar1,"setPosition:",330.0,280.0);
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_face_normal_png)
     ;
-    _objc_msgSend((ID)pvVar4,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,1,0x3ea);
+    _objc_msgSend((ID)pvVar3,"setPosition:",(self->pSantaView).x + 25.0,(self->pSantaView).y - 2.0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,1,0x3ea);
     self->nTextDelay = 0;
     break;
   case 0xb:
-    iVar6 = 0x9c;
-    iVar7 = self->nTextDelay;
-    if (0xf < iVar7) {
+    iVar5 = 0x9c;
+    iVar6 = self->nTextDelay;
+    if (0xf < iVar6) {
       if (DAT_001c7ae8 != 0) {
-        in_stack_ffffffb8 = 1.0;
         _objc_msgSend(_soundEngine,"playSound:channelGroupId:pitch:pan:gain:loop:",10,2,0x3f800000,0
                       ,0x3f800000,0);
       }
-      pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-      fVar8 = 5.0;
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      CocosNode::setPosition_
-                ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-                 in_stack_ffffffb8);
-      pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      CocosNode::setPosition_
-                ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-                 in_stack_ffffffb8);
-      pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      CocosNode::setPosition_
-                ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-                 in_stack_ffffffb8);
-      pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      CocosNode::setPosition_
-                ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-                 in_stack_ffffffb8);
-      pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-      CocosNode::position(&CStack_34,pCVar3,"position");
-      CocosNode::setPosition_
-                ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-                 in_stack_ffffffb8);
+      pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
+      fVar9 = 5.0;
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      fVar7 = CStack_34.field0_0x0 - fVar9;
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+      pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      fVar7 = CStack_34.field0_0x0 - fVar9;
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+      pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      fVar7 = CStack_34.field0_0x0 - fVar9;
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+      pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      fVar7 = CStack_34.field0_0x0 - fVar9;
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+      pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      fVar9 = CStack_34.field0_0x0 - fVar9;
+      CocosNode::position(&CStack_34,pCVar1,"position");
+      CocosNode::setPosition_(pCVar1,"setPosition:",fVar9,CStack_34.field1_0x4);
       break;
     }
     goto LAB_0002cd94;
   case 0xc:
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-    fVar8 = 10.0;
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
+    fVar9 = 10.0;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar9 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar9,CStack_34.field1_0x4);
     break;
   case 0xd:
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
-    fVar8 = 100.0;
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
+    fVar9 = 100.0;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 + fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 + fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 + fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 + fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar9 = CStack_34.field0_0x0 + fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar9,CStack_34.field1_0x4);
     break;
   case 0xe:
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
-    fVar8 = 100.0;
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 - fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    fVar8 = 200.0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
-    pCVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    pcVar10 = (char *)(CStack_34.field0_0x0 + fVar8);
-    CocosNode::position(&CStack_34,pCVar3,"position");
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar3,(CocosNode *)"setPosition:",pcVar10,CStack_34.field1_0x4,
-               in_stack_ffffffb8);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
+    fVar9 = 100.0;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar9 = CStack_34.field0_0x0 - fVar9;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar10 = 200.0;
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar9,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 + fVar10;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 + fVar10;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 + fVar10;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar7 = CStack_34.field0_0x0 + fVar10;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,CStack_34.field1_0x4);
+    pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    fVar10 = CStack_34.field0_0x0 + fVar10;
+    CocosNode::position(&CStack_34,pCVar1,"position");
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar10,CStack_34.field1_0x4);
     break;
   case 0xf:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3eb);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ec);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ed);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
     break;
   case 0x10:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
                                   );
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43200000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0x32);
-    _objc_msgSend((ID)pvVar4,"setScale:",0x41200000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,3000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43200000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0x32);
+    _objc_msgSend((ID)pvVar3,"setScale:",0x41200000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,3000);
     break;
   case 0x11:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",3000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",3000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
                                   );
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43200000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",100);
-    _objc_msgSend((ID)pvVar4,"setScale:",0x41200000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,3000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43200000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",100);
+    _objc_msgSend((ID)pvVar3,"setScale:",0x41200000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,3000);
     break;
   case 0x12:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",3000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",3000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
                                   );
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43200000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",200);
-    _objc_msgSend((ID)pvVar4,"setScale:",0x41200000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,3000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43200000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",200);
+    _objc_msgSend((ID)pvVar3,"setScale:",0x41200000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,3000);
     break;
   case 0x13:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",3000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",3000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
                                   );
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43200000);
-    _objc_msgSend((ID)pvVar4,"setScale:",0x41200000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,3000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43200000);
+    _objc_msgSend((ID)pvVar3,"setScale:",0x41200000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,3000);
     break;
   case 0x14:
     if (DAT_001c7a80 < 0x2e) {
-      pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+      pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_goodend_tree_png);
-      uVar9 = 0x43020000;
+      uVar8 = 0x43020000;
     }
     else {
-      pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+      pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_badend_tree_png);
-      uVar9 = 0x42ec0000;
+      uVar8 = 0x42ec0000;
     }
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x430c0000,uVar9);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,3000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x430c0000,uVar8);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,3000);
     break;
   case 0x15:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_char_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43dc0000,0x42d40000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbb9);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43dc0000,0x42d40000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbb9);
     break;
   case 0x16:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43d20000,126.0,in_stack_ffffffb8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",420.0,126.0);
     break;
   case 0x17:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43c80000,106.0,in_stack_ffffffb8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",400.0,106.0);
     break;
   case 0x18:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43be0000,126.0,in_stack_ffffffb8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",380.0,126.0);
     break;
   case 0x19:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43b40000,106.0,in_stack_ffffffb8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",360.0,106.0);
     break;
   case 0x1a:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43aa0000,126.0,in_stack_ffffffb8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",340.0,126.0);
     break;
   case 0x1b:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43a00000,106.0,in_stack_ffffffb8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",320.0,106.0);
     if (DAT_001c7a80 < 0x2e) {
       self->nFrames = 100;
     }
@@ -523,334 +462,334 @@ void Ending::EndingTimer_(Ending *self,char *_cmd,float a1)
   default:
     goto switchD_0002c7ec_caseD_1c;
   case 100:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_char_2_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43a00000,0x42d40000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbb9);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43a00000,0x42d40000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbb9);
     break;
   case 0x65:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     self->nTextDelay = 0;
     break;
   case 0x66:
-    iVar6 = self->nTextDelay;
-    if (0xf < iVar6) {
-      *piVar5 = 0x67;
+    iVar5 = self->nTextDelay;
+    if (0xf < iVar5) {
+      *piVar4 = 0x67;
       goto switchD_0002c7ec_caseD_1c;
     }
     goto LAB_0002e588;
   case 0x67:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",200);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",200);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x68:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0xa0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0xa0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x69:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0x50);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0x50);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x6a:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
     break;
   case 0x6b:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     self->nTextDelay = 0;
-    iVar6 = 0x98;
-    iVar7 = self->nFrames;
+    iVar5 = 0x98;
+    iVar6 = self->nFrames;
     goto LAB_0002cd94;
   case 0x6c:
-    iVar6 = self->nTextDelay;
-    if (0xf < iVar6) {
-      *piVar5 = 0x6d;
+    iVar5 = self->nTextDelay;
+    if (0xf < iVar5) {
+      *piVar4 = 0x6d;
       goto switchD_0002c7ec_caseD_1c;
     }
     goto LAB_0002e588;
   case 0x6d:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",200);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",200);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x6e:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0xa0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0xa0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x6f:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0x50);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0x50);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x70:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
     break;
   case 0x71:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_n_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x72:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_n_2_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x73:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_n_3_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x74:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_n_4_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x75:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_n_5_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x76:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_n_6_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
     break;
   case 0x77:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
     break;
   case 0x78:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_text_2_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbba);
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbba);
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_char_3_body_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x439d8000,0x42c60000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbb9);
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x439d8000,0x42c60000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbb9);
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_char_3_face_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x439f0000,0x43100000);
-    CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar4,3);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x439f0000,0x43100000);
+    CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar3,3);
     IVar2 = _objc_msgSend((ID)&objc::class_t::JumpTo,"actionWithDuration:position:height:jumps:",
                           0x3f4ccccd,0x439f0000,0x43100000,0xc0800000,4);
-    _objc_msgSend((ID)pvVar4,"runAction:",IVar2);
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"runAction:",IVar2);
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_char_3_arm_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43bf0000,0x43380000);
-    CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar4,3);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43bf0000,0x43380000);
+    CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar3,3);
     IVar2 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
                           &cf_SantaArm,0x3dcccccd,&cf_goodend_char_3_arm_0_png,
                           &cf_goodend_char_3_arm_1_png,&cf_goodend_char_3_arm_2_png,
                           &cf_goodend_char_3_arm_1_png,0);
     IVar2 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar2);
     IVar2 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar2);
-    _objc_msgSend((ID)pvVar4,"runAction:",IVar2);
+    _objc_msgSend((ID)pvVar3,"runAction:",IVar2);
     self->nFrames = 1000;
     goto switchD_0002c7ec_caseD_1c;
   case 200:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_char_0_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43a00000,0x42d40000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbb9);
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43a00000,0x42d40000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbb9);
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
     break;
   case 0xc9:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_char_0_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43a00000,0x42d40000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbb9);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43a00000,0x42d40000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbb9);
     self->nTextDelay = 0;
     break;
   case 0xca:
-    iVar6 = self->nTextDelay;
-    if (9 < iVar6) {
-      *piVar5 = 0xcb;
+    iVar5 = self->nTextDelay;
+    if (9 < iVar5) {
+      *piVar4 = 0xcb;
       goto switchD_0002c7ec_caseD_1c;
     }
     goto LAB_0002e588;
   case 0xcb:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",200);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",200);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
     break;
   case 0xcc:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0xa0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0xa0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
     break;
   case 0xcd:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0x50);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0x50);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
     break;
   case 0xce:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
     break;
   case 0xcf:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_char_0_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43a00000,0x42d40000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbb9);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43a00000,0x42d40000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbb9);
     IVar2 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
                           &cf_SantaBad,0x3dcccccd,&cf_badend_char_0_1_png,&cf_badend_char_0_2_png,0)
     ;
     IVar2 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar2);
     IVar2 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar2);
-    _objc_msgSend((ID)pvVar4,"runAction:",IVar2);
+    _objc_msgSend((ID)pvVar3,"runAction:",IVar2);
     self->nTextDelay = 0;
     break;
   case 0xd0:
-    iVar6 = self->nTextDelay;
-    if (0x13 < iVar6) {
-      *piVar5 = 0xd1;
+    iVar5 = self->nTextDelay;
+    if (0x13 < iVar5) {
+      *piVar4 = 0xd1;
       goto switchD_0002c7ec_caseD_1c;
     }
 LAB_0002e588:
-    self->nTextDelay = iVar6 + 1;
+    self->nTextDelay = iVar5 + 1;
     goto switchD_0002c7ec_caseD_1c;
   case 0xd1:
-    *piVar5 = 0xd2;
+    *piVar4 = 0xd2;
     goto switchD_0002c7ec_caseD_1c;
   case 0xd2:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",200);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",200);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
     break;
   case 0xd3:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0xa0);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0xa0);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
     break;
   case 0xd4:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    _objc_msgSend((ID)pvVar4,"setOpacity:",0x50);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    _objc_msgSend((ID)pvVar3,"setOpacity:",0x50);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
     break;
   case 0xd5:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_goodend_char_2_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43a00000,0x42d40000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0xbb9);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43a00000,0x42d40000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0xbb9);
     break;
   case 0xd6:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_char_1_1_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43a00000,0x42a80000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,4,0xbb9);
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43a00000,0x42a80000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,4,0xbb9);
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_char_1_0_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x439e0000,0x43160000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,0x1389);
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x439e0000,0x43160000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,0x1389);
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_char_1_2_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x439e0000,0x42f40000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,5,0x138a);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x439e0000,0x42f40000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,5,0x138a);
     break;
   case 0xd7:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_2_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar4,3,4000);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+    CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar3,3,4000);
     self->nTextDelay = 0;
     break;
   case 0xd8:
@@ -858,67 +797,64 @@ LAB_0002e588:
       self->nTextDelay = self->nTextDelay + 1;
       if ((self->nTextDelay & 1U) == 0) {
         pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x1389);
-        CocosNode::setPosition_
-                  (pCVar1,(CocosNode *)"setPosition:",(char *)0x43a00000,150.0,in_stack_ffffffb8);
+        CocosNode::setPosition_(pCVar1,"setPosition:",320.0,150.0);
         pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x138a);
-        fVar8 = 122.0;
+        fVar7 = 122.0;
       }
       else {
         pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x1389);
-        CocosNode::setPosition_
-                  (pCVar1,(CocosNode *)"setPosition:",(char *)0x43a00000,148.0,in_stack_ffffffb8);
+        CocosNode::setPosition_(pCVar1,"setPosition:",320.0,148.0);
         pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x138a);
-        fVar8 = 120.0;
+        fVar7 = 120.0;
       }
-      CocosNode::setPosition_
-                (pCVar1,(CocosNode *)"setPosition:",(char *)0x439e0000,fVar8,in_stack_ffffffb8);
+      CocosNode::setPosition_(pCVar1,"setPosition:",316.0,fVar7);
     }
     else {
-      *piVar5 = 0xd9;
+      *piVar4 = 0xd9;
     }
     goto switchD_0002c7ec_caseD_1c;
   case 0xd9:
-    pvVar4 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
-    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar4,'\x01');
+    pvVar3 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
+    CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar3,'\x01');
     break;
   case 0xda:
-    pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_badend_text_3_png);
-    _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43940000);
-    CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar4,3);
+    _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43940000);
+    CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar3,3);
     self->nTextDelay = 0;
     break;
   case 0xdb:
-    iVar6 = 0x9c;
-    iVar7 = self->nTextDelay;
-    if (9 < iVar7) {
-      pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    iVar5 = 0x9c;
+    iVar6 = self->nTextDelay;
+    if (9 < iVar6) {
+      pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_badend_text_4_png);
-      _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x43870000);
-      CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar4,3);
+      _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x43870000);
+      CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar3,3);
       self->nTextDelay = 0;
       break;
     }
     goto LAB_0002cd94;
   case 0xdc:
-    iVar6 = 0x9c;
-    iVar7 = self->nTextDelay;
-    if (9 < iVar7) {
-      pvVar4 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
+    iVar5 = 0x9c;
+    iVar6 = self->nTextDelay;
+    if (9 < iVar6) {
+      pvVar3 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_badend_text_5_png);
-      _objc_msgSend((ID)pvVar4,"setPosition:",0x43700000,0x436c0000);
-      CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar4,3);
+      _objc_msgSend((ID)pvVar3,"setPosition:",0x43700000,0x436c0000);
+      CocosNode::addChild_z_((CocosNode *)self,"addChild:z:",pvVar3,3);
       break;
     }
     goto LAB_0002cd94;
   case 0xdd:
-    *piVar5 = 1000;
+    *piVar4 = 1000;
     goto switchD_0002c7ec_caseD_1c;
   }
-  iVar6 = 0x98;
-  iVar7 = self->nFrames;
+  iVar5 = 0x98;
+  iVar6 = self->nFrames;
 LAB_0002cd94:
-  *(int *)((int)&self->isa + iVar6) = iVar7 + 1;
+  *(int *)((int)&self->isa + iVar5) = iVar6 + 1;
 switchD_0002c7ec_caseD_1c:
   coprocessor_load(0xb,in_cr8,auStack_2c);
   return;
