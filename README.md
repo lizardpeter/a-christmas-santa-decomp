@@ -11,6 +11,7 @@ and the discontinued OpenFeint service.
 - **[AGENTS.md](AGENTS.md)**: structure and rules; read it before changing anything
 - `analysis/iOS_1_1_1/pseudocode/Classes/`: Ghidra's output for the game code, with real names and types
 - **[enhanced/](enhanced/README.md)**: the game in Rust and wgpu, for Windows, Linux and browsers
+  ([play](https://lizardpeter.github.io/a-christmas-santa-decomp/) with your own copy of the original)
 - `src/`: the faithful reconstruction, each function tested against the original's machine code
 
 ```sh

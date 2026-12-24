@@ -75,6 +75,26 @@ jobs:
         with:
           name: a-christmas-santa-web
           path: enhanced/dist
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: enhanced/dist
+
+  # https://lizardpeter.github.io/a-christmas-santa-decomp/
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, enhanced]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
 
   windows:
     runs-on: windows-latest
