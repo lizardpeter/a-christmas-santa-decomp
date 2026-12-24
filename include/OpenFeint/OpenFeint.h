@@ -2,6 +2,22 @@
 #pragma once
 #include "platform/ios.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+extern NSString *const OpenFeintSettingDashboardOrientation, *const OpenFeintSettingShortDisplayName,
+    *const OpenFeintSettingEnablePushNotifications, *const OpenFeintSettingDisableUserGeneratedContent,
+    *const OpenFeintSettingAlwaysAskForApprovalInDebug, *const OpenFeintSettingPresentationWindow;
+#ifdef __cplusplus
+}
+#endif
+
+@interface OFDelegatesContainer : NSObject
++ (id)containerWithOpenFeintDelegate:(id)openFeint andChallengeDelegate:(id)challenge andNotificationDelegate:(id)notification;
+@end
+@interface SantaOFDelegate : NSObject
+@end
+
 @interface OpenFeint : NSObject
 + (void)initializeWithProductKey:(NSString *)key andSecret:(NSString *)secret andDisplayName:(NSString *)name
                      andSettings:(NSDictionary *)settings andDelegates:(id)delegates;

@@ -17,3 +17,8 @@ Notes:
   Ghidra otherwise misplaces.
 - `coprocessor_store`/`coprocessor_load` at the start and end of a function save and restore floating-point registers.
 - Ghidra refuses project folders under a path with a leading dot, so its scratch files are in `build/`, not `.work/`.
+
+## Drafts
+
+`python3 tools/recon/draft.py Classes/<file> [selector ...]` turns the pseudocode into draft Objective-C: messages in
+brackets, string constants, instance variable names. It is a starting point to rewrite by hand, not something to commit.

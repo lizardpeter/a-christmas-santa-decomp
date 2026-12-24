@@ -36,3 +36,13 @@ static inline void AddAmount(CocosNode *parent, NSString *sign, NSString *format
         [parent addChild:sprite z:z tag:++tag];
     }
 }
+
+// A number with its last digit at x and `step` between digits, drawn from the left
+static inline void AddDigits(CocosNode *parent, NSString *format, int value, int x, int step, int y, int z)
+{
+    int nDivisor = 1;
+    for (; value / nDivisor >= 10; nDivisor *= 10)
+        x -= step;
+    for (; nDivisor; value %= nDivisor, nDivisor /= 10, x += step)
+        AddImage(parent, [NSString stringWithFormat:format, value / nDivisor], CGPointMake(x, y), z);
+}

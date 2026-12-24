@@ -31,6 +31,7 @@ records/             AUTHORED small facts
   functions.tsv        status of each reconstructed function
   bugs.tsv             everything worth fixing, for the enhanced build
   patches.tsv          every change in enhanced/
+  unreachable.tsv      original instructions no input can run, with the reason (docs/verification.md)
 src/ include/        AUTHORED faithful reconstruction, mirroring the original source tree
 enhanced/            AUTHORED changes for the enhanced build, same layout as src/
 tests/differential/  runs original and reconstruction side by side (docs/verification.md)
@@ -71,7 +72,9 @@ test; CI fails if a record claims more than the tests show. `integrated` means l
 ## Reconstructing a function
 
 1. Read `analysis/iOS_1_1_1/pseudocode/Classes/<file>.c`, and the disassembly for float/double order and widths.
-2. Write it in `src/Classes/<file>` in address order. Declare what it calls in `include/` with the original's types
+   `tools/recon/draft.py` gives a rough Objective-C draft to start from.
+2. Write it in `src/Classes/<file>` in address order. Code the original repeats may go in a `static` helper or
+   `src/Classes/Drawing.h`; the test still covers the whole method. Declare what it calls in `include/` with the original's types
    (`analysis/iOS_1_1_1/macho/classes.h`).
 3. `python3 tools/build_recon.py && python3 tests/differential/run.py -k <name>`. If coverage stays below 100%, add
    ranges for the variables that steer the missing branches to `tests/differential/cases.py`.

@@ -61,23 +61,21 @@ def split_types(enc):
     return out
 
 
+def size_of(t):
+    if t[0] == "{":
+        return sum(size_of(x) for x in split_types(t[t.index("=") + 1:-1])) if "=" in t else 0
+    return {"v": 0, "c": 1, "C": 1, "B": 1, "s": 2, "S": 2, "d": 8, "q": 8, "Q": 8}.get(t[0], 4)
+
+
 def words(t):
     """32-bit argument words of a type (this ABI packs arguments without alignment)."""
-    if t[0] in "dqQ":
-        return 2
-    if t[0] == "{":
-        body, n, i = t[t.index("=") + 1:-1] if "=" in t else "", 0, 0
-        while i < len(body):
-            sub = split_types(body[i:])
-            return sum(words(x) for x in sub)
-        return n
-    return 0 if t == "v" else 1
+    return (size_of(t) + 3) // 4
 
 
 class Machine:
     # imported C functions: argument kinds (s string, w word, d double, f float, o output buffer, b data of size*count)
     C = {"NSSearchPathForDirectoriesInDomains": "www", "fopen": "ss", "fclose": "w", "fwrite": "bwww", "fread": "owww", "srand": "w", "sprintf": "oss",
-         "rand": "", "time": "w"}
+         "rand": "", "time": "w", "UIApplicationMain": "wwww", "objc_setProperty": "wswwcc"}
     MATH = {"sin": math.sin, "cos": math.cos, "sqrt": math.sqrt, "fabs": math.fabs, "tan": math.tan, "atan": math.atan}
     MATHF = {"acosf": math.acos, "sqrtf": math.sqrt, "fabsf": math.fabs, "sinf": math.sin, "cosf": math.cos}
 
@@ -244,7 +242,7 @@ class Machine:
             x = float((n * 37 + self.seed) % 400 - 100) + 0.25
             return f32(x) if kind == "f" else struct.unpack("<2I", struct.pack("<d", x))
         if kind in ("c", "C", "B"):
-            return (n + self.seed) & 1
+            return random.Random(n * 1000003 + self.seed).getrandbits(1)
         if kind in "iIsSlL":
             return (n * 7 + self.seed) % 50
         return FAKE + 0x100 * (n % 0x1000) + 0x10
@@ -289,6 +287,15 @@ class Machine:
                     0 if name.endswith("Super2") and sel == "init" else self._answer(types[0][0])
         elif name in ("__Unwind_SjLj_Register", "__Unwind_SjLj_Unregister"):
             pass  # exception bookkeeping of the original's compiler; nothing throws here
+        elif name == "_NSLog":
+            a = self._args(4)
+            n = len(re.findall(r"%[^%]", str(self.canon(a[0]))))
+            self.log.append(("NSLog", self.canon(a[0]), *a[1:1 + n]))
+        elif name == "_CGAffineTransformMakeTranslation":  # returned through a pointer
+            out, tx, ty = self._args(3)
+            for i, v in enumerate((f32(1.0), 0, 0, f32(1.0), tx, ty)):
+                self.put(out + 4 * i, v)
+            ret = out
         elif name in ("___divsi3", "___modsi3"):
             a, b = (struct.unpack("<i", struct.pack("<I", v))[0] for v in self._args(2))
             q = abs(a) // abs(b) * (1 if (a < 0) == (b < 0) else -1) if b else 0
@@ -307,7 +314,7 @@ class Machine:
             raw = self._args(len(spec))
             for k, v in zip(spec, raw):
                 vals.append(self.cstr(v) if k == "s" else "out" if k == "o" else
-                            bytes(mu.mem_read(v, raw[1] * raw[2])) if k == "b" else self.canon(v))
+                            bytes(mu.mem_read(v, raw[1] * raw[2])) if k == "b" else v & 0xFF if k == "c" else self.canon(v))
             self.log.append((name[1:], *vals))
             if name == "_sprintf":
                 if vals[1] != "%s":

@@ -89,13 +89,16 @@ typedef struct ccColor3B { unsigned char r, g, b; } ccColor3B;
 + (id)transitionWithDuration:(float)duration scene:(Scene *)scene backwards:(BOOL)backwards;
 @end
 
+enum { kTexture2DPixelFormat_RGBA8888 = 1 };
 @interface Texture2D : NSObject
++ (void)setDefaultAlphaPixelFormat:(int)format;
 - (CGSize)contentSize;
 @end
 @interface TextureMgr : NSObject
 + (TextureMgr *)sharedTextureMgr;
 - (void)removeAllTextures;
 @end
+enum { CCDeviceOrientationLandscapeLeft = 3 };
 @interface Director : NSObject
 + (Director *)sharedDirector;
 - (BOOL)attachInView:(UIView *)view;

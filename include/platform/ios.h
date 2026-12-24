@@ -119,6 +119,7 @@ __attribute__((objc_root_class)) @interface NSObject { @public Class isa; }
 - (UIView *)view;
 - (CGPoint)locationInView:(UIView *)view;
 @end
+enum { UIInterfaceOrientationLandscapeRight = 3 };
 @interface UIApplication : NSObject
 + (UIApplication *)sharedApplication;
 - (void)setStatusBarHidden:(BOOL)hidden animated:(BOOL)animated;

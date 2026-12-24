@@ -298,7 +298,9 @@ class Draft:
         self.cf = {}
         for r in read_tsv(A / "ghidra" / "symbols.tsv"):
             if r["name"].startswith("cf_") and r["block"] == "__cfstring":
-                s = self.img.cstr(self.img.u32(int(r["va"], 16) + 8))
+                at = int(r["va"], 16)
+                text, n = self.img.u32(at + 8), self.img.u32(at + 12)
+                s = self.img.read(text, 2 * n).decode("utf-16le") if self.img.u32(at + 4) & 0x10 else self.img.cstr(text)
                 self.cf.setdefault(re.sub(r"[^A-Za-z0-9_]", "_", r["name"]), set()).add(s)
                 self.cf.setdefault("PTR_" + r["va"].lower(), set()).add(s)
         self.md = Cs(CS_ARCH_ARM, CS_MODE_ARM)
@@ -365,6 +367,7 @@ class Draft:
         for _ in range(4):
             self.infer(tree)
         self.extra = {}
+        self.halves(tree)
         self.unbreak(tree)
         self.untail(tree)
         self.inline(tree)
@@ -533,7 +536,7 @@ class Draft:
             sel = args[1].v.strip('"')
             return self.msg(N("id", v="super"), sel, args[2:])
         strs = [i for i, x in enumerate(args) if (x.a[0] if x.k == "cast" else x).k == "str"]
-        own = strs and strs[0] == 1 and args[1].v.strip('"').replace(":", "_") == name
+        own = strs and strs[0] in (1, 2) and args[strs[0]].v.strip('"').replace(":", "_") == name
         if "msgSend" in name or "::" in name or own:
             i = next((i for i in strs), None)
             if i is None:
@@ -1037,6 +1040,26 @@ class Draft:
         if t == "FILE*":
             return "FILE *", "f"
         return self.decl(t, "").rstrip() + " ", "v"
+
+    def halves(self, tree):
+        """`local_34 = [... convertCoordinate:]; ... local_34, fStack_30` -> one CGPoint used as .x and .y"""
+        for n in list(walk(tree)):
+            if n.k == "=" and n.a[1].k == "msg" and n.a[1].t in ("CGPoint", "CGSize"):
+                l = n.a[0]
+                l = l.a[0] if l.k == "un" and l.v == "*" else l
+                m = re.fullmatch(r"(?:local|auStack|afStack)_([0-9a-f]+)", l.v or "") if l.k == "id" else None
+                if not m:
+                    continue
+                nxt = int(m[1], 16) - 4
+                a, b = ("x", "y") if n.a[1].t == "CGPoint" else ("width", "height")
+                if not self.vars.get(l.v, "").startswith("CGPoint"):
+                    pair = {l.v: a, f"local_{nxt:x}": b, f"fStack_{nxt:x}": b, f"uStack_{nxt:x}": b}
+                    nm = "pt_" + m[1]
+                    self.vars[nm] = n.a[1].t
+                    for q in list(walk(tree)):
+                        if q.k == "id" and q.v in pair and q is not l:
+                            q.k, q.a, q.v, q.t = "mem", [N("id", v=nm)], (".", pair[q.v]), "float"
+                    n.a[0] = N("id", v=nm)
 
     def replace(self, n, v, x, skip_target):
         for i, c in enumerate(n.a):

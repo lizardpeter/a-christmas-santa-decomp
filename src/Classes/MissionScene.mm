@@ -34,25 +34,16 @@ static void SetGoals(int *nMissionGoal, int *nMissionMoney)
     }
 }
 
-// Up to four digits, right-aligned at x = 285; 9999 for anything larger
-static void AddGoal(CocosNode *parent, NSString *format, int value, int y, int z)
-{
-    if (value >= 10000)
-        value = 9999;
-    int nDivisor = value >= 1000 ? 1000 : value >= 100 ? 100 : value >= 10 ? 10 : 1;
-    int x = nDivisor == 1000 ? 252 : nDivisor == 100 ? 263 : nDivisor == 10 ? 274 : 285;
-    for (; nDivisor; nDivisor /= 10, x += 11)
-        AddImage(parent, [NSString stringWithFormat:format, value / nDivisor % 10], CGPointMake(x, y), z);
-}
-
 static void AddMissionRows(Mission *self, const int *nMissionGoal, const int *nMissionMoney, int z, int zMoney)
 {
     static NSString *const kFormat[5] = { @"distance_num_%d.png", @"altitude_num_%d.png", @"speed_num_%d.png",
                                           @"duration_num_%d.png", @"hidden_num_%d.png" };
     for (int i = 0; i < 5; i++) {
         AddImage(self, [NSString stringWithFormat:kFormat[i], gGameSaveData.nMission[i]], CGPointMake(133, kRowY[i]), z);
-        if (i < 4)
-            AddGoal(self, kFormat[i], i == 1 ? nMissionGoal[i] * 100 : nMissionGoal[i], kRowY[i], z);
+        if (i < 4) {
+            int nGoal = i == 1 ? nMissionGoal[i] * 100 : nMissionGoal[i];
+            AddDigits(self, kFormat[i], nGoal < 10000 ? nGoal : 9999, 285, 11, kRowY[i], z);
+        }
         [self PrintMoney:nMissionMoney[i] PosY:kRowY[i] z:zMoney];
     }
 }

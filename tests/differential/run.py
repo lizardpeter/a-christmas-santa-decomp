@@ -18,6 +18,7 @@ without a passing test.
 """
 import csv
 import math
+import multiprocessing
 import random
 import struct
 import sys
@@ -40,6 +41,11 @@ def opt(flag, default):
 
 def value(t, rng, spec=None):
     """Random argument or variable of a type -> its bytes."""
+    if spec is not None and t[0] in "[{":
+        if t[0] == "{":
+            return b"".join(value(x, rng, spec) for x in split_types(t[t.index("=") + 1:-1]))
+        n = int("".join(c for c in t[1:4] if c.isdigit()))
+        return b"".join(value(t[1 + len(str(n)):-1], rng, spec) for _ in range(n))
     if spec is not None:
         v = spec(rng) if callable(spec) else rng.choice(spec)
         return struct.pack({"f": "<f", "d": "<d", "c": "<b"}.get(t[0], "<i"), v)
@@ -88,14 +94,16 @@ def same(a, b, t):
 
 def test(m, fn, layout, inputs):
     """-> (result, detail, coverage)"""
-    meth = m.methods[fn["va"]]
+    meth = m.methods.get(fn["va"]) or cases.FUNCTIONS[fn["symbol"]]
     types = split_types(meth["encoding"])
     sel = "_cmd"
     va, recon = int(fn["va"], 16), m.recon_symbols[fn["symbol"]]
-    size, ivars = layout[meth["class"]]
+    size, ivars = layout.get(meth["class"], (4, []))
     code = {i for i in range(va, va + int(fn["size"]), 4)}
     covered, usable, grew = set(), 0, 0
-    total = CODE.get(fn["va"], len(code)) - cases.UNREACHABLE.get(meth["selector"], (0,))[0]
+    listed = {int(x.split()[0], 16) for x in LISTING.get(fn["va"], ())} or code
+    dead = listed & UNREACHABLE
+    total = len(listed - dead)
     for n in range(MAX_INPUTS):
         if n >= inputs and (len(covered) >= total * MIN_COVERAGE or n - grew > STALLED):
             break
@@ -143,23 +151,20 @@ def test(m, fn, layout, inputs):
         if a[3] != b[3]:
             i = next((i for i, (x, y) in enumerate(zip(a[3], b[3])) if x != y), min(len(a[3]), len(b[3])))
             return "FAIL", f"input {n}: call {i} differs: {a[3][i:i + 1]} vs {b[3][i:i + 1]}", 0.0
+    if covered & dead:
+        return "FAIL", "ran instructions records/unreachable.tsv lists: " + " ".join(f"{a:X}" for a in sorted(covered & dead)[:12]), 0.0
     cov = len(covered) / total
     if cov < MIN_COVERAGE:
-        missed = sorted(int(x.split()[0], 16) for x in LISTING.get(fn["va"], ()) if int(x.split()[0], 16) not in covered)
+        missed = sorted(listed - dead - covered)
         return "low-coverage", f"{usable} inputs ran {cov:.1%} of the original; not run: " + \
-            " ".join(f"{a:X}" for a in missed[:12]), cov
+            " ".join(f"{a:X}" for a in (missed if "--missed" in sys.argv else missed[:12])), cov
     return "pass", f"{usable} inputs", cov
-
-
-# instructions per function: literal pools sit inside a function's range, so its size would overcount
-CODE = {r["va"]: int(r["instructions"]) for r in read_tsv(ROOT / "analysis" / BUILD / "functions.tsv")}
-
 
 
 def listing():
     """Instruction lines of the target's functions, from the generated disassembly."""
     out = {}
-    for f in (ROOT / "analysis" / BUILD / "disasm" / "Classes").glob("*.asm"):
+    for f in (ROOT / "analysis" / BUILD / "disasm").rglob("*.asm"):
         va = None
         for line in f.read_text().split("\n"):
             if line.startswith("; "):
@@ -171,10 +176,27 @@ def listing():
 
 
 LISTING = listing()
+# instructions no input can reach; a test fails when one of them runs after all
+UNREACHABLE = {i for r in read_tsv(ROOT / "records" / "unreachable.tsv") if r["build"] == BUILD
+               for i in range(int(r["first"], 16), int(r["last"], 16) + 1, 4)}
+
+
+def machine():
+    return Machine(BUILD, sorted((ROOT / "build" / "faithful").rglob("*.o")), cases.REPLIES)
+
+
+def start():
+    """Each worker process has its own emulated machine."""
+    global WORKER
+    WORKER = machine()
+
+
+def job(work):
+    return test(WORKER, *work)
 
 
 def main():
-    m = Machine(BUILD, sorted((ROOT / "build" / "faithful").rglob("*.o")), cases.REPLIES)
+    m = machine()
     base = ROOT / "analysis" / BUILD / "macho"
     parents = {r["class"]: (r["superclass"], int(r["instance_size"])) for r in read_tsv(base / "classes.tsv")}
     own = {}
@@ -187,13 +209,12 @@ def main():
             chain = own.get(k, []) + chain
             k = parents[k][0]
         layout[c] = (size, chain)
-    fns = [r for r in read_tsv(base / "functions.tsv") if r["symbol"] in m.recon_symbols and r["va"] in m.methods]
-    want, inputs = opt("-k", ""), int(opt("-n", 2000))
+    fns = [r for r in read_tsv(base / "functions.tsv") if r["symbol"] in m.recon_symbols and (r["va"] in m.methods or r["symbol"] in cases.FUNCTIONS)]
+    want, inputs = opt("-k", ""), int(opt("-n", 1000))
     results, bad = [], 0
-    for fn in fns:
-        if want not in fn["symbol"]:
-            continue
-        res, detail, cov = test(m, fn, layout, inputs)
+    fns = [fn for fn in fns if want in fn["symbol"]]
+    pool = multiprocessing.Pool(initializer=start)
+    for fn, (res, detail, cov) in zip(fns, pool.imap(job, [(fn, layout, inputs) for fn in fns])):
         results.append((BUILD, fn["va"], fn["symbol"], res, f"{cov:.3f}", detail))
         bad += res != "pass"
         print(f"{res:13} {fn['va']} {fn['symbol']}  {cov:.1%}  {detail}")

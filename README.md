@@ -4,7 +4,7 @@ Reverse engineering and reconstruction of **A Christmas Santa** 1.1.1 (iPhone OS
 and rockets, and upgrade between flights.
 
 The original ships with its full symbol table and Objective-C metadata, so every function, class and instance variable
-has its real name. The game itself is 143 functions in 10 files; the rest of the executable is cocos2d, CocosDenshion
+has its real name. The game itself is 143 functions in 10 files, all reconstructed and tested; the rest of the executable is cocos2d, CocosDenshion
 and the discontinued OpenFeint service.
 
 - **[STATUS.md](STATUS.md)**: progress, generated from the records and tests
