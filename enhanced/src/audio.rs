@@ -91,7 +91,8 @@ impl Music {
 pub struct Audio {
     ipa: Rc<Ipa>,
     manager: Option<AudioManager>,
-    tried: bool,
+    /// Said so already.
+    failed: bool,
     decoded: HashMap<&'static str, Option<StaticSoundData>>,
     groups: [Option<StaticSoundHandle>; 5],
     music: Option<(Music, StaticSoundHandle)>,
@@ -104,7 +105,7 @@ impl Audio {
         Audio {
             ipa,
             manager: None,
-            tried: false,
+            failed: false,
             decoded: HashMap::new(),
             groups: Default::default(),
             music: None,
@@ -113,13 +114,17 @@ impl Audio {
         }
     }
 
-    /// Opens the sound device. Browsers allow this only after the first touch or key press.
+    /// Opens the sound device. Browsers allow this only after the first touch or key press, and a device can also turn up
+    /// later, so this is called at every press until it works.
     pub fn unlock(&mut self) {
-        if !self.tried {
-            self.tried = true;
+        if self.manager.is_none() {
             match AudioManager::<DefaultBackend>::new(AudioManagerSettings::default()) {
                 Ok(m) => self.manager = Some(m),
-                Err(e) => log::error!("no sound: {e}"),
+                Err(e) if !self.failed => {
+                    self.failed = true;
+                    log::error!("no sound: {e}");
+                }
+                Err(_) => {}
             }
         }
     }
