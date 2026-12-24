@@ -29,7 +29,7 @@ GLOBALS = {0x1C7A74: ("_appState", "int"), 0x1C7A78: ("am", "id"), 0x1C7AF0: ("s
            0x1C7AE4: ("gOptionSave.bBGM", "int"), 0x1C7AE8: ("gOptionSave.bSFX", "int"),
            0x1C7AEC: ("gbBestScore", "int")}
 SAVE = (["nMoney", "nDay", "bEnding"] + [f"nMission[{i}]" for i in range(5)] + [f"nUpgrade[{i}]" for i in range(7)] +
-        ["fBestSpeed", "fBestTime", "fBestDistance", "fBestHeight", "fBestSkid", "nSentDistance", "nMark"])
+        ["fBestSpeed", "fBestTime", "fBestDistance", "fBestHeight", "fBestSkid", "nSentDistance", "nBestDays"])
 for i, f in enumerate(SAVE):
     GLOBALS[0x1C7A7C + 4 * i] = ("gGameSaveData." + f, "float" if f[0] == "f" else "int")
 for i, f in enumerate(("nDistance", "nHeight", "nTime", "nAchievement")):
@@ -42,7 +42,7 @@ PARAMS = {"ccTouchesBegan:withEvent:": ["touches", "event"], "ccTouchesMoved:wit
           "loadSoundBuffers:": ["object"], "setUpAudioManager:": ["object"]}
 TYPES = {"ID", "SEL", "void", "int", "uint", "float", "double", "char", "byte", "bool", "ulonglong", "longlong", "short",
          "ushort", "undefined", "undefined1", "undefined2", "undefined4", "undefined8", "undefined3", "FILE", "size_t",
-         "code", "time_t", "uint3", "int3", "CGPoint", "CGSize", "CGRect", "Class", "uchar", "objc_super", "class_t"}
+         "code", "time_t", "cfstringStruct", "OFDelegate", "uint3", "int3", "CGPoint", "CGSize", "CGRect", "Class", "uchar", "objc_super", "class_t"}
 TOK = re.compile(r'\s*(?:(?P<num>0x[0-9a-fA-F]+|\d+\.\d+(?:e[-+]?\d+)?|\d+)[Uu]?(?![\w.])|(?P<str>"(?:\\.|[^"\\])*")|(?P<chr>\'(?:\\.|[^\'\\])+\')'
                  r'|(?P<id>~?[A-Za-z_$][\w$]*(?:::~?[\w$]+)*)|(?P<op>->|<<=|>>=|<<|>>|<=|>=|==|!=|&&|\|\||\+\+|--|[-+*/%&|^]=|'
                  r'[-+*/%&|^~!<>=?:;,.(){}\[\]]))')
@@ -290,7 +290,7 @@ class Draft:
             self.enc.setdefault(r["selector"], r["encoding"])
         self.enc.update(ENCODINGS)
         self.classes = {r["class"] for r in read_tsv(A / "macho" / "classes.tsv")} | {
-            "NSString", "NSMutableArray", "NSNumber", "UIAlertView", "UIWindow", "UITextField"}
+            "NSString", "NSMutableArray", "NSNumber", "UIAlertView", "UIWindow", "UITextField", "UIColor", "UIView", "UIApplication", "UIScreen", "NSDictionary"}
         self.parent = {r["class"]: r["superclass"] for r in read_tsv(A / "macho" / "classes.tsv")}
         self.ivars = {}
         for r in read_tsv(A / "macho" / "ivars.tsv"):
@@ -490,6 +490,8 @@ class Draft:
                 e = e.a[0]
             else:
                 break
+        if e.k == "un" and e.v == "&" and e.a[0].k == "mem" and e.a[0].v == ("->", "isa"):
+            e = e.a[0].a[0]
         return (e.v, off) if e.k == "id" else (None, 0)
 
     def deref(self, n):
@@ -800,7 +802,7 @@ class Draft:
                         i += 1
                         continue
                     x = s.a[0].a[1]
-                    if x.k in ("num", "at", "raw") or x.k == "cast" and x.a[0].k == "num" or x.k == "un" and x.v == "&" and x.a[0].k == "glob":
+                    if x.k in ("num", "at", "raw") or x.k == "cast" and x.a[0].k == "num" or x.k == "un" and x.v == "&" and x.a[0].k in ("glob", "mem"):
                         # a constant: every use up to the next assignment, if nothing else reads it
                         j, uses = i + 1, []
                         while j < len(b.a):

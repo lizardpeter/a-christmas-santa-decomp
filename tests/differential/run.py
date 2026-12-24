@@ -31,6 +31,7 @@ import cases  # noqa: E402
 BUILD = "iOS_1_1_1"
 MIN_COVERAGE = 1.0
 MAX_INPUTS = 30000
+STALLED = 4000  # give up on coverage after this many inputs without a new instruction
 
 
 def opt(flag, default):
@@ -59,7 +60,7 @@ def value(t, rng, spec=None):
         n = int("".join(c for c in t[1:4] if c.isdigit()))
         inner = t[1 + len(str(n)):-1]
         return b"".join(value(inner, rng) for _ in range(n))
-    return struct.pack("<i", rng.choice((rng.randint(0, 6), rng.randint(-200, 300))))
+    return struct.pack("<i", rng.choice((rng.randint(0, 6), rng.randint(-200, 300), cases.digits(rng))))
 
 
 def clean(t):
@@ -93,13 +94,13 @@ def test(m, fn, layout, inputs):
     va, recon = int(fn["va"], 16), m.recon_symbols[fn["symbol"]]
     size, ivars = layout[meth["class"]]
     code = {i for i in range(va, va + int(fn["size"]), 4)}
-    covered, usable = set(), 0
+    covered, usable, grew = set(), 0, 0
     total = CODE.get(fn["va"], len(code)) - cases.UNREACHABLE.get(meth["selector"], (0,))[0]
     for n in range(MAX_INPUTS):
-        if n >= inputs and len(covered) >= total * MIN_COVERAGE:
+        if n >= inputs and (len(covered) >= total * MIN_COVERAGE or n - grew > STALLED):
             break
         rng = random.Random(f"{fn['symbol']}:{n}")
-        spec = cases.VARIABLES.get(meth["selector"], {})
+        spec = cases.COMMON | cases.VARIABLES.get(meth["selector"], {})
         obj = bytearray(size)
         for off, _sz, name, t in ivars:
             b = value(t, rng, spec.get(name))
@@ -117,7 +118,9 @@ def test(m, fn, layout, inputs):
             a = m.call(va, *call)
         except RuntimeError as e:
             return "untestable", f"original, input {n}: {e}", 0.0
-        covered |= m.covered & code
+        if m.covered & code - covered:
+            covered |= m.covered & code
+            grew = n
         usable += 1
         try:
             b = m.call(recon, *call)
@@ -142,12 +145,32 @@ def test(m, fn, layout, inputs):
             return "FAIL", f"input {n}: call {i} differs: {a[3][i:i + 1]} vs {b[3][i:i + 1]}", 0.0
     cov = len(covered) / total
     if cov < MIN_COVERAGE:
-        return "low-coverage", f"{usable} inputs ran {cov:.1%} of the original", cov
+        missed = sorted(int(x.split()[0], 16) for x in LISTING.get(fn["va"], ()) if int(x.split()[0], 16) not in covered)
+        return "low-coverage", f"{usable} inputs ran {cov:.1%} of the original; not run: " + \
+            " ".join(f"{a:X}" for a in missed[:12]), cov
     return "pass", f"{usable} inputs", cov
 
 
 # instructions per function: literal pools sit inside a function's range, so its size would overcount
 CODE = {r["va"]: int(r["instructions"]) for r in read_tsv(ROOT / "analysis" / BUILD / "functions.tsv")}
+
+
+
+def listing():
+    """Instruction lines of the target's functions, from the generated disassembly."""
+    out = {}
+    for f in (ROOT / "analysis" / BUILD / "disasm" / "Classes").glob("*.asm"):
+        va = None
+        for line in f.read_text().split("\n"):
+            if line.startswith("; "):
+                va = line.split()[1]
+                out[va] = []
+            elif line.startswith("  ") and va:
+                out[va].append(line)
+    return out
+
+
+LISTING = listing()
 
 
 def main():

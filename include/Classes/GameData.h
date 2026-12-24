@@ -16,7 +16,7 @@ typedef struct GameSaveData {
     float fBestHeight;
     float fBestSkid;
     int nSentDistance;   // best distance last sent to the leaderboard
-    int nMark;           // set to 99 when it is 0 at start-up; nothing else in the game uses it
+    int nBestDays;       // fewest days an ending has taken (leaderboard); 99 before the first
 } GameSaveData;
 
 // bluewind_santa_openfeint.sav, 0x10 bytes. The symbol says "new game", but it holds the achievement progress. Each

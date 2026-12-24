@@ -31,6 +31,10 @@ SAVED = {
 # answers to messages whose reply steers a branch; otherwise a value of the declared type
 REPLIES = {"sharedManagerState": (0, 1, 2), "asynchLoadProgress": tuple(f32(x) for x in (0.0, 0.5, 1.0, 1.5))}
 
+# instance variables that steer branches in more than one method
+COMMON = {"nFrames": lambda rng: rng.choice((rng.randint(0, 110), rng.randint(0, 60), 20, 21, 22, 100)),
+          "nAddMoney": lambda rng: rng.choice((0, digits(rng))), "nSelectType": tuple(range(9))}
+
 # selector -> {instance variable: list of values, or a function of the random generator}
 VARIABLES = {
     "SantaFlyLoop": {
@@ -46,10 +50,15 @@ VARIABLES = {
         "fCrashAcceleration": near(0, 1, spread=1.0),
         "fRoketRemainingOil": (0.0, 5.0, -1.0),
     },
+    "EndingTimer:": {"nFrames": (*range(29), *range(100, 121), *range(200, 222), 1000), "nTextDelay": (0, 5, 9, 10, 15, 16, 19, 20)},
+    "ccTouchesEnded:withEvent:": {"nFrames": (0, 5, 28, 41, 54, 1000)},
     "ControlAcceleration": {"fControlPower": near(0, 2, 10)},
 }
 
+GOALS = 239  # of 1895 instructions
 # original instructions no input can reach, per method: how many, and why. Counted as covered.
 UNREACHABLE = {
+    "MissionSetup": (GOALS, "goals come from the method's own table, so most numbers of digits never occur"),
+    "MissionSetup2": (GOALS, "as MissionSetup"),
     "OptionSFX:": (1, "the option is read again right after playSound:, which never changes it"),
 }

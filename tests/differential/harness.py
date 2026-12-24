@@ -14,7 +14,7 @@ import struct
 import sys
 from pathlib import Path
 
-from unicorn import (UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_INVALID, UC_MODE_ARM, Uc, UcError)
+from unicorn import (UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_INVALID, UC_HOOK_MEM_WRITE, UC_MODE_ARM, Uc, UcError)
 from unicorn.arm_const import (UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_ARM_REG_FPSCR, UC_ARM_REG_LR, UC_ARM_REG_PC,
                                UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R7, UC_ARM_REG_SP, UC_CPU_ARM_1176)
 
@@ -107,8 +107,6 @@ class Machine:
             sect = self.img.section_at(base + a)
             if sect and sect.name in ("__objc_classrefs", "__objc_superrefs", "__objc_data"):
                 self.put(base + a, self.import_addr(name))
-        self.data_sections = [(s.addr, s.size) for s in self.img.sections
-                              if s.segment == "__DATA" and s.name in ("__data", "__common", "__bss")]
         self.class_names = {a: n for a, n in self.img.symbols.items() if n.startswith("_OBJC_CLASS_$_")}
         self.cfstrings = []
         s = self.img.section("__cstring")
@@ -129,7 +127,9 @@ class Machine:
         mu.hook_add(UC_HOOK_CODE, self._import, begin=TRAMP, end=TRAMP + 0xFFFF)
         mu.hook_add(UC_HOOK_CODE, self._cover)
         mu.hook_add(UC_HOOK_MEM_INVALID, self._invalid)
-        self.clean = [(a, bytes(mu.mem_read(a, n))) for a, n in self.data_sections]
+        mu.hook_add(UC_HOOK_MEM_WRITE, self._written, begin=0, end=RECON - 1)
+        self.dirty = {}  # word address in the original's data -> value before the call
+        mu.mem_write(FAKE, b"fake\0" * 0x3333)
 
     # ---- memory
     def put(self, a, v):
@@ -287,6 +287,15 @@ class Machine:
                 ret = self.replies[sel][(len(self.log) + self.seed) % len(self.replies[sel])] if sel in self.replies else \
                     recv if name.endswith("Super2") and sel == "init" and self.seed % 7 else \
                     0 if name.endswith("Super2") and sel == "init" else self._answer(types[0][0])
+        elif name in ("__Unwind_SjLj_Register", "__Unwind_SjLj_Unregister"):
+            pass  # exception bookkeeping of the original's compiler; nothing throws here
+        elif name in ("___divsi3", "___modsi3"):
+            a, b = (struct.unpack("<i", struct.pack("<I", v))[0] for v in self._args(2))
+            q = abs(a) // abs(b) * (1 if (a < 0) == (b < 0) else -1) if b else 0
+            ret = (q if name == "___divsi3" else a - q * b) & 0xFFFFFFFF
+        elif name in ("___udivsi3", "___umodsi3"):
+            a, b = self._args(2)
+            ret = (a // b if name == "___udivsi3" else a % b) if b else 0
         elif name and name[1:] in self.MATH:
             a, b = self._args(2)
             x = struct.unpack("<d", struct.pack("<2I", a, b))[0]
@@ -306,6 +315,7 @@ class Machine:
                 mu.mem_write(raw[0], vals[2].encode("latin1") + b"\0")
                 ret = len(vals[2])
             elif name == "_fread":
+                self._touch(raw[0], raw[1] * raw[2])
                 mu.mem_write(raw[0], bytes((self.seed * 13 + 7 * i) & 0xFF for i in range(raw[1] * raw[2])))
                 ret = raw[2]
             elif name == "_fopen" and self.seed % 5 == 0:
@@ -334,6 +344,15 @@ class Machine:
     def _cover(self, _mu, addr, _size, _):
         self.covered.add(addr)
 
+    def _written(self, _mu, _access, addr, size, _value, _):
+        for a in range(addr & ~3, addr + size, 4):
+            self.dirty.setdefault(a, self.get(a))
+
+    def _touch(self, addr, size):
+        """Data the harness itself writes on the code's behalf (fread)."""
+        if addr < RECON:
+            self._written(None, None, addr, size, None, None)
+
     def _invalid(self, mu, access, addr, size, value, _):
         self.error = f"bad memory access at {addr:#x} from {mu.reg_read(UC_ARM_REG_PC):#x}"
         return False
@@ -342,16 +361,14 @@ class Machine:
     def call(self, entry, args, obj, globals_, seed, ret_words, sret):
         """Returns (result words, object bytes, changed globals, log), or raises RuntimeError if the code faulted."""
         mu = self.mu
-        for a, b in self.clean:
-            mu.mem_write(a, b)
         for a, v in globals_:
             self.put(a, v)
-        mu.mem_write(FAKE, b"fake\0" * 0x3333)
+        self.dirty = {}
         mu.mem_write(HEAP, obj)
         out = HEAP + 0x80000
         mu.mem_write(out, b"\xCC" * 64)
-        mu.mem_write(STACK, b"\0" * STACK_SIZE)
         sp = STACK + STACK_SIZE - 0x1000
+        mu.mem_write(sp - 0x2000, b"\0" * 0x3000)
         w = ([out] if sret else []) + args
         for i, v in enumerate(w):
             if i < 4:
@@ -366,6 +383,8 @@ class Machine:
         try:
             mu.emu_start(entry, RETURN, count=MAX_STEPS)
         except UcError as e:
+            for a, before in self.dirty.items():
+                self.put(a, before)
             raise RuntimeError(self.error or str(e)) from None
         if self.error or mu.reg_read(UC_ARM_REG_PC) != RETURN:
             raise RuntimeError(self.error or "did not return")
@@ -376,8 +395,9 @@ class Machine:
         else:
             result = tuple(mu.reg_read(UC_ARM_REG_R0 + i) for i in range(ret_words))
         changed = {}
-        for a, before in self.clean:
-            now = bytes(mu.mem_read(a, len(before)))
+        for a, before in self.dirty.items():
+            now = self.get(a)
             if now != before:
-                changed.update({a + i: now[i:i + 4] for i in range(0, len(now), 4) if now[i:i + 4] != before[i:i + 4]})
+                changed[a] = now
+            self.put(a, before)
         return result, bytes(mu.mem_read(HEAP, len(obj))), changed, self.log

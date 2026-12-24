@@ -34,8 +34,8 @@ CDSoundEngine *soundEngine;
         [self LoadOptionData];
         [self LoadGameData];
         [self LoadOpenfeintData];
-        if (gGameSaveData.nMark == 0)
-            gGameSaveData.nMark = 99;
+        if (gGameSaveData.nBestDays == 0)
+            gGameSaveData.nBestDays = 99;
         nFrames = 0;
         [self schedule:@selector(LoadingTimer:) interval:0.1f];
     }
@@ -227,7 +227,7 @@ CDSoundEngine *soundEngine;
     gGameSaveData.nUpgrade[5] = 0;
     gGameSaveData.nUpgrade[6] = 0;
     gGameSaveData.nSentDistance = 0;
-    gGameSaveData.nMark = 99;
+    gGameSaveData.nBestDays = 99;
     FILE *f = fopen(path, "w");
     if (f) {
         fwrite(&gGameSaveData, 1, sizeof(gGameSaveData), f);
