@@ -1,0 +1,49 @@
+[package]
+name = "a-christmas-santa"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "santa"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "A-Christmas-Santa"
+path = "src/main.rs"
+
+[dependencies]
+bytemuck = { version = "1", features = ["derive"] }
+fontdue = "0.9"
+kira = { version = "0.12", default-features = false, features = ["cpal", "mp3", "pcm", "wav"] }
+log = "0.4"
+miniz_oxide = "0.9"
+web-time = "1"
+wgpu = { version = "31", features = ["webgl"] }
+winit = "0.30"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+env_logger = "0.11"
+gilrs = "0.11"
+pollster = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+console_error_panic_hook = "0.1"
+console_log = "1"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["Document", "HtmlCanvasElement", "Storage", "Window"] }
+
+[dev-dependencies]
+png = "0.18"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = "debuginfo"
+
+[profile.test]
+opt-level = 1

@@ -33,7 +33,7 @@ records/             AUTHORED small facts
   patches.tsv          every change in enhanced/
   unreachable.tsv      original instructions no input can run, with the reason (docs/verification.md)
 src/ include/        AUTHORED faithful reconstruction, mirroring the original source tree
-enhanced/            AUTHORED changes for the enhanced build, same layout as src/
+enhanced/            AUTHORED enhanced build: a Rust port of src/ drawn with wgpu (enhanced/README.md)
 tests/differential/  runs original and reconstruction side by side (docs/verification.md)
 docs/<topic>.md      method notes and findings. Topic names, never dates.
 tools/               macho/ (read the originals), ghidra/, match/, graph/, build_recon.py, fetch_originals.py, ...
@@ -49,7 +49,8 @@ service; they are analysed but not reconstructed (docs/libraries.md).
 ## Faithful and enhanced
 
 `src/` is the **faithful** decomp: original behaviour, bugs included. Never fix a bug there: record it in
-`records/bugs.tsv` and fix it in `enhanced/`, with a row in `records/patches.tsv`. See docs/variants.md.
+`records/bugs.tsv` and fix it in `enhanced/`, with a row in `records/patches.tsv`. The enhanced build is written in Rust; its
+physics are checked against the original's machine code. See docs/variants.md.
 
 `records/bugs.tsv` holds anything in the original that should be fixed or improved, not only outright bugs. Columns: id
 (`B` + 4 digits), build, va, function, source, kind (`security`, `crash`, `hang`, `logic`, `ub`, `robustness`, `limit`,
