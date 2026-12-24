@@ -29,6 +29,25 @@
   <p id="error" role="alert"></p>
   <p class="small">The file stays in this browser and is not uploaded. You only do this once.</p>
 </main>
+<script>
+// Phones allow sound only from a handler for the end of a touch, a click or a key press, but the game starts it when a finger
+// goes down. They also stop it when the page goes to the background or a call comes in. So each such event wakes it up.
+const sounds = [], Context = window.AudioContext;
+if (Context) window.AudioContext = class extends Context {
+  constructor(...options) { super(...options); sounds.push(this); }
+};
+const wake = () => { for (const s of sounds) if (s.state !== "running" && s.state !== "closed") s.resume().catch(() => {}); };
+for (const event of ["touchend", "pointerup", "click", "keydown"]) addEventListener(event, wake, { capture: true, passive: true });
+// WebKit says that a new context has 0 output channels until sound plays. The sound library takes that for "no sound", and
+// WebKit then even refuses to set the count to the 2 that it is. Every browser plays stereo, mixing it down if it has to.
+const property = (type, name, change) => {
+  const old = type && Object.getOwnPropertyDescriptor(type.prototype, name);
+  if (old) Object.defineProperty(type.prototype, name, { ...old, ...change(old) });
+};
+property(window.AudioDestinationNode, "maxChannelCount", old => ({ get() { return old.get.call(this) || 2; } }));
+property(window.AudioNode, "channelCount", old => ({ set(n) { if (n !== old.get.call(this)) old.set.call(this, n); } }));
+// This stands before the module, which looks the class up as soon as it is loaded.
+</script>
 <script type="module">
 import init, { start, check } from "./santa.js";
 
