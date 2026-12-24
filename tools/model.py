@@ -73,7 +73,7 @@ def scrub(text: str) -> str:
         mangled = "[A-Za-z0-9]+?".join(re.escape(re.sub(r"[^A-Za-z0-9]", "_", x)) for x in root.split("*"))
         text = re.sub(mangled, "_", text)
     # Ghidra's shortened string labels
-    return re.sub(r"/Users/[^/\s\"]+/|_?Users_[A-Za-z0-9]+?_De[A-Za-z0-9]*", "", text)
+    return re.sub(r"/Users/[^/\s\"]+/|_?Users_[a-z]+_(?:De[A-Za-z0-9]*|(?=[0-9a-f]{8}\b))", "", text)
 
 
 def load(build: str) -> dict[str, Fn]:
