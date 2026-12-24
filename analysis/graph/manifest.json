@@ -1,0 +1,48 @@
+{
+  "graph": "re_santa",
+  "schema": [
+    "CREATE INDEX FOR (n:Build) ON (n.id)",
+    "CREATE INDEX FOR (n:Subsystem) ON (n.name)",
+    "CREATE INDEX FOR (n:SourceFile) ON (n.path)",
+    "CREATE INDEX FOR (n:Function) ON (n.key)",
+    "CREATE INDEX FOR (n:FunctionInstance) ON (n.id)"
+  ],
+  "imports": [
+    {
+      "file": "santa/builds.jsonl",
+      "sha256": "45947088046bc0e9f1684cb4b5c6b202673698d650c503c2b5aec596b082019c",
+      "rows": 2,
+      "cypher": "UNWIND {{ROWS}} AS r MERGE (b:Build {id:r.id}) SET b.exe_sha256=r.exe_sha256, b.version=r.version"
+    },
+    {
+      "file": "santa/sourcefiles.jsonl",
+      "sha256": "43609ebfd6ac3dedd46e3abeedf2faec866ce9065c099e7b3246808a463c1702",
+      "rows": 427,
+      "cypher": "UNWIND {{ROWS}} AS r MERGE (s:Subsystem {name:r.subsystem}) MERGE (f:SourceFile {path:r.path}) MERGE (f)-[:PART_OF]->(s)"
+    },
+    {
+      "file": "santa/functions-iOS_1_1_1.jsonl",
+      "sha256": "df1b16a2a0dfd96988c4098ed8a8553617d1aa7e73f4f224d13fa4b78276d542",
+      "rows": 7563,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) WITH fn, r WHERE r.source <> '' MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[:DEFINED_IN]->(sf)"
+    },
+    {
+      "file": "santa/functions-iOS_1_1_0.jsonl",
+      "sha256": "b228907ae5072e95530926c816fcf7550f2712eff3706f2775da069af1e8c9bc",
+      "rows": 6071,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) WITH fn, r WHERE r.source <> '' MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[:DEFINED_IN]->(sf)"
+    },
+    {
+      "file": "santa/calls-iOS_1_1_1.jsonl",
+      "sha256": "c61d643c898375384615038029b04113e9eb25840c89dfbe76238b987490b823",
+      "rows": 14638,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+    },
+    {
+      "file": "santa/calls-iOS_1_1_0.jsonl",
+      "sha256": "27c320ff69d4ad1736c8a6a2c2150e2906e16e35b6289fff9e0168a1e8cd774b",
+      "rows": 11648,
+      "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
+    }
+  ]
+}

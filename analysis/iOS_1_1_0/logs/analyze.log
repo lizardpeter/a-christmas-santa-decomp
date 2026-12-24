@@ -1,0 +1,165 @@
+2026-12-23 20:48:49 INFO  (LoggingInitialization) Using log config file: jar:file:/home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-23 20:48:49 INFO  (LoggingInitialization) Using log file: build/ghidra/iOS_1_1_0/raw/analyze.log  
+2026-12-23 20:48:49 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-23 20:48:49 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
+2026-12-23 20:48:49 INFO  (ClassSearcher) Searching for classes...  
+2026-12-23 20:48:50 INFO  (ClassSearcher) Class search complete (1260 ms)  
+2026-12-23 20:48:50 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-23 20:48:50 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-23 20:48:50 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-23 20:48:50 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-23 20:48:51 INFO  (AnalyzeHeadless) Headless startup complete (2776 ms)  
+2026-12-23 20:48:51 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
+2026-12-23 20:48:51 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/SwiftDemangler/ghidra_scripts
+    /home/claude/a-christmas-santa-decomp/tools/ghidra
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/Base/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Processors/8051/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Processors/Atmel/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Processors/PIC/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/PyGhidra/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/FileFormats/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Debug/Debugger/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/Decompiler/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/PDB/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Processors/DATA/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/FunctionID/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
+    /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts  
+2026-12-23 20:48:51 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-23 20:48:51 INFO  (HeadlessAnalyzer) Creating project: /home/claude/a-christmas-santa-decomp/build/ghidra/iOS_1_1_0/proj/santa  
+2026-12-23 20:48:51 INFO  (DefaultProject) Creating project: /home/claude/a-christmas-santa-decomp/build/ghidra/iOS_1_1_0/proj/santa  
+2026-12-23 20:48:51 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-23 20:48:51 INFO  (HeadlessAnalyzer)      project: /home/claude/a-christmas-santa-decomp/build/ghidra/iOS_1_1_0/proj/santa  
+2026-12-23 20:48:51 INFO  (HeadlessAnalyzer) IMPORTING: file:///home/claude/a-christmas-santa-decomp/.work/originals/iOS_1_1_0.macho  
+2026-12-23 20:48:52 INFO  (ProgramLoader) Using Loader: Mac OS X Mach-O  
+2026-12-23 20:48:52 INFO  (ProgramLoader) Using Language/Compiler: ARM:LE:32:v6:default  
+2026-12-23 20:48:52 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib/x86_64-linux-gnu/jni, /usr/lib/x86_64-linux-gnu, /usr/lib/jni]  
+2026-12-23 20:48:57 INFO  (ProgramLoader) Additional info:
+Loading file:///home/claude/a-christmas-santa-decomp/.work/originals/iOS_1_1_0.macho?MD5=db4d8b79b8446c0ef1792e93f52fd18b...
+------------------------------------------------
+
+Linking the External Programs of 'iOS_1_1_0.macho' to imported libraries...
+  [/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics] -> not found in project
+  [/System/Library/Frameworks/Foundation.framework/Foundation] -> not found in project
+  [/System/Library/Frameworks/OpenGLES.framework/OpenGLES] -> not found in project
+  [/System/Library/Frameworks/QuartzCore.framework/QuartzCore] -> not found in project
+  [/System/Library/Frameworks/UIKit.framework/UIKit] -> not found in project
+  [/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox] -> not found in project
+  [/System/Library/Frameworks/OpenAL.framework/OpenAL] -> not found in project
+  [/usr/lib/libz.1.dylib] -> not found in project
+  [/System/Library/Frameworks/AVFoundation.framework/AVFoundation] -> not found in project
+  [/usr/lib/libsqlite3.0.dylib] -> not found in project
+  [/System/Library/Frameworks/Security.framework/Security] -> not found in project
+  [/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration] -> not found in project
+  [/usr/lib/libstdc++.6.dylib] -> not found in project
+  [/usr/lib/libgcc_s.1.dylib] -> not found in project
+  [/usr/lib/libSystem.B.dylib] -> not found in project
+  [/usr/lib/libobjc.A.dylib] -> not found in project
+  [/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation] -> not found in project
+------------------------------------------------
+
+  
+2026-12-23 20:48:57 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-23 20:48:58 INFO  (HeadlessAnalyzer) REPORT: Execute script: PrepAnalysis.java   
+2026-12-23 20:48:58 INFO  (HeadlessAnalyzer) SCRIPT: /home/claude/a-christmas-santa-decomp/tools/ghidra/PrepAnalysis.java  
+2026-12-23 20:48:58 INFO  (GhidraScript) PrepAnalysis.java> JVM max heap: 5120 MB, processors: 2  
+2026-12-23 20:48:58 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///home/claude/a-christmas-santa-decomp/.work/originals/iOS_1_1_0.macho  
+2026-12-23 20:49:13 INFO  (DecompilerSwitchAnalyzer) hit non-returning function, restarting decompiler switch analyzer later  
+2026-12-23 20:49:26 WARN  (DecompileCallback) Decompiling 0008d7d4, pcode error at 0008df60: Unable to resolve constructor at 0008df60  
+2026-12-23 20:49:27 WARN  (DecompileCallback) Decompiling 0008e750, pcode error at 0008ef38: Unable to resolve constructor at 0008ef38  
+2026-12-23 20:49:57 WARN  (DecompileCallback) Decompiling 0004b19c, pcode error at 0004b710: Unable to resolve constructor at 0004b710  
+2026-12-23 20:50:05 WARN  (DecompileCallback) Decompiling 0008d7d4, pcode error at 0008df60: Unable to resolve constructor at 0008df60  
+2026-12-23 20:50:05 WARN  (DecompileCallback) Decompiling 0008e750, pcode error at 0008ef38: Unable to resolve constructor at 0008ef38  
+2026-12-23 20:50:20 DEBUG (FidAnalyzer) No FID Libraries apply for language ARM:LE:32:v6  
+2026-12-23 20:50:20 INFO  (PackedDatabaseCache) Packed database cache: /var/tmp/root-ghidra/packed-db-cache  
+2026-12-23 20:50:20 DEBUG (PackedDatabaseCache) Using cached packed database: /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/Base/data/typeinfo/mac_10.9/mac_osx.gdt  
+2026-12-23 20:50:20 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: mac_osx  
+2026-12-23 20:50:46 WARN  (DemangledAddressTable) Unable to fully apply external demangled Address Table at 002b0f00: __cxxabiv1::__class_type_info::vtable  
+2026-12-23 20:50:46 WARN  (DemangledAddressTable) Unable to fully apply external demangled Address Table at 002b1000: __cxxabiv1::__si_class_type_info::vtable  
+2026-12-23 20:50:46 WARN  (DemangledAddressTable) Unable to fully apply external demangled Address Table at 002b1100: __cxxabiv1::__vmi_class_type_info::vtable  
+2026-12-23 20:50:46 WARN  (DemangledAddressTable) Unable to fully apply external demangled Address Table: <EXTERNAL>::__cxxabiv1::__class_type_info::vtable  
+2026-12-23 20:50:46 WARN  (DemangledAddressTable) Unable to fully apply external demangled Address Table: <EXTERNAL>::__cxxabiv1::__si_class_type_info::vtable  
+2026-12-23 20:50:46 WARN  (DemangledAddressTable) Unable to fully apply external demangled Address Table: <EXTERNAL>::__cxxabiv1::__vmi_class_type_info::vtable  
+2026-12-23 20:50:49 WARN  (DecompileCallback) Decompiling 0008e750, pcode error at 0008ef38: Unable to resolve constructor at 0008ef38  
+2026-12-23 20:50:49 WARN  (DecompileCallback) Decompiling 0004b19c, pcode error at 0004b710: Unable to resolve constructor at 0004b710  
+2026-12-23 20:50:49 WARN  (DecompileCallback) Decompiling 0008d7d4, pcode error at 0008df60: Unable to resolve constructor at 0008df60  
+2026-12-23 20:51:06 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ARM Constant Reference Analyzer           11.902 secs
+    ARM Symbol                                 0.026 secs
+    ASCII Strings                              0.833 secs
+    Apply Data Archives                        0.463 secs
+    CFStrings                                  0.235 secs
+    Call Convention ID                        27.557 secs
+    Call-Fixup Installer                       0.098 secs
+    Create Address Tables                      0.504 secs
+    Create Address Tables - One Time           0.622 secs
+    Create Function                            0.115 secs
+    Data Reference                             1.744 secs
+    Decompiler Switch Analysis                 3.644 secs
+    Decompiler Switch Analysis - One Time     11.512 secs
+    Demangler GNU                              0.696 secs
+    Disassemble                                0.281 secs
+    Disassemble Entry Points                   0.800 secs
+    Disassemble Entry Points - One Time        0.297 secs
+    Embedded Media                             0.067 secs
+    External Entry References                  0.003 secs
+    Function ID                                0.020 secs
+    Function Start Pre Search                  0.038 secs
+    Function Start Search                      1.028 secs
+    Function Start Search After Code           0.748 secs
+    Function Start Search After Data           0.881 secs
+    Function Start Search delayed - One Time   0.010 secs
+    Mach-O Function Starts                     0.213 secs
+    Non-Returning Functions - Discovered       0.610 secs
+    Non-Returning Functions - Known            0.036 secs
+    Objective-C Message Analyzer              39.092 secs
+    Objective-C Type Metadata Analyzer        12.312 secs
+    Reference                                  1.125 secs
+    Shared Return Calls                        0.205 secs
+    Stack                                      9.804 secs
+    Subroutine References                      0.269 secs
+    Subroutine References - One Time           0.000 secs
+-----------------------------------------------------
+     Total Time   127 secs
+-----------------------------------------------------
+  
+2026-12-23 20:51:06 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///home/claude/a-christmas-santa-decomp/.work/originals/iOS_1_1_0.macho  
+2026-12-23 20:51:06 INFO  (HeadlessAnalyzer) REPORT: Execute script: ApplyObjC.java 'analysis/iOS_1_1_0/macho'   
+2026-12-23 20:51:06 INFO  (HeadlessAnalyzer) SCRIPT: /home/claude/a-christmas-santa-decomp/tools/ghidra/ApplyObjC.java  
+2026-12-23 20:51:07 INFO  (GhidraScript) ApplyObjC.java> ApplyObjC: 121 functions created, 387 classes, 4856 prototypes (0 failed), 3513 constants  
+2026-12-23 20:51:07 INFO  (HeadlessAnalyzer) REPORT: Execute script: ExportAll.java 'build/ghidra/iOS_1_1_0/raw'   
+2026-12-23 20:51:07 INFO  (HeadlessAnalyzer) SCRIPT: /home/claude/a-christmas-santa-decomp/tools/ghidra/ExportAll.java  
+2026-12-23 20:51:11 INFO  (GhidraScript) ExportAll.java> exported 5000 functions  
+2026-12-23 20:51:12 INFO  (GhidraScript) ExportAll.java> functions: 6071  
+2026-12-23 20:51:13 INFO  (HeadlessAnalyzer) ANALYZING changes made by post scripts: file:///home/claude/a-christmas-santa-decomp/.work/originals/iOS_1_1_0.macho  
+2026-12-23 20:51:15 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ARM Constant Reference Analyzer            0.003 secs
+    Call Convention ID                         0.757 secs
+    Call-Fixup Installer                       0.002 secs
+    Data Reference                             0.026 secs
+    Decompiler Switch Analysis                 0.000 secs
+    Function Start Search After Code           0.000 secs
+    Function Start Search After Data           0.000 secs
+    Non-Returning Functions - Discovered       0.000 secs
+    Objective-C Message Analyzer               1.180 secs
+    Reference                                  0.001 secs
+    Shared Return Calls                        0.003 secs
+    Stack                                      0.026 secs
+    Subroutine References                      0.000 secs
+-----------------------------------------------------
+     Total Time   1 secs
+-----------------------------------------------------
+  
+2026-12-23 20:51:15 INFO  (HeadlessAnalyzer) REPORT: Post-analysis succeeded for file: file:///home/claude/a-christmas-santa-decomp/.work/originals/iOS_1_1_0.macho  
+2026-12-23 20:51:15 INFO  (LocalFileSystem) /iOS_1_1_0.macho: file created (root)  
+2026-12-23 20:51:15 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /iOS_1_1_0.macho (santa:/iOS_1_1_0.macho)  
+2026-12-23 20:51:15 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  

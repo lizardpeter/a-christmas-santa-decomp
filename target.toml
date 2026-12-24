@@ -1,0 +1,38 @@
+# What this repo reverses. Originals are never committed; they are fetched from `originals_url` and every tool
+# verifies the sha256 before use.
+
+project = "santa"
+title = "A Christmas Santa (iPhone OS, ARMv6)"
+graph = "re_santa"
+# The .ipa files are public on archive.org. A copy in R2 can replace this: change the URL and the keys.
+originals_url = "https://archive.org/download/94iOSApps/"
+ghidra = "12.1.4"
+compiler = "Apple GCC (Xcode 3.x, iPhone OS 2.2.1 SDK), ARM mode, optimised; exact version to confirm"
+# Original source roots, most specific first is not required: tools sort by length. Removed from every path in the
+# generated output, leaving Classes/, cocos2d/, OpenFeint/, ...
+source_roots = ['/Users/*/Desktop/work/Santa 2_4/', '/Users/*/Desktop/work/Santa/']
+# Folders whose source is a published library or a dead online service rather than the game (docs/libraries.md).
+libraries = ["cocos2d", "CocosDenshion", "Chipmunk", "OpenFeint"]
+
+# kind: "retail"  = the final target.
+#       "related" = another version, used for comparison.
+# `analyze = true` puts a build in the next Ghidra pipeline run (.github/workflows/ghidra.yml); a manual run can
+# name any builds instead.
+
+# Final App Store version. Symbols, STABS and Objective-C metadata intact; App Store encryption already removed.
+[[build]]
+id = "iOS_1_1_1"
+kind = "retail"
+analyze = false  # analysed (analysis/iOS_1_1_1); set true only to redo it
+version = "1.1.1"
+ipa = { key = "iOS Apps IPAs/usenet/A Christmas Santa 1.1.1-SparkyHERO.ipa", sha256 = "b84acd56fc03f515b48a42c14a8c371d9529e3a185d72f41edf0129f1e95bbc5" }
+exe = { member = "Payload/AChristmasSanta.app/AChristmasSanta", sha256 = "bd5c5b800c824ac24b3bbf4dc1b98cee002ac104706446a64b7fcbfb216d76c5" }
+
+# Previous version, also with full symbols. Compared with 1.1.1 function by function (tools/match/versions.py).
+[[build]]
+id = "iOS_1_1_0"
+kind = "related"
+analyze = false
+version = "1.1.0"
+ipa = { key = "iOS Apps IPAs/usenet/A Christmas Santa 1.1.0-mathboy.ipa", sha256 = "e5892c8b9c18315abd47aa5826fe22563f63d1c011d557a82281915e75256a3f" }
+exe = { member = "Payload/AChristmasSanta.app/AChristmasSanta", sha256 = "537f007ccbcc6b89151f6a4229c067efcccf49ebbcd57c1488b816fe4600fcae" }

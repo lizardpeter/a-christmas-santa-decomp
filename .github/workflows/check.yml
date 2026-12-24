@@ -1,0 +1,44 @@
+# Every push: the reconstruction compiles, every differential test passes, records/ only claims what the tests prove,
+# and the generated files are current.
+name: check
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo apt-get install -y -q clang-18 binutils >/dev/null
+          sudo ln -sf "$(command -v clang-18)" /usr/local/bin/clang
+          pip install -q --break-system-packages unicorn==2.1.4 capstone==5.0.9
+      - uses: actions/cache@v4
+        with:
+          path: .work/originals
+          key: originals-${{ hashFiles('target.toml') }}
+      - name: Fetch originals
+        run: for b in iOS_1_1_1 iOS_1_1_0; do python3 tools/fetch_originals.py $b .work/originals; done
+      - name: Compile reconstruction
+        run: python3 tools/build_recon.py
+      - name: Differential tests
+        run: python3 tests/differential/run.py --check-records
+      - name: Generated files are current
+        run: |
+          for b in iOS_1_1_1 iOS_1_1_0; do python3 tools/macho/extract.py $b .work/originals/$b.macho; done
+          python3 tools/match/versions.py iOS_1_1_0 iOS_1_1_1
+          python3 tools/status.py >/dev/null
+          python3 tools/graph/sync.py >/dev/null
+          git diff --exit-code --stat || { echo "::error::generated files are stale: run the tools in this step"; exit 1; }

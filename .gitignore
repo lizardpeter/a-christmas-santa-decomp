@@ -1,0 +1,10 @@
+# Original files are never committed (target.toml says where they come from)
+*.ipa
+*.macho
+
+# local scratch
+/build/
+/.work/
+__pycache__/
+*.pyc
+/.claude/
