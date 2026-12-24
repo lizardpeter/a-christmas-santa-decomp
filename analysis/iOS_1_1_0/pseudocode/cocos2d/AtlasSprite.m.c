@@ -135,8 +135,6 @@ void AtlasSprite::setTextureRect_
                (AtlasSprite *self,char *_cmd,float a1_0,float a1_1,float a1_2,float a1_3)
 
 {
-  float unaff_r4;
-  
   (self->rect_).origin.x = a1_0;
   (self->rect_).origin.y = a1_1;
   (self->rect_).size.width = a1_2;
@@ -149,8 +147,7 @@ void AtlasSprite::setTextureRect_
     _objc_msgSend((ID)self->textureAtlas_,"updateQuad:atIndex:",&self->quad_);
   }
   if ((a1_2 != (self->contentSize_).width) || (a1_3 != (self->contentSize_).height)) {
-    CocosNode::setContentSize_
-              ((CocosNode *)self,(CocosNode *)"setContentSize:",(char *)a1_2,a1_3,unaff_r4);
+    CocosNode::setContentSize_((CocosNode *)self,"setContentSize:",a1_2,a1_3);
     self->dirty = '\x01';
   }
   return;

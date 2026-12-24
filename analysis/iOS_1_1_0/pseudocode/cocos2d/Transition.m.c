@@ -938,15 +938,13 @@ void FadeTRTransition::sceneOrder(FadeTRTransition *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall
-FadeTRTransition::actionWithSize_
-          (FadeTRTransition *this,FadeTRTransition *self,char *_cmd,int a1_0,int a1_1)
+void * FadeTRTransition::actionWithSize_(FadeTRTransition *self,char *_cmd,int a1_0,int a1_1)
 
 {
   void *pvVar1;
   
-  pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::FadeOutTRTiles,"actionWithSize:duration:",_cmd,
-                                 a1_0,*(undefined4 *)(this + 0x9c));
+  pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::FadeOutTRTiles,"actionWithSize:duration:",a1_0,
+                                 a1_1,self->duration);
   return pvVar1;
 }
 
@@ -955,15 +953,13 @@ FadeTRTransition::actionWithSize_
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall
-FadeBLTransition::actionWithSize_
-          (FadeBLTransition *this,FadeBLTransition *self,char *_cmd,int a1_0,int a1_1)
+void * FadeBLTransition::actionWithSize_(FadeBLTransition *self,char *_cmd,int a1_0,int a1_1)
 
 {
   void *pvVar1;
   
-  pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::FadeOutBLTiles,"actionWithSize:duration:",_cmd,
-                                 a1_0,*(undefined4 *)(this + 0x9c));
+  pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::FadeOutBLTiles,"actionWithSize:duration:",a1_0,
+                                 a1_1,self->duration);
   return pvVar1;
 }
 
@@ -972,15 +968,13 @@ FadeBLTransition::actionWithSize_
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall
-FadeUpTransition::actionWithSize_
-          (FadeUpTransition *this,FadeUpTransition *self,char *_cmd,int a1_0,int a1_1)
+void * FadeUpTransition::actionWithSize_(FadeUpTransition *self,char *_cmd,int a1_0,int a1_1)
 
 {
   void *pvVar1;
   
-  pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::FadeOutUpTiles,"actionWithSize:duration:",_cmd,
-                                 a1_0,*(undefined4 *)(this + 0x9c));
+  pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::FadeOutUpTiles,"actionWithSize:duration:",a1_0,
+                                 a1_1,self->duration);
   return pvVar1;
 }
 
@@ -989,15 +983,13 @@ FadeUpTransition::actionWithSize_
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall
-FadeDownTransition::actionWithSize_
-          (FadeDownTransition *this,FadeDownTransition *self,char *_cmd,int a1_0,int a1_1)
+void * FadeDownTransition::actionWithSize_(FadeDownTransition *self,char *_cmd,int a1_0,int a1_1)
 
 {
   void *pvVar1;
   
   pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::FadeOutDownTiles,"actionWithSize:duration:",
-                                 _cmd,a1_0,*(undefined4 *)(this + 0x9c));
+                                 a1_0,a1_1,self->duration);
   return pvVar1;
 }
 
@@ -1398,7 +1390,6 @@ void FadeTRTransition::onEnter(FadeTRTransition *self,char *_cmd)
   void *pvVar2;
   Scene *self_00;
   ID IVar3;
-  int in_stack_ffffffc4;
   float local_30;
   float fStack_2c;
   objc_super local_28;
@@ -1408,8 +1399,7 @@ void FadeTRTransition::onEnter(FadeTRTransition *self,char *_cmd)
   _objc_msgSendSuper2(&local_28,"onEnter");
   IVar1 = _objc_msgSend((ID)&objc::class_t::Director,"sharedDirector");
   _objc_msgSend_stret((undefined *)&local_30,IVar1,"winSize");
-  pvVar2 = actionWithSize_((FadeTRTransition *)self,(FadeTRTransition *)"actionWithSize:",
-                           (char *)(int)((local_30 / fStack_2c) * 12.0),0xc,in_stack_ffffffc4);
+  pvVar2 = actionWithSize_(self,"actionWithSize:",(int)((local_30 / fStack_2c) * 12.0),0xc);
   self_00 = self->outScene;
   IVar1 = _objc_msgSend((ID)&objc::class_t::CallFunc,"actionWithTarget:selector:",self,"finish");
   IVar3 = _objc_msgSend((ID)&objc::class_t::StopGrid,"action");

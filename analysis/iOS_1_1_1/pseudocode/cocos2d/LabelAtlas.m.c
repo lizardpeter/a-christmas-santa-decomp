@@ -158,11 +158,10 @@ void LabelAtlas::setString_(LabelAtlas *self,char *_cmd,void *a1)
   ID IVar1;
   ID IVar2;
   void *pvVar3;
-  float unaff_r8;
   TextureAtlas *self_00;
   uint in_fpscr;
-  char *_cmd_00;
   float a1_0;
+  float a1_1;
   
   IVar1 = _objc_msgSend((ID)a1,"length");
   IVar2 = _objc_msgSend((ID)self->textureAtlas_,"totalQuads");
@@ -176,10 +175,9 @@ void LabelAtlas::setString_(LabelAtlas *self,char *_cmd,void *a1)
   self->string_ = pvVar3;
   updateAtlasValues(self,"updateAtlasValues");
   IVar1 = _objc_msgSend((ID)self->string_,"length");
-  _cmd_00 = (char *)VectorUnsignedToFloat(IVar1 * self->itemWidth,(byte)(in_fpscr >> 0x16) & 3);
-  a1_0 = (float)VectorSignedToFloat(self->itemHeight,(byte)(in_fpscr >> 0x16) & 3);
-  CocosNode::setContentSize_((CocosNode *)self,(CocosNode *)"setContentSize:",_cmd_00,a1_0,unaff_r8)
-  ;
+  a1_0 = (float)VectorUnsignedToFloat(IVar1 * self->itemWidth,(byte)(in_fpscr >> 0x16) & 3);
+  a1_1 = (float)VectorSignedToFloat(self->itemHeight,(byte)(in_fpscr >> 0x16) & 3);
+  CocosNode::setContentSize_((CocosNode *)self,"setContentSize:",a1_0,a1_1);
   return;
 }
 

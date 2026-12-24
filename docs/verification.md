@@ -16,7 +16,12 @@ their position in the list, so each method is checked on its own and a caller's 
 
 Arguments and instance variables are random values of their original types. `cases.py` narrows the ones that steer
 branches. A function passes only if no input differs **and** the inputs together executed every instruction of the original,
-so an untested branch can't pass unnoticed. The runner keeps generating inputs until that is reached.
+so an untested branch can't pass unnoticed. The runner gives each function at least 1,000 inputs and keeps going until that
+is reached. A full run takes about six minutes on two cores.
+
+Some instructions can't run at all, such as a comparison whose answer the lines before it have fixed. They are listed by
+address, each with its reason, in `records/unreachable.tsv`. A test fails if one of them does run. To see what a function is
+still missing, use `-k <name> --missed`.
 
 This rule is there for a reason: at a 95% limit, a deliberately wrong achievement number in a rare branch went unnoticed.
 When adding harness features, plant a few mistakes and check that they are caught.

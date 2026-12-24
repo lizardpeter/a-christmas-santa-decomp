@@ -9,17 +9,15 @@ void PageTurn3D::update_(PageTurn3D *self,char *_cmd,float a1)
 {
   float fVar1;
   float fVar2;
-  int a1_0;
+  int a1_1;
   undefined4 in_cr8;
   float fVar3;
   float fVar4;
   float fVar5;
   float fVar6;
   float fVar7;
-  float in_stack_ffffff90;
-  char *local_60;
-  float local_5c;
-  float fStack_58;
+  int local_60;
+  _ccVertex3F_conflict local_5c;
   float local_50;
   float local_4c;
   float local_48;
@@ -38,43 +36,42 @@ void PageTurn3D::update_(PageTurn3D *self,char *_cmd,float a1)
   fVar3 = (float)_sinf(fVar4);
   fVar4 = (float)_cosf(fVar4);
   if (-1 < (self->gridSize).x) {
-    local_60 = (char *)0x0;
+    local_60 = 0;
     do {
       if (-1 < (self->gridSize).y) {
-        a1_0 = 0;
+        a1_1 = 0;
         do {
           Grid3DAction::originalVertex_
-                    ((Grid3DAction *)&local_5c,(_ccVertex3F_conflict *)self,
-                     (Grid3DAction *)"originalVertex:",local_60,a1_0,(int)in_stack_ffffff90);
-          fVar5 = SQRT((fStack_58 - fVar7) * (fStack_58 - fVar7) + local_5c * local_5c);
+                    (&local_5c,(Grid3DAction *)self,"originalVertex:",local_60,a1_1);
+          fVar5 = SQRT((local_5c.field1_0x4 - fVar7) * (local_5c.field1_0x4 - fVar7) +
+                       local_5c.field0_0x0 * local_5c.field0_0x0);
           fVar6 = fVar3 * fVar5;
-          fVar1 = (float)_asinf(local_5c / fVar5);
+          fVar1 = (float)_asinf(local_5c.field0_0x0 / fVar5);
           fVar1 = fVar1 / fVar3;
           fVar2 = (float)_cosf(fVar1);
           if (3.1415927 < fVar1) {
             local_50 = 0.0;
-            in_stack_ffffff90 = (fVar7 + fVar5) - fVar3 * fVar6 * (1.0 - fVar2);
+            local_4c = (fVar7 + fVar5) - fVar3 * fVar6 * (1.0 - fVar2);
             local_48 = 0.001;
           }
           else {
             local_50 = (float)_sinf(fVar1);
             local_50 = fVar6 * local_50;
             fVar6 = fVar6 * (1.0 - fVar2);
-            in_stack_ffffff90 = (fVar7 + fVar5) - fVar3 * fVar6;
+            local_4c = (fVar7 + fVar5) - fVar3 * fVar6;
             local_48 = (fVar4 * fVar6) / 100.0;
             if (local_48 < 0.001) {
               local_48 = 0.001;
             }
           }
-          local_4c = in_stack_ffffff90;
           Grid3DAction::setVertex_vertex_
-                    ((Grid3DAction *)self,"setVertex:vertex:",(int)local_60,a1_0,local_50,
-                     in_stack_ffffff90,local_48);
-          a1_0 = a1_0 + 1;
-        } while (a1_0 <= (self->gridSize).y);
+                    ((Grid3DAction *)self,"setVertex:vertex:",local_60,a1_1,local_50,local_4c,
+                     local_48);
+          a1_1 = a1_1 + 1;
+        } while (a1_1 <= (self->gridSize).y);
       }
       local_60 = local_60 + 1;
-    } while ((int)local_60 <= (self->gridSize).x);
+    } while (local_60 <= (self->gridSize).x);
   }
   coprocessor_load(0xb,in_cr8,auStack_44);
   return;

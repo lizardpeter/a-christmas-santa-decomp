@@ -50,7 +50,6 @@ void OFSegmentedView::setupDefaults(OFSegmentedView *self,char *_cmd)
 {
   void *pvVar1;
   ID IVar2;
-  float a1_1;
   
   OFTabBar::setStyle_((OFTabBar *)self,"setStyle:",1);
   pvVar1 = (void *)UIColor::colorWithWhite_alpha_
@@ -76,10 +75,8 @@ void OFSegmentedView::setupDefaults(OFSegmentedView *self,char *_cmd)
   OFTabBar::setRightPadding_((OFTabBar *)self,"setRightPadding:",-3.0);
   OFTabBar::setOverlap_((OFTabBar *)self,"setOverlap:",-1.0);
   OFTabBar::setTextAlignment_((OFTabBar *)self,"setTextAlignment:",1);
-  a1_1 = 0.0;
   OFTabBar::setLabelPadding_((OFTabBar *)self,"setLabelPadding:",31.0,1.0,0.0,0.0);
-  OFTabBar::setBadgeOffset_
-            ((OFTabBar *)self,(OFTabBar *)"setBadgeOffset:",(char *)0xc1200000,2.0,a1_1);
+  OFTabBar::setBadgeOffset_((OFTabBar *)self,"setBadgeOffset:",-10.0,2.0);
   return;
 }
 

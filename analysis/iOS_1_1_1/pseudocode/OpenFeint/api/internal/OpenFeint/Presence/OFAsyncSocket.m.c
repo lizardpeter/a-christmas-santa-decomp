@@ -4,31 +4,29 @@
 
 /* Function Stack Size: 0x24 bytes */
 
-void * __thiscall
-OFAsyncReadPacket::initWithData_timeout_tag_readAllAvailable_terminator_maxLength_
-          (OFAsyncReadPacket *this,OFAsyncReadPacket *self,char *_cmd,void *a1,double a2,int a3,
-          char a4,void *a5,int a6)
+void * OFAsyncReadPacket::initWithData_timeout_tag_readAllAvailable_terminator_maxLength_
+                 (OFAsyncReadPacket *self,char *_cmd,void *a1,double a2,int a3,char a4,void *a5,
+                 int a6)
 
 {
   void *pvVar1;
   ID IVar2;
-  undefined3 in_stack_0000000d;
   objc_super local_20;
   
   local_20.super_class = &objc::class_t::OFAsyncReadPacket;
-  local_20.receiver = (ID)this;
+  local_20.receiver = (ID)self;
   pvVar1 = (void *)_objc_msgSendSuper2(&local_20,"init");
   if (pvVar1 != (void *)0x0) {
-    IVar2 = _objc_msgSend((ID)_cmd,"retain");
+    IVar2 = _objc_msgSend((ID)a1,"retain");
     *(ID *)((int)pvVar1 + 4) = IVar2;
-    *(void **)((int)pvVar1 + 0xc) = a1;
+    *(int *)((int)pvVar1 + 0xc) = a3;
     *(undefined4 *)((int)pvVar1 + 0x10) = a2._0_4_;
     *(undefined4 *)((int)pvVar1 + 0x18) = a2._4_4_;
-    *(undefined1 *)((int)pvVar1 + 0x20) = (undefined1)a3;
-    IVar2 = _objc_msgSend(_a4,"copy");
+    *(char *)((int)pvVar1 + 0x20) = a4;
+    IVar2 = _objc_msgSend((ID)a5,"copy");
     *(ID *)((int)pvVar1 + 0x1c) = IVar2;
     *(undefined4 *)((int)pvVar1 + 8) = 0;
-    *(void **)((int)pvVar1 + 0x14) = a5;
+    *(int *)((int)pvVar1 + 0x14) = a6;
   }
   return pvVar1;
 }
@@ -200,9 +198,8 @@ void OFAsyncReadPacket::dealloc(OFAsyncReadPacket *self,char *_cmd)
 
 /* Function Stack Size: 0x18 bytes */
 
-void * __thiscall
-OFAsyncWritePacket::initWithData_timeout_tag_
-          (OFAsyncWritePacket *this,OFAsyncWritePacket *self,char *_cmd,void *a1,double a2,int a3)
+void * OFAsyncWritePacket::initWithData_timeout_tag_
+                 (OFAsyncWritePacket *self,char *_cmd,void *a1,double a2,int a3)
 
 {
   void *pvVar1;
@@ -210,12 +207,12 @@ OFAsyncWritePacket::initWithData_timeout_tag_
   objc_super local_1c;
   
   local_1c.super_class = &objc::class_t::OFAsyncWritePacket;
-  local_1c.receiver = (ID)this;
+  local_1c.receiver = (ID)self;
   pvVar1 = (void *)_objc_msgSendSuper2(&local_1c,"init");
   if (pvVar1 != (void *)0x0) {
-    IVar2 = _objc_msgSend((ID)_cmd,"retain");
+    IVar2 = _objc_msgSend((ID)a1,"retain");
     *(ID *)((int)pvVar1 + 4) = IVar2;
-    *(void **)((int)pvVar1 + 0x10) = a1;
+    *(int *)((int)pvVar1 + 0x10) = a3;
     *(undefined4 *)((int)pvVar1 + 0x14) = a2._0_4_;
     *(undefined4 *)((int)pvVar1 + 0xc) = a2._4_4_;
     *(undefined4 *)((int)pvVar1 + 8) = 0;
@@ -983,13 +980,9 @@ char OFAsyncSocket::connectToHost_onPort_error_
 
 {
   char cVar1;
-  undefined4 unaff_r4;
-  void *unaff_r5;
   
   cVar1 = connectToHost_onPort_withTimeout_error_
-                    ((OFAsyncSocket *)self,
-                     (OFAsyncSocket *)"connectToHost:onPort:withTimeout:error:",a1,(void *)(uint)a2,
-                     0,(double)CONCAT44(unaff_r4,a3),unaff_r5);
+                    (self,"connectToHost:onPort:withTimeout:error:",a1,a2,-1.0,a3);
   return cVar1;
 }
 
@@ -998,48 +991,39 @@ char OFAsyncSocket::connectToHost_onPort_error_
 
 /* Function Stack Size: 0x1c bytes */
 
-char __thiscall
-OFAsyncSocket::connectToHost_onPort_withTimeout_error_
-          (OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,void *a1,ushort a2,double a3,void *a4)
+char OFAsyncSocket::connectToHost_onPort_withTimeout_error_
+               (OFAsyncSocket *self,char *_cmd,void *a1,ushort a2,double a3,void *a4)
 
 {
   char cVar1;
   undefined4 unaff_r8;
-  undefined2 in_stack_00000002;
   void *pvVar2;
   
-  if (*(int *)(this + 0x58) == 0) {
+  if (self->theDelegate == (void *)0x0) {
     NSException::raise_format_
               ((ID)&_OBJC_CLASS___NSException,"raise:format:",&cf_AsyncSocketException,
                &cf_Attemptingtoconnectwithoutadelegate_Setadelegatefirst_);
   }
-  if ((*(int *)(this + 4) != 0) || (*(int *)(this + 8) != 0)) {
+  if ((self->theSocket4 != (void *)0x0) || (self->theSocket6 != (void *)0x0)) {
     NSException::raise_format_
               ((ID)&_OBJC_CLASS___NSException,"raise:format:",&cf_AsyncSocketException,
                &cf_Attemptingtoconnectwhileconnectedoracceptingconnections_Disconnectfirst_);
   }
-  pvVar2 = a3._0_4_;
-  cVar1 = createStreamsToHost_onPort_error_
-                    ((OFAsyncSocket *)this,"createStreamsToHost:onPort:error:",_cmd,(ushort)a1,
-                     a3._0_4_);
+  pvVar2 = a4;
+  cVar1 = createStreamsToHost_onPort_error_(self,"createStreamsToHost:onPort:error:",a1,a2,a4);
   if ((((cVar1 == '\0') ||
-       (cVar1 = attachStreamsToRunLoop_error_
-                          ((OFAsyncSocket *)this,"attachStreamsToRunLoop:error:",(void *)0x0,
-                           a3._0_4_), cVar1 == '\0')) ||
-      (cVar1 = configureStreamsAndReturnError_
-                         ((OFAsyncSocket *)this,"configureStreamsAndReturnError:",a3._0_4_),
+       (cVar1 = attachStreamsToRunLoop_error_(self,"attachStreamsToRunLoop:error:",(void *)0x0,a4),
+       cVar1 == '\0')) ||
+      (cVar1 = configureStreamsAndReturnError_(self,"configureStreamsAndReturnError:",a4),
       cVar1 == '\0')) ||
-     (cVar1 = openStreamsAndReturnError_
-                        ((OFAsyncSocket *)this,"openStreamsAndReturnError:",a3._0_4_), cVar1 == '\0'
-     )) {
-    close((OFAsyncSocket *)this,"close");
+     (cVar1 = openStreamsAndReturnError_(self,"openStreamsAndReturnError:",a4), cVar1 == '\0')) {
+    close(self,"close");
     cVar1 = '\0';
   }
   else {
-    startConnectTimeout_
-              (this,(OFAsyncSocket *)"startConnectTimeout:",_a2,(double)CONCAT44(unaff_r8,pvVar2));
+    startConnectTimeout_(self,"startConnectTimeout:",(double)CONCAT44(unaff_r8,pvVar2));
     cVar1 = '\x01';
-    *(ushort *)(this + 0x5c) = *(ushort *)(this + 0x5c) | 2;
+    self->theFlags = self->theFlags | 2;
   }
   return cVar1;
 }
@@ -1053,11 +1037,10 @@ char OFAsyncSocket::connectToAddress_error_(OFAsyncSocket *self,char *_cmd,void 
 
 {
   char cVar1;
-  void *unaff_r7;
   
   cVar1 = connectToAddress_withTimeout_error_
-                    ((OFAsyncSocket *)self,(OFAsyncSocket *)"connectToAddress:withTimeout:error:",a1
-                     ,(void *)0x0,(double)CONCAT44(a2,0xbff00000),unaff_r7);
+                    (self,"connectToAddress:withTimeout:error:",a1,(double)CONCAT44(a2,0xbff00000),
+                     (void *)0x0);
   return cVar1;
 }
 
@@ -1066,45 +1049,39 @@ char OFAsyncSocket::connectToAddress_error_(OFAsyncSocket *self,char *_cmd,void 
 
 /* Function Stack Size: 0x18 bytes */
 
-char __thiscall
-OFAsyncSocket::connectToAddress_withTimeout_error_
-          (OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,void *a1,double a2,void *a3)
+char OFAsyncSocket::connectToAddress_withTimeout_error_
+               (OFAsyncSocket *self,char *_cmd,void *a1,double a2,void *a3)
 
 {
   char cVar1;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
   
-  if (*(int *)(this + 0x58) == 0) {
+  if (self->theDelegate == (void *)0x0) {
     NSException::raise_format_
               ((ID)&_OBJC_CLASS___NSException,"raise:format:",&cf_AsyncSocketException,
                &cf_Attemptingtoconnectwithoutadelegate_Setadelegatefirst_);
   }
-  if ((*(int *)(this + 4) != 0) || (*(int *)(this + 8) != 0)) {
+  if ((self->theSocket4 != (void *)0x0) || (self->theSocket6 != (void *)0x0)) {
     NSException::raise_format_
               ((ID)&_OBJC_CLASS___NSException,"raise:format:",&cf_AsyncSocketException,
                &cf_Attemptingtoconnectwhileconnectedoracceptingconnections_Disconnectfirst_);
   }
-  cVar1 = createSocketForAddress_error_
-                    ((OFAsyncSocket *)this,"createSocketForAddress:error:",_cmd,a2._4_4_);
+  cVar1 = createSocketForAddress_error_(self,"createSocketForAddress:error:",a1,a2._4_4_);
   if ((((cVar1 == '\0') ||
        (cVar1 = attachSocketsToRunLoop_error_
-                          ((OFAsyncSocket *)this,"attachSocketsToRunLoop:error:",(void *)0x0,
-                           a2._4_4_), cVar1 == '\0')) ||
-      (cVar1 = configureSocketAndReturnError_
-                         ((OFAsyncSocket *)this,"configureSocketAndReturnError:",a2._4_4_),
-      cVar1 == '\0')) ||
-     (cVar1 = connectSocketToAddress_error_
-                        ((OFAsyncSocket *)this,"connectSocketToAddress:error:",_cmd,a2._4_4_),
+                          (self,"attachSocketsToRunLoop:error:",(void *)0x0,a2._4_4_), cVar1 == '\0'
+       )) || (cVar1 = configureSocketAndReturnError_(self,"configureSocketAndReturnError:",a2._4_4_)
+             , cVar1 == '\0')) ||
+     (cVar1 = connectSocketToAddress_error_(self,"connectSocketToAddress:error:",a1,a2._4_4_),
      cVar1 == '\0')) {
-    close((OFAsyncSocket *)this,"close");
+    close(self,"close");
     cVar1 = '\0';
   }
   else {
-    startConnectTimeout_
-              (this,(OFAsyncSocket *)"startConnectTimeout:",a1,(double)CONCAT44(unaff_r5,unaff_r4));
+    startConnectTimeout_(self,"startConnectTimeout:",(double)CONCAT44(unaff_r5,unaff_r4));
     cVar1 = '\x01';
-    *(ushort *)(this + 0x5c) = *(ushort *)(this + 0x5c) | 2;
+    self->theFlags = self->theFlags | 2;
   }
   return cVar1;
 }
@@ -1114,20 +1091,20 @@ OFAsyncSocket::connectToAddress_withTimeout_error_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-OFAsyncSocket::startConnectTimeout_(OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,double a1)
+void OFAsyncSocket::startConnectTimeout_(OFAsyncSocket *self,char *_cmd,double a1)
 
 {
-  ID IVar1;
+  void *pvVar1;
+  undefined4 in_r2;
   undefined4 in_r3;
   
-  if (0.0 <= (double)CONCAT44(in_r3,_cmd)) {
-    IVar1 = NSTimer::timerWithTimeInterval_target_selector_userInfo_repeats_
-                      ((ID)&_OBJC_CLASS___NSTimer,
-                       "timerWithTimeInterval:target:selector:userInfo:repeats:",_cmd,in_r3,this,
-                       "doConnectTimeout:",0,0);
-    *(ID *)(this + 0x38) = IVar1;
-    runLoopAddTimer_((OFAsyncSocket *)this,"runLoopAddTimer:",*(void **)(this + 0x38));
+  if (0.0 <= (double)CONCAT44(in_r3,in_r2)) {
+    pvVar1 = (void *)NSTimer::timerWithTimeInterval_target_selector_userInfo_repeats_
+                               ((ID)&_OBJC_CLASS___NSTimer,
+                                "timerWithTimeInterval:target:selector:userInfo:repeats:",in_r2,
+                                in_r3,self,"doConnectTimeout:",0,0);
+    self->theConnectTimer = pvVar1;
+    runLoopAddTimer_(self,"runLoopAddTimer:",self->theConnectTimer);
   }
   return;
 }
@@ -1961,24 +1938,22 @@ void * OFAsyncSocket::getStreamError(OFAsyncSocket *self,char *_cmd)
 
 {
   void *pvVar1;
-  char *in_stack_ffffffec;
+  int local_14;
   int iStack_10;
   
   if (self->theReadStream == (void *)0x0) {
 LAB_0005a078:
     if (self->theWriteStream != (void *)0x0) {
-      _CFWriteStreamGetError(&stack0xffffffec);
+      _CFWriteStreamGetError(&local_14);
       if (iStack_10 != 0) goto LAB_0005a0ac;
     }
     pvVar1 = (void *)0x0;
   }
   else {
-    _CFReadStreamGetError(&stack0xffffffec);
+    _CFReadStreamGetError(&local_14);
     if (iStack_10 == 0) goto LAB_0005a078;
 LAB_0005a0ac:
-    pvVar1 = errorFromCFStreamError_
-                       ((OFAsyncSocket *)self,(OFAsyncSocket *)"errorFromCFStreamError:",
-                        in_stack_ffffffec,iStack_10,(int)in_stack_ffffffec);
+    pvVar1 = errorFromCFStreamError_(self,"errorFromCFStreamError:",local_14,iStack_10);
   }
   return pvVar1;
 }
@@ -2108,9 +2083,7 @@ void * OFAsyncSocket::getWriteTimeoutError(OFAsyncSocket *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall
-OFAsyncSocket::errorFromCFStreamError_
-          (OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,int a1_0,int a1_1)
+void * OFAsyncSocket::errorFromCFStreamError_(OFAsyncSocket *self,char *_cmd,int a1_0,int a1_1)
 
 {
   void *pvVar1;
@@ -2118,22 +2091,22 @@ OFAsyncSocket::errorFromCFStreamError_
   ID IVar3;
   cfstringStruct *pcVar4;
   
-  if ((_cmd == (char *)0x0) && (a1_0 == 0)) {
+  if ((a1_0 == 0) && (a1_1 == 0)) {
     return (void *)0x0;
   }
   pcVar4 = &cf_CFStreamError_unlisteddomain_;
-  if (_cmd == (char *)0x1) {
+  if (a1_0 == 1) {
     pcVar4 = *(cfstringStruct **)PTR_00179214;
   }
-  else if (_cmd == (char *)0x2) {
+  else if (a1_0 == 2) {
     pcVar4 = *(cfstringStruct **)PTR_00179218;
   }
-  else if (*(char **)PTR_00179230 == _cmd) {
+  else if (*(int *)PTR_00179230 == a1_0) {
     pcVar4 = *(cfstringStruct **)PTR_00179238;
   }
-  else if (*(char **)PTR_00179228 == _cmd) {
+  else if (*(int *)PTR_00179228 == a1_0) {
     pcVar4 = &cf_kCFStreamErrorDomainNetDB;
-    pcVar2 = _gai_strerror(a1_0);
+    pcVar2 = _gai_strerror(a1_1);
     IVar3 = NSString::stringWithCString_encoding_
                       ((ID)&_OBJC_CLASS___NSString,"stringWithCString:encoding:",pcVar2,1);
     if (IVar3 != 0) {
@@ -2143,23 +2116,23 @@ OFAsyncSocket::errorFromCFStreamError_
       goto LAB_0005a530;
     }
   }
-  else if (*(char **)PTR_00179248 == _cmd) {
+  else if (*(int *)PTR_00179248 == a1_0) {
     pcVar4 = &cf_kCFStreamErrorDomainNetServices;
   }
-  else if (*(char **)PTR_00179220 == _cmd) {
+  else if (*(int *)PTR_00179220 == a1_0) {
     pcVar4 = &cf_kCFStreamErrorDomainSOCKS;
   }
-  else if (*(char **)PTR_00179208 == _cmd) {
+  else if (*(int *)PTR_00179208 == a1_0) {
     pcVar4 = &cf_kCFStreamErrorDomainSystemConfiguration;
   }
-  else if (_cmd == *(char **)PTR_00179244) {
+  else if (a1_0 == *(int *)PTR_00179244) {
     pcVar4 = &cf_kCFStreamErrorDomainSSL;
   }
   IVar3 = 0;
 LAB_0005a530:
   pvVar1 = (void *)NSError::errorWithDomain_code_userInfo_
                              ((ID)&_OBJC_CLASS___NSError,"errorWithDomain:code:userInfo:",pcVar4,
-                              a1_0,IVar3);
+                              a1_1,IVar3);
   return pvVar1;
 }
 
@@ -2670,25 +2643,24 @@ LAB_0005ad2c:
 
 /* Function Stack Size: 0x18 bytes */
 
-void __thiscall
-OFAsyncSocket::readDataToLength_withTimeout_tag_
-          (OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,int a1,double a2,int a3)
+void OFAsyncSocket::readDataToLength_withTimeout_tag_
+               (OFAsyncSocket *self,char *_cmd,int a1,double a2,int a3)
 
 {
   ID IVar1;
   ID IVar2;
   uint uVar3;
   
-  if (_cmd != (char *)0x0) {
-    uVar3 = *(ushort *)(this + 0x5c) & 0x20;
-    if ((*(ushort *)(this + 0x5c) & 0x20) == 0) {
+  if (a1 != 0) {
+    uVar3 = self->theFlags & 0x20;
+    if ((self->theFlags & 0x20) == 0) {
       IVar1 = NSMutableData::alloc((ID)&_OBJC_CLASS___NSMutableData,"alloc");
-      IVar1 = NSMutableData::initWithLength_(IVar1,"initWithLength:",_cmd);
+      IVar1 = NSMutableData::initWithLength_(IVar1,"initWithLength:",a1);
       IVar2 = _objc_msgSend((ID)&objc::class_t::OFAsyncReadPacket,"alloc");
       IVar2 = _objc_msgSend(IVar2,"initWithData:timeout:tag:readAllAvailable:terminator:maxLength:",
-                            IVar1,a1,a2._0_4_,a2._4_4_,uVar3,uVar3,_cmd);
-      _objc_msgSend(*(ID *)(this + 0x3c),"addObject:",IVar2);
-      scheduleDequeueRead((OFAsyncSocket *)this,"scheduleDequeueRead");
+                            IVar1,a3,a2._0_4_,a2._4_4_,uVar3,uVar3,a1);
+      _objc_msgSend((ID)self->theReadQueue,"addObject:",IVar2);
+      scheduleDequeueRead(self,"scheduleDequeueRead");
       _objc_msgSend(IVar2,"release");
       NSMutableData::release(IVar1,"release");
     }
@@ -2701,16 +2673,13 @@ OFAsyncSocket::readDataToLength_withTimeout_tag_
 
 /* Function Stack Size: 0x18 bytes */
 
-void __thiscall
-OFAsyncSocket::readDataToData_withTimeout_tag_
-          (OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,void *a1,double a2,int a3)
+void OFAsyncSocket::readDataToData_withTimeout_tag_
+               (OFAsyncSocket *self,char *_cmd,void *a1,double a2,int a3)
 
 {
-  int unaff_r4;
-  
   readDataToData_withTimeout_maxLength_tag_
-            (this,(OFAsyncSocket *)"readDataToData:withTimeout:maxLength:tag:",_cmd,a1,
-             (double)CONCAT44(0xffffffff,a2._0_4_),a2._4_4_,unaff_r4);
+            (self,"readDataToData:withTimeout:maxLength:tag:",a1,
+             (double)CONCAT44(0xffffffff,a2._0_4_),a3,a2._4_4_);
   return;
 }
 
@@ -2719,29 +2688,28 @@ OFAsyncSocket::readDataToData_withTimeout_tag_
 
 /* Function Stack Size: 0x1c bytes */
 
-void __thiscall
-OFAsyncSocket::readDataToData_withTimeout_maxLength_tag_
-          (OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,void *a1,double a2,int a3,int a4)
+void OFAsyncSocket::readDataToData_withTimeout_maxLength_tag_
+               (OFAsyncSocket *self,char *_cmd,void *a1,double a2,int a3,int a4)
 
 {
   ID IVar1;
   ID IVar2;
   uint uVar3;
   
-  if (_cmd != (char *)0x0) {
-    IVar1 = _objc_msgSend((ID)_cmd,"length");
+  if (a1 != (void *)0x0) {
+    IVar1 = _objc_msgSend((ID)a1,"length");
     if ((IVar1 != 0) &&
-       (((longlong)a2 < 0 || (IVar1 = _objc_msgSend((ID)_cmd,"length"), IVar1 <= a2._4_4_)))) {
-      uVar3 = *(ushort *)(this + 0x5c) & 0x20;
-      if ((*(ushort *)(this + 0x5c) & 0x20) == 0) {
+       (((longlong)a2 < 0 || (IVar1 = _objc_msgSend((ID)a1,"length"), IVar1 <= a2._4_4_)))) {
+      uVar3 = self->theFlags & 0x20;
+      if ((self->theFlags & 0x20) == 0) {
         IVar1 = NSMutableData::alloc((ID)&_OBJC_CLASS___NSMutableData,"alloc");
         IVar1 = NSMutableData::initWithLength_(IVar1,"initWithLength:",uVar3);
         IVar2 = _objc_msgSend((ID)&objc::class_t::OFAsyncReadPacket,"alloc");
         IVar2 = _objc_msgSend(IVar2,
                               "initWithData:timeout:tag:readAllAvailable:terminator:maxLength:",
-                              IVar1,a1,a2._0_4_,a3,uVar3,_cmd,a2._4_4_);
-        _objc_msgSend(*(ID *)(this + 0x3c),"addObject:",IVar2);
-        scheduleDequeueRead((OFAsyncSocket *)this,"scheduleDequeueRead");
+                              IVar1,a3,a2._0_4_,a4,uVar3,a1,a2._4_4_);
+        _objc_msgSend((ID)self->theReadQueue,"addObject:",IVar2);
+        scheduleDequeueRead(self,"scheduleDequeueRead");
         _objc_msgSend(IVar2,"release");
         NSMutableData::release(IVar1,"release");
       }
@@ -2755,26 +2723,24 @@ OFAsyncSocket::readDataToData_withTimeout_maxLength_tag_
 
 /* Function Stack Size: 0x14 bytes */
 
-void __thiscall
-OFAsyncSocket::readDataWithTimeout_tag_
-          (OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,double a1,int a2)
+void OFAsyncSocket::readDataWithTimeout_tag_(OFAsyncSocket *self,char *_cmd,double a1,int a2)
 
 {
-  ID IVar1;
+  ushort uVar1;
   ID IVar2;
-  uint uVar3;
+  ID IVar3;
   
-  uVar3 = *(ushort *)(this + 0x5c) & 0x20;
-  if ((*(ushort *)(this + 0x5c) & 0x20) == 0) {
-    IVar1 = NSMutableData::alloc((ID)&_OBJC_CLASS___NSMutableData,"alloc");
-    IVar1 = NSMutableData::initWithLength_(IVar1,"initWithLength:",uVar3);
-    IVar2 = _objc_msgSend((ID)&objc::class_t::OFAsyncReadPacket,"alloc");
-    IVar2 = _objc_msgSend(IVar2,"initWithData:timeout:tag:readAllAvailable:terminator:maxLength:",
-                          IVar1,_cmd,a2,a1._0_4_,1,uVar3,0xffffffff);
-    _objc_msgSend(*(ID *)(this + 0x3c),"addObject:",IVar2);
-    scheduleDequeueRead((OFAsyncSocket *)this,"scheduleDequeueRead");
-    _objc_msgSend(IVar2,"release");
-    NSMutableData::release(IVar1,"release");
+  uVar1 = self->theFlags;
+  if ((uVar1 & 0x20) == 0) {
+    IVar2 = NSMutableData::alloc((ID)&_OBJC_CLASS___NSMutableData,"alloc");
+    IVar2 = NSMutableData::initWithLength_(IVar2,"initWithLength:",uVar1 & 0x20);
+    IVar3 = _objc_msgSend((ID)&objc::class_t::OFAsyncReadPacket,"alloc");
+    IVar3 = _objc_msgSend(IVar3,"initWithData:timeout:tag:readAllAvailable:terminator:maxLength:",
+                          IVar2,a2);
+    _objc_msgSend((ID)self->theReadQueue,"addObject:",IVar3);
+    scheduleDequeueRead(self,"scheduleDequeueRead");
+    _objc_msgSend(IVar3,"release");
+    NSMutableData::release(IVar2,"release");
   }
   return;
 }
@@ -2891,10 +2857,9 @@ void OFAsyncSocket::doBytesAvailable(OFAsyncSocket *self,char *_cmd)
   uint uVar8;
   OFAsyncReadPacket *pOVar9;
   int iVar10;
-  int in_stack_ffffffc4;
   int local_38;
   uint local_34;
-  char *local_28;
+  int local_28;
   int iStack_24;
   
   if (self->theCurrentRead == (OFAsyncReadPacket *)0x0) {
@@ -2994,9 +2959,8 @@ LAB_0005be8c:
       if ((0 < pOVar9->bytesDone) &&
          (IVar5 = _objc_msgSend((ID)self->theDelegate,"respondsToSelector:",
                                 "onSocket:didReadPartialDataOfLength:tag:"), (IVar5 & 0xff) != 0)) {
-        in_stack_ffffffc4 = self->theCurrentRead->tag;
         _objc_msgSend((ID)self->theDelegate,"onSocket:didReadPartialDataOfLength:tag:",self,local_38
-                     );
+                      ,self->theCurrentRead->tag);
       }
       if (!bVar2) goto joined_r0x0005c1a0;
       goto LAB_0005bed0;
@@ -3018,9 +2982,7 @@ joined_r0x0005c1a0:
   }
 LAB_0005bed0:
   _CFReadStreamGetError(&local_28,self->theReadStream);
-  pvVar7 = errorFromCFStreamError_
-                     ((OFAsyncSocket *)self,(OFAsyncSocket *)"errorFromCFStreamError:",local_28,
-                      iStack_24,in_stack_ffffffc4);
+  pvVar7 = errorFromCFStreamError_(self,"errorFromCFStreamError:",local_28,iStack_24);
   closeWithError_(self,"closeWithError:",pvVar7);
   return;
 }
@@ -3137,19 +3099,18 @@ void OFAsyncSocket::doReadTimeout_(OFAsyncSocket *self,char *_cmd,void *a1)
 
 /* Function Stack Size: 0x18 bytes */
 
-void __thiscall
-OFAsyncSocket::writeData_withTimeout_tag_
-          (OFAsyncSocket *this,OFAsyncSocket *self,char *_cmd,void *a1,double a2,int a3)
+void OFAsyncSocket::writeData_withTimeout_tag_
+               (OFAsyncSocket *self,char *_cmd,void *a1,double a2,int a3)
 
 {
   ID IVar1;
   
-  if (((_cmd != (char *)0x0) && (IVar1 = _objc_msgSend((ID)_cmd,"length"), IVar1 != 0)) &&
-     ((*(ushort *)(this + 0x5c) & 0x20) == 0)) {
+  if (((a1 != (void *)0x0) && (IVar1 = _objc_msgSend((ID)a1,"length"), IVar1 != 0)) &&
+     ((self->theFlags & 0x20) == 0)) {
     IVar1 = _objc_msgSend((ID)&objc::class_t::OFAsyncWritePacket,"alloc");
-    IVar1 = _objc_msgSend(IVar1,"initWithData:timeout:tag:",_cmd,a1,a2._0_4_,a2._4_4_);
-    _objc_msgSend(*(ID *)(this + 0x4c),"addObject:",IVar1);
-    scheduleDequeueWrite((OFAsyncSocket *)this,"scheduleDequeueWrite");
+    IVar1 = _objc_msgSend(IVar1,"initWithData:timeout:tag:",a1,a3,a2._0_4_,a2._4_4_);
+    _objc_msgSend((ID)self->theWriteQueue,"addObject:",IVar1);
+    scheduleDequeueWrite(self,"scheduleDequeueWrite");
     _objc_msgSend(IVar1,"release");
   }
   return;
@@ -3236,46 +3197,44 @@ void OFAsyncSocket::maybeDequeueWrite(OFAsyncSocket *self,char *_cmd)
 void OFAsyncSocket::doSendBytes(OFAsyncSocket *self,char *_cmd)
 
 {
-  int iVar1;
-  ID IVar2;
+  bool bVar1;
+  int iVar2;
+  ID IVar3;
   void *a1;
-  bool bVar3;
-  int a1_1;
-  char *pcStack_28;
+  bool bVar4;
+  int iStack_28;
   int iStack_24;
   
   if ((self->theCurrentWrite != (OFAsyncWritePacket *)0x0) && (self->theWriteStream != (void *)0x0))
   {
-    bVar3 = false;
-    a1_1 = 0;
+    bVar4 = false;
+    bVar1 = false;
     do {
-      iVar1 = _CFWriteStreamCanAcceptBytes(self->theWriteStream);
-      if (iVar1 == 0) break;
+      iVar2 = _CFWriteStreamCanAcceptBytes(self->theWriteStream);
+      if (iVar2 == 0) break;
       _objc_msgSend((ID)self->theCurrentWrite->buffer,"length");
-      IVar2 = _objc_msgSend((ID)self->theCurrentWrite->buffer,"bytes");
-      iVar1 = _CFWriteStreamWrite(self->theWriteStream,IVar2 + self->theCurrentWrite->bytesDone);
-      if (iVar1 < 0) {
-        a1_1 = 1;
-        iVar1 = 0;
+      IVar3 = _objc_msgSend((ID)self->theCurrentWrite->buffer,"bytes");
+      iVar2 = _CFWriteStreamWrite(self->theWriteStream,IVar3 + self->theCurrentWrite->bytesDone);
+      if (iVar2 < 0) {
+        bVar1 = true;
+        iVar2 = 0;
       }
-      self->theCurrentWrite->bytesDone = iVar1 + self->theCurrentWrite->bytesDone;
-      IVar2 = _objc_msgSend((ID)self->theCurrentWrite->buffer,"length");
-      bVar3 = self->theCurrentWrite->bytesDone == IVar2;
-    } while (a1_1 == 0 && !bVar3);
-    if (bVar3) {
+      self->theCurrentWrite->bytesDone = iVar2 + self->theCurrentWrite->bytesDone;
+      IVar3 = _objc_msgSend((ID)self->theCurrentWrite->buffer,"length");
+      bVar4 = self->theCurrentWrite->bytesDone == IVar3;
+    } while (!bVar1 && !bVar4);
+    if (bVar4) {
       completeCurrentWrite(self,"completeCurrentWrite");
-      if (a1_1 == 0) {
+      if (!bVar1) {
         scheduleDequeueWrite(self,"scheduleDequeueWrite");
         return;
       }
     }
-    else if (a1_1 == 0) {
+    else if (!bVar1) {
       return;
     }
-    _CFWriteStreamGetError(&pcStack_28,self->theWriteStream);
-    a1 = errorFromCFStreamError_
-                   ((OFAsyncSocket *)self,(OFAsyncSocket *)"errorFromCFStreamError:",pcStack_28,
-                    iStack_24,a1_1);
+    _CFWriteStreamGetError(&iStack_28,self->theWriteStream);
+    a1 = errorFromCFStreamError_(self,"errorFromCFStreamError:",iStack_28,iStack_24);
     closeWithError_(self,"closeWithError:",a1);
   }
   return;
@@ -3525,22 +3484,20 @@ void OFAsyncSocket::doCFReadStreamCallback_forStream_
 {
   void *a1_00;
   ID self_00;
-  ID in_stack_ffffffb4;
-  char *local_28;
+  ID IVar1;
+  int local_28;
   int iStack_24;
   
   if (self->theReadStream == (void *)0x0) {
     self_00 = NSAssertionHandler::currentHandler
                         ((ID)&_OBJC_CLASS___NSAssertionHandler,"currentHandler");
-    in_stack_ffffffb4 =
-         NSString::stringWithUTF8String_
-                   ((ID)&_OBJC_CLASS___NSString,"stringWithUTF8String:",
-                    "OpenFeint/api/internal/OpenFeint/Presence/OFAsyncSocket.m"
-                   );
+    IVar1 = NSString::stringWithUTF8String_
+                      ((ID)&_OBJC_CLASS___NSString,"stringWithUTF8String:",
+                       "OpenFeint/api/internal/OpenFeint/Presence/OFAsyncSocket.m"
+                      );
     NSAssertionHandler::handleFailureInMethod_object_file_lineNumber_description_
-              (self_00,"handleFailureInMethod:object:file:lineNumber:description:",_cmd,self,
-               in_stack_ffffffb4,0xb62,&cf_Invalidparameternotsatisfying__s,"theReadStream != NULL",
-               0,0,0,0);
+              (self_00,"handleFailureInMethod:object:file:lineNumber:description:",_cmd,self,IVar1,
+               0xb62,&cf_Invalidparameternotsatisfying__s,"theReadStream != NULL",0,0,0,0);
   }
   switch(a1) {
   case 1:
@@ -3561,9 +3518,7 @@ void OFAsyncSocket::doCFReadStreamCallback_forStream_
   case 8:
   case 0x10:
     _CFReadStreamGetError(&local_28,self->theReadStream);
-    a1_00 = errorFromCFStreamError_
-                      ((OFAsyncSocket *)self,(OFAsyncSocket *)"errorFromCFStreamError:",local_28,
-                       iStack_24,in_stack_ffffffb4);
+    a1_00 = errorFromCFStreamError_(self,"errorFromCFStreamError:",local_28,iStack_24);
     closeWithError_(self,"closeWithError:",a1_00);
   }
   return;
@@ -3580,22 +3535,20 @@ void OFAsyncSocket::doCFWriteStreamCallback_forStream_
 {
   void *a1_00;
   ID self_00;
-  ID in_stack_ffffffb4;
-  char *local_28;
+  ID IVar1;
+  int local_28;
   int iStack_24;
   
   if (self->theWriteStream == (void *)0x0) {
     self_00 = NSAssertionHandler::currentHandler
                         ((ID)&_OBJC_CLASS___NSAssertionHandler,"currentHandler");
-    in_stack_ffffffb4 =
-         NSString::stringWithUTF8String_
-                   ((ID)&_OBJC_CLASS___NSString,"stringWithUTF8String:",
-                    "OpenFeint/api/internal/OpenFeint/Presence/OFAsyncSocket.m"
-                   );
+    IVar1 = NSString::stringWithUTF8String_
+                      ((ID)&_OBJC_CLASS___NSString,"stringWithUTF8String:",
+                       "OpenFeint/api/internal/OpenFeint/Presence/OFAsyncSocket.m"
+                      );
     NSAssertionHandler::handleFailureInMethod_object_file_lineNumber_description_
-              (self_00,"handleFailureInMethod:object:file:lineNumber:description:",_cmd,self,
-               in_stack_ffffffb4,0xb7d,&cf_Invalidparameternotsatisfying__s,"theWriteStream != NULL"
-               ,0,0,0,0);
+              (self_00,"handleFailureInMethod:object:file:lineNumber:description:",_cmd,self,IVar1,
+               0xb7d,&cf_Invalidparameternotsatisfying__s,"theWriteStream != NULL",0,0,0,0);
   }
   switch(a1) {
   case 1:
@@ -3616,9 +3569,7 @@ void OFAsyncSocket::doCFWriteStreamCallback_forStream_
   case 8:
   case 0x10:
     _CFWriteStreamGetError(&local_28,self->theWriteStream);
-    a1_00 = errorFromCFStreamError_
-                      ((OFAsyncSocket *)self,(OFAsyncSocket *)"errorFromCFStreamError:",local_28,
-                       iStack_24,in_stack_ffffffb4);
+    a1_00 = errorFromCFStreamError_(self,"errorFromCFStreamError:",local_28,iStack_24);
     closeWithError_(self,"closeWithError:",a1_00);
   }
   return;

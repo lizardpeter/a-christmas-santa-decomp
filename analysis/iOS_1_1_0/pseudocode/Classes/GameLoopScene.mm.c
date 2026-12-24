@@ -126,7 +126,6 @@ void GameLoop::ResetGameMap(GameLoop *self,char *_cmd)
 {
   CocosNode *pCVar1;
   int iVar2;
-  int *a1_1;
   undefined4 *puVar3;
   undefined *puVar4;
   int iVar5;
@@ -134,25 +133,23 @@ void GameLoop::ResetGameMap(GameLoop *self,char *_cmd)
   undefined4 in_cr8;
   float fVar6;
   float fVar7;
-  char *pcVar8;
   undefined1 auStack_2c [12];
   
   coprocessor_store(0xb,in_cr8,auStack_2c);
   iVar5 = 3000;
   puVar3 = &_gMapCloud;
-  a1_1 = &pWorldXY;
   do {
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",iVar5);
     iVar5 = iVar5 + 1;
-    fVar7 = *(float *)((int)&self->isa + *a1_1);
+    fVar7 = (self->pWorldXY).x;
     iVar2 = _rand();
     fVar6 = (float)VectorSignedToFloat(iVar2 % 600,(byte)(in_fpscr >> 0x16) & 3);
-    pcVar8 = (char *)(fVar7 + fVar6);
+    fVar7 = fVar7 + fVar6;
     iVar2 = _rand();
-    puVar3[1] = pcVar8;
+    puVar3[1] = fVar7;
     fVar6 = (float)VectorSignedToFloat(iVar2 % 9000 + 100,(byte)(in_fpscr >> 0x16) & 3);
     puVar3[2] = fVar6;
-    CocosNode::setPosition_(pCVar1,(CocosNode *)"setPosition:",pcVar8,fVar6,(float)a1_1);
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar7,fVar6);
     puVar3 = puVar3 + 3;
   } while (iVar5 != 0xbfe);
   iVar5 = 0xdac;
@@ -161,11 +158,11 @@ void GameLoop::ResetGameMap(GameLoop *self,char *_cmd)
   do {
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",iVar5);
     *(undefined4 *)(puVar4 + 8) = 0x41900000;
-    pcVar8 = (char *)VectorSignedToFloat(iVar2,(byte)(in_fpscr >> 0x16) & 3);
+    fVar6 = (float)VectorSignedToFloat(iVar2,(byte)(in_fpscr >> 0x16) & 3);
     iVar5 = iVar5 + 1;
     iVar2 = iVar2 + 0xf0;
-    *(char **)(puVar4 + 4) = pcVar8;
-    CocosNode::setPosition_(pCVar1,(CocosNode *)"setPosition:",pcVar8,18.0,(float)a1_1);
+    *(float *)(puVar4 + 4) = fVar6;
+    CocosNode::setPosition_(pCVar1,"setPosition:",fVar6,18.0);
     puVar4 = puVar4 + 0xc;
   } while (iVar5 != 0xdb4);
   coprocessor_load(0xb,in_cr8,auStack_2c);
@@ -2189,9 +2186,7 @@ LAB_0000b960:
 
 /* Function Stack Size: 0x14 bytes */
 
-void __thiscall
-GameLoop::InsertSonicboom_Angle_
-          (GameLoop *this,GameLoop *self,char *_cmd,float a1_0,float a1_1,float a2)
+void GameLoop::InsertSonicboom_Angle_(GameLoop *self,char *_cmd,float a1_0,float a1_1,float a2)
 
 {
   void *pvVar1;
@@ -2220,42 +2215,42 @@ GameLoop::InsertSonicboom_Angle_
       pcVar4[9] = '\0';
       pcVar4[10] = '\0';
       pcVar4[0xb] = '\0';
-      *(float *)(pcVar4 + 4) = a1_1;
-      switch(*(undefined4 *)(this + 0x1b0)) {
+      *(float *)(pcVar4 + 4) = a2;
+      switch(self->nRoketLev) {
       case 1:
-        fVar5 = *(float *)(this + 0x1a8);
-        fVar6 = a1_0 + 40.0;
-        *(float *)(pcVar4 + 0xc) = (float)_cmd + *(float *)(this + 0x1a4);
-        *(float *)(pcVar4 + 0x10) = a1_0 + fVar5 + 40.0;
+        fVar5 = (self->pWorldXY).y;
+        fVar6 = a1_1 + 40.0;
+        *(float *)(pcVar4 + 0xc) = a1_0 + (self->pWorldXY).x;
+        *(float *)(pcVar4 + 0x10) = a1_1 + fVar5 + 40.0;
         pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                        &cf_fire_lev1_cloud_1_png);
-        _objc_msgSend((ID)pvVar1,"setPosition:",_cmd,fVar6);
-        _objc_msgSend((ID)pvVar1,"setRotation:",a1_1);
-        CocosNode::addChild_z_tag_((CocosNode *)this,"addChild:z:tag:",pvVar1,6,a3_00);
+        _objc_msgSend((ID)pvVar1,"setPosition:",a1_0,fVar6);
+        _objc_msgSend((ID)pvVar1,"setRotation:",a2);
+        CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar1,6,a3_00);
         break;
       case 2:
-        fVar5 = *(float *)(this + 0x1a8);
-        fVar6 = a1_0 + 40.0;
-        *(float *)(pcVar4 + 0xc) = (float)_cmd + *(float *)(this + 0x1a4);
-        *(float *)(pcVar4 + 0x10) = a1_0 + fVar5 + 40.0;
+        fVar5 = (self->pWorldXY).y;
+        fVar6 = a1_1 + 40.0;
+        *(float *)(pcVar4 + 0xc) = a1_0 + (self->pWorldXY).x;
+        *(float *)(pcVar4 + 0x10) = a1_1 + fVar5 + 40.0;
         pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                        &cf_fire_lev2_cloud_1_png);
-        _objc_msgSend((ID)pvVar1,"setPosition:",_cmd,fVar6);
-        _objc_msgSend((ID)pvVar1,"setRotation:",a1_1);
-        CocosNode::addChild_z_tag_((CocosNode *)this,"addChild:z:tag:",pvVar1,6,a3_01);
+        _objc_msgSend((ID)pvVar1,"setPosition:",a1_0,fVar6);
+        _objc_msgSend((ID)pvVar1,"setRotation:",a2);
+        CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar1,6,a3_01);
         break;
       case 3:
       case 4:
       case 5:
-        fVar5 = *(float *)(this + 0x1a8);
-        fVar6 = a1_0 + 40.0;
-        *(float *)(pcVar4 + 0xc) = (float)_cmd + *(float *)(this + 0x1a4);
-        *(float *)(pcVar4 + 0x10) = a1_0 + fVar5 + 40.0;
+        fVar5 = (self->pWorldXY).y;
+        fVar6 = a1_1 + 40.0;
+        *(float *)(pcVar4 + 0xc) = a1_0 + (self->pWorldXY).x;
+        *(float *)(pcVar4 + 0x10) = a1_1 + fVar5 + 40.0;
         pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                        &cf_fire_lev3_cloud_1_png);
-        _objc_msgSend((ID)pvVar1,"setPosition:",_cmd,fVar6);
-        _objc_msgSend((ID)pvVar1,"setRotation:",a1_1);
-        CocosNode::addChild_z_tag_((CocosNode *)this,"addChild:z:tag:",pvVar1,6,a3);
+        _objc_msgSend((ID)pvVar1,"setPosition:",a1_0,fVar6);
+        _objc_msgSend((ID)pvVar1,"setRotation:",a2);
+        CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar1,6,a3);
       }
       break;
     }
@@ -2289,7 +2284,6 @@ void GameLoop::GameResultsLoop(GameLoop *self,char *_cmd)
   undefined4 in_cr8;
   float fVar8;
   undefined *puVar9;
-  GameLoop *in_stack_ffffffb0;
   undefined *local_3c;
   undefined *local_38;
   undefined *local_34;
@@ -2303,7 +2297,6 @@ void GameLoop::GameResultsLoop(GameLoop *self,char *_cmd)
     iVar4 = self->nGameResultsFrames;
   }
   if (iVar4 == 0x2f) {
-    in_stack_ffffffb0 = self;
     IVar2 = _objc_msgSend((ID)&objc::class_t::MenuItemImage,
                           "itemFromNormalImage:selectedImage:target:selector:",
                           &cf_upgrade_next_n_png,&cf_upgrade_next_o_png,self,"GameNextBtn:");
@@ -2330,37 +2323,32 @@ void GameLoop::GameResultsLoop(GameLoop *self,char *_cmd)
   case 0x15:
     (self->GameResultsPos).y = (self->GameResultsPos).y - 100.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",8000);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)(self->GameResultsPos).x,
-               (self->GameResultsPos).y,(float)in_stack_ffffffb0);
+    CocosNode::setPosition_(pCVar1,"setPosition:",(self->GameResultsPos).x,(self->GameResultsPos).y)
+    ;
     break;
   case 0x16:
     (self->GameResultsPos).y = (self->GameResultsPos).y - 100.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",8000);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)(self->GameResultsPos).x,
-               (self->GameResultsPos).y,(float)in_stack_ffffffb0);
+    CocosNode::setPosition_(pCVar1,"setPosition:",(self->GameResultsPos).x,(self->GameResultsPos).y)
+    ;
     break;
   case 0x17:
     (self->GameResultsPos).y = (self->GameResultsPos).y - 50.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",8000);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)(self->GameResultsPos).x,
-               (self->GameResultsPos).y,(float)in_stack_ffffffb0);
+    CocosNode::setPosition_(pCVar1,"setPosition:",(self->GameResultsPos).x,(self->GameResultsPos).y)
+    ;
     break;
   case 0x18:
     (self->GameResultsPos).y = (self->GameResultsPos).y - 40.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",8000);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)(self->GameResultsPos).x,
-               (self->GameResultsPos).y,(float)in_stack_ffffffb0);
+    CocosNode::setPosition_(pCVar1,"setPosition:",(self->GameResultsPos).x,(self->GameResultsPos).y)
+    ;
     break;
   case 0x19:
     (self->GameResultsPos).y = (self->GameResultsPos).y - 30.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",8000);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)(self->GameResultsPos).x,
-               (self->GameResultsPos).y,(float)in_stack_ffffffb0);
+    CocosNode::setPosition_(pCVar1,"setPosition:",(self->GameResultsPos).x,(self->GameResultsPos).y)
+    ;
     break;
   case 0x1a:
   case 0x1b:
@@ -2894,11 +2882,10 @@ void GameLoop::MapObjectLoop(GameLoop *self,char *_cmd)
   bool bVar9;
   uint in_fpscr;
   undefined4 in_cr8;
-  char *pcVar10;
+  float fVar10;
   float fVar11;
   float fVar12;
   float fVar13;
-  float in_stack_ffffffac;
   undefined1 auStack_34 [20];
   
   coprocessor_store(0xb,in_cr8,auStack_34);
@@ -2913,23 +2900,21 @@ void GameLoop::MapObjectLoop(GameLoop *self,char *_cmd)
     iVar8 = iVar8 + 1;
     bVar9 = self->bSantaFly != '\0';
     if (bVar9) {
-      pcVar10 = (char *)(*(float *)(puVar7 + 4) + self->fGameSpeed * fVar12 * fVar13);
+      fVar10 = *(float *)(puVar7 + 4) + self->fGameSpeed * fVar12 * fVar13;
     }
     else {
-      pcVar10 = *(char **)(puVar7 + 4);
+      fVar10 = *(float *)(puVar7 + 4);
     }
-    in_fpscr = in_fpscr & 0xfffffff | (uint)((float)pcVar10 < fVar11) << 0x1f;
+    in_fpscr = in_fpscr & 0xfffffff | (uint)(fVar10 < fVar11) << 0x1f;
     if (bVar9) {
-      *(char **)(puVar7 + 4) = pcVar10;
+      *(float *)(puVar7 + 4) = fVar10;
     }
     if (SUB41(in_fpscr >> 0x1f,0)) {
-      pcVar10 = (char *)((float)pcVar10 + 855.0);
-      *(char **)(puVar7 + 4) = pcVar10;
+      fVar10 = fVar10 + 855.0;
+      *(float *)(puVar7 + 4) = fVar10;
     }
     puVar7 = puVar7 + 0xc;
-    CocosNode::setPosition_
-              (pCVar2,(CocosNode *)"setPosition:",pcVar10,*pfVar5 - (self->pWorldXY).y,
-               in_stack_ffffffac);
+    CocosNode::setPosition_(pCVar2,"setPosition:",fVar10,*pfVar5 - (self->pWorldXY).y);
   } while (iVar8 != 0xc1f);
   puVar7 = &_gMapTree;
   iVar8 = 0xc80;
@@ -2940,8 +2925,7 @@ void GameLoop::MapObjectLoop(GameLoop *self,char *_cmd)
     iVar8 = iVar8 + 1;
     puVar7 = puVar7 + 0xc;
     CocosNode::setPosition_
-              (pCVar2,(CocosNode *)"setPosition:",(char *)(*pfVar5 - (self->pWorldXY).x),
-               *pfVar1 - (self->pWorldXY).y,in_stack_ffffffac);
+              (pCVar2,"setPosition:",*pfVar5 - (self->pWorldXY).x,*pfVar1 - (self->pWorldXY).y);
   } while (iVar8 != 0xc8e);
   iVar8 = 3000;
   pfVar5 = (float *)&_gMapCloud;
@@ -2950,17 +2934,17 @@ void GameLoop::MapObjectLoop(GameLoop *self,char *_cmd)
     fVar12 = pfVar5[1];
     pfVar5[1] = fVar12 - *pfVar5;
     fVar11 = (self->pWorldXY).x;
-    pcVar10 = (char *)((fVar12 - *pfVar5) - fVar11);
+    fVar13 = (fVar12 - *pfVar5) - fVar11;
     fVar12 = pfVar5[2] - (self->pWorldXY).y;
-    in_fpscr = in_fpscr & 0xfffffff | (uint)((float)pcVar10 < -50.0) << 0x1f;
+    in_fpscr = in_fpscr & 0xfffffff | (uint)(fVar13 < -50.0) << 0x1f;
     if (SUB41(in_fpscr >> 0x1f,0)) {
-      pcVar10 = (char *)(fVar11 + 600.0);
+      fVar13 = fVar11 + 600.0;
       iVar3 = _rand();
-      pfVar5[1] = (float)pcVar10;
+      pfVar5[1] = fVar13;
       fVar12 = (float)VectorSignedToFloat(iVar3 % 9000 + 100,(byte)(in_fpscr >> 0x16) & 3);
       pfVar5[2] = fVar12;
     }
-    CocosNode::setPosition_(pCVar2,(CocosNode *)"setPosition:",pcVar10,fVar12,in_stack_ffffffac);
+    CocosNode::setPosition_(pCVar2,"setPosition:",fVar13,fVar12);
     iVar8 = iVar8 + 1;
     pfVar5 = pfVar5 + 3;
   } while (iVar8 != 0xbfe);
@@ -2973,14 +2957,13 @@ void GameLoop::MapObjectLoop(GameLoop *self,char *_cmd)
     pCVar2 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",iVar8);
     pfVar5 = (float *)(puVar7 + 8);
     iVar8 = iVar8 + 1;
-    pcVar10 = (char *)(*(float *)(puVar7 + 4) - (self->pWorldXY).x);
-    fVar13 = (self->pWorldXY).y;
-    if ((float)pcVar10 < fVar11) {
+    fVar13 = *(float *)(puVar7 + 4) - (self->pWorldXY).x;
+    fVar10 = (self->pWorldXY).y;
+    if (fVar13 < fVar11) {
       *(float *)(puVar7 + 4) = *(float *)(puVar7 + 4) + fVar12;
     }
     puVar7 = puVar7 + 0xc;
-    CocosNode::setPosition_
-              (pCVar2,(CocosNode *)"setPosition:",pcVar10,*pfVar5 - fVar13,in_stack_ffffffac);
+    CocosNode::setPosition_(pCVar2,"setPosition:",fVar13,*pfVar5 - fVar10);
   } while (iVar8 != 0xdb4);
   puVar6 = &DAT_00176638;
   iVar8 = 0x9c4;
@@ -3099,104 +3082,97 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
   CGPoint CVar5;
   CocosNode *pCVar6;
   void *pvVar7;
-  CocosNode *pCVar8;
-  undefined4 uVar9;
-  ID IVar10;
-  undefined4 uVar11;
-  int iVar12;
-  cfstringStruct *pcVar13;
-  CGPoint *pCVar14;
-  float *pfVar15;
-  int iVar16;
-  undefined4 *puVar17;
+  undefined4 uVar8;
+  ID IVar9;
+  undefined4 uVar10;
+  int iVar11;
+  cfstringStruct *pcVar12;
+  CGPoint *pCVar13;
+  float *pfVar14;
+  int iVar15;
+  undefined4 *puVar16;
   uint in_fpscr;
-  uint uVar18;
+  uint uVar17;
   undefined4 in_cr8;
+  float fVar18;
   float fVar19;
   float fVar20;
-  float fVar21;
-  uint uVar22;
+  uint uVar21;
+  float fVar22;
   float fVar23;
-  float fVar24;
-  double dVar25;
-  cfstringStruct *in_stack_fffffe20;
+  double dVar24;
   CGPoint_conflict local_34;
   undefined1 auStack_2c [12];
   
   coprocessor_store(0xb,in_cr8,auStack_2c);
-  fVar21 = self->fGameHeight;
-  uVar22 = (uint)(fVar21 + fVar21 + 20.0);
-  if ((int)uVar22 < 0x100) {
-    if ((int)uVar22 < 0) {
-      uVar22 = 0;
+  fVar20 = self->fGameHeight;
+  uVar21 = (uint)(fVar20 + fVar20 + 20.0);
+  if ((int)uVar21 < 0x100) {
+    if ((int)uVar21 < 0) {
+      uVar21 = 0;
     }
   }
   else {
-    uVar22 = 0xff;
+    uVar21 = 0xff;
   }
-  uVar18 = in_fpscr & 0xfffffff | (uint)(fVar21 < 100.0) << 0x1f;
-  if (SUB41(uVar18 >> 0x1f,0)) {
-    fVar21 = (self->fGameSpeed / 90.0) * (90.0 - ABS(self->fGameAngle));
-    self->GameBgmap[0].x = self->GameBgmap[0].x - fVar21;
-    self->GameBgmap[1].x = self->GameBgmap[1].x - fVar21;
-    fVar21 = self->GameBgmap[0].x;
-    if (fVar21 < -400.0) {
-      self->GameBgmap[0].x = fVar21 + 1120.0;
+  uVar17 = in_fpscr & 0xfffffff | (uint)(fVar20 < 100.0) << 0x1f;
+  if (SUB41(uVar17 >> 0x1f,0)) {
+    fVar20 = (self->fGameSpeed / 90.0) * (90.0 - ABS(self->fGameAngle));
+    self->GameBgmap[0].x = self->GameBgmap[0].x - fVar20;
+    self->GameBgmap[1].x = self->GameBgmap[1].x - fVar20;
+    fVar20 = self->GameBgmap[0].x;
+    if (fVar20 < -400.0) {
+      self->GameBgmap[0].x = fVar20 + 1120.0;
     }
-    fVar21 = self->GameBgmap[1].x;
-    uVar18 = in_fpscr & 0xfffffff | (uint)(fVar21 < -400.0) << 0x1f;
-    if (SUB41(uVar18 >> 0x1f,0)) {
-      self->GameBgmap[1].x = fVar21 + 1120.0;
+    fVar20 = self->GameBgmap[1].x;
+    uVar17 = in_fpscr & 0xfffffff | (uint)(fVar20 < -400.0) << 0x1f;
+    if (SUB41(uVar17 >> 0x1f,0)) {
+      self->GameBgmap[1].x = fVar20 + 1120.0;
     }
     pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",2000);
-    CocosNode::setPosition_
-              (pCVar6,(CocosNode *)"setPosition:",(char *)self->GameBgmap[0].x,self->GameBgmap[0].y,
-               (float)in_stack_fffffe20);
+    CocosNode::setPosition_(pCVar6,"setPosition:",self->GameBgmap[0].x,self->GameBgmap[0].y);
     pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d4);
-    CocosNode::setPosition_
-              (pCVar6,(CocosNode *)"setPosition:",(char *)self->GameBgmap[1].x,self->GameBgmap[1].y,
-               (float)in_stack_fffffe20);
+    CocosNode::setPosition_(pCVar6,"setPosition:",self->GameBgmap[1].x,self->GameBgmap[1].y);
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d2);
-    CocosNode::setVisible_(pCVar8,"setVisible:",'\0');
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d2);
+    CocosNode::setVisible_(pCVar6,"setVisible:",'\0');
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_game_map_bg2_png
                                   );
     _objc_msgSend((ID)pvVar7,"setPosition:",0x43700000,0x43200000);
     _objc_msgSend((ID)pvVar7,"setScale:",0x41200000);
-    _objc_msgSend((ID)pvVar7,"setOpacity:",uVar22 & 0xff);
-    in_stack_fffffe20 = (cfstringStruct *)0x7d1;
+    _objc_msgSend((ID)pvVar7,"setOpacity:",uVar21 & 0xff);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,1,0x7d1);
-    iVar12 = self->nGameMode;
+    iVar11 = self->nGameMode;
   }
   else {
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d2);
-    CocosNode::setVisible_(pCVar8,"setVisible:",'\x01');
-    iVar12 = self->nGameMode;
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d2);
+    CocosNode::setVisible_(pCVar6,"setVisible:",'\x01');
+    iVar11 = self->nGameMode;
   }
-  if (iVar12 == 5) {
+  if (iVar11 == 5) {
     GameResultsLoop(self,"GameResultsLoop");
-    iVar12 = self->nGameMode;
+    iVar11 = self->nGameMode;
   }
-  if (iVar12 != 1) goto switchD_0000fee4_default;
+  if (iVar11 != 1) goto switchD_0000fee4_default;
   if (DAT_00176db8 == 2) {
     self->fGameWaitTime = self->fGameWaitTime + 0.065;
-    fVar21 = self->fGameWaitTime;
-    uVar22 = uVar18 & 0xfffffff | (uint)(fVar21 < 15.0) << 0x1f | (uint)(fVar21 == 15.0) << 0x1e;
-    uVar18 = uVar22 | (uint)NAN(fVar21) << 0x1c;
-    bVar4 = (byte)(uVar22 >> 0x18);
-    if (!(bool)(bVar4 >> 6 & 1) && bVar4 >> 7 == ((byte)(uVar18 >> 0x1c) & 1)) {
+    fVar20 = self->fGameWaitTime;
+    uVar21 = uVar17 & 0xfffffff | (uint)(fVar20 < 15.0) << 0x1f | (uint)(fVar20 == 15.0) << 0x1e;
+    uVar17 = uVar21 | (uint)NAN(fVar20) << 0x1c;
+    bVar4 = (byte)(uVar21 >> 0x18);
+    if (!(bool)(bVar4 >> 6 & 1) && bVar4 >> 7 == ((byte)(uVar17 >> 0x1c) & 1)) {
       _objc_msgSend((ID)&objc::class_t::OFAchievementService,"unlockAchievement:",&cf_97983);
       DAT_00176db8 = DAT_00176db8 + 1;
       SaveOpenfeint(self,"SaveOpenfeint");
     }
   }
-  iVar12 = self->nLauncherFrames;
-  if (iVar12 < 0x1e) {
-    self->nLauncherFrames = iVar12 + 1;
-    iVar12 = self->nLauncherFrames;
+  iVar11 = self->nLauncherFrames;
+  if (iVar11 < 0x1e) {
+    self->nLauncherFrames = iVar11 + 1;
+    iVar11 = self->nLauncherFrames;
   }
-  if (iVar12 == 0x1e) {
+  if (iVar11 == 0x1e) {
     if (DAT_00176dc0 != 0) {
       _objc_msgSend(_soundEngine,"playSound:channelGroupId:pitch:pan:gain:loop:",4,0,0x3f800000,0,
                     0x3f800000,0);
@@ -3206,68 +3182,67 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
     GetDistancePos_Angle_Distance_
               (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                (self->pSantaView).y,self->SantaPartsAngle[0],self->SantaPartsMag[0]);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_face_fear_1_png)
     ;
-    _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+    _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x6e);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                           &cf_SantaFace,0x3da3d70a,&cf_face_fear_1_png,&cf_face_fear_2_png,0);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar10);
-    _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                          &cf_SantaFace,0x3da3d70a,&cf_face_fear_1_png,&cf_face_fear_2_png,0);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar9);
+    _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_launcher_sweat_1_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 50.0,
                   (self->LauncherPos).y + 110.0);
     _objc_msgSend((ID)pvVar7,"setRotation:",0xc1f00000);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,8,0x83a);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                           &cf_LauncherSweat,0x3da3d70a,&cf_launcher_sweat_1_png,
-                           &cf_launcher_sweat_2_png,&cf_launcher_sweat_3_png,
-                           &cf_launcher_sweat_4_png,0);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar10);
-    _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                          &cf_LauncherSweat,0x3da3d70a,&cf_launcher_sweat_1_png,
+                          &cf_launcher_sweat_2_png,&cf_launcher_sweat_3_png,&cf_launcher_sweat_4_png
+                          ,0);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar9);
+    _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_launcher_fire_1_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 158.0,
                   (self->LauncherPos).y - 91.0);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,8,0x836);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                           &cf_LauncherFire,0x3da3d70a,&cf_launcher_fire_1_png,
-                           &cf_launcher_fire_2_png,&cf_launcher_fire_3_png,&cf_launcher_fire_2_png,0
-                          );
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar10);
-    _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                          &cf_LauncherFire,0x3da3d70a,&cf_launcher_fire_1_png,
+                          &cf_launcher_fire_2_png,&cf_launcher_fire_3_png,&cf_launcher_fire_2_png,0)
+    ;
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar9);
+    _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_launcher_smoke_1_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 99.0,
                   (self->LauncherPos).y - 43.0);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,8,0x837);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                           &cf_LauncherSmoke,0x3da3d70a,&cf_launcher_smoke_1_png,
-                           &cf_launcher_smoke_2_png,&cf_launcher_smoke_3_png,
-                           &cf_launcher_smoke_4_png,&cf_launcher_smoke_5_png,&cf_common_none_png,0);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Repeat,"actionWithAction:times:",IVar10,1);
-    _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::MenuItemImage,
-                           "itemFromNormalImage:selectedImage:target:selector:",
-                           &cf_launcher_control_start_n_png,&cf_launcher_control_start_o_png,self,
-                           "LaunchBtn:");
-    pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Menu,"menuWithItems:",IVar10,0);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                          &cf_LauncherSmoke,0x3da3d70a,&cf_launcher_smoke_1_png,
+                          &cf_launcher_smoke_2_png,&cf_launcher_smoke_3_png,&cf_launcher_smoke_4_png
+                          ,&cf_launcher_smoke_5_png,&cf_common_none_png,0);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Repeat,"actionWithAction:times:",IVar9,1);
+    _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::MenuItemImage,
+                          "itemFromNormalImage:selectedImage:target:selector:",
+                          &cf_launcher_control_start_n_png,&cf_launcher_control_start_o_png,self,
+                          "LaunchBtn:");
+    pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Menu,"menuWithItems:",IVar9,0);
     _objc_msgSend((ID)pvVar7,"setPosition:",0,0);
-    _objc_msgSend(IVar10,"setPosition:",0x43700000,0x42200000);
-    in_stack_fffffe20 = (cfstringStruct *)&DAT_00002328;
+    _objc_msgSend(IVar9,"setPosition:",0x43700000,0x42200000);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,10,9000);
     (self->LauncherBtnPos).x = 240.0;
     (self->LauncherBtnPos).y = 40.0;
     self->nLauncherFrames = self->nLauncherFrames + 1;
   }
-  pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x835);
+  pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x835);
   switch(self->nLauncherFrames) {
   case 0x20:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x83a);
@@ -3277,24 +3252,21 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
     GetDistancePos_Angle_Distance_
               (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                (self->pSantaView).y,self->SantaPartsAngle[0],self->SantaPartsMag[0]);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",&cf_face_worst_png);
-    _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+    _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x6e);
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x836);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    fVar20 = (self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
-              (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,fVar20,
-               self->LauncherAngle,100.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,
-               local_34.field1_0x4,fVar20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+              (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
+               (self->LauncherPos).y,self->LauncherAngle,100.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,local_34.field1_0x4);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_launcher_fire_4_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 157.0,
@@ -3310,34 +3282,30 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 125.0,
                   (self->LauncherPos).y - 70.0);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,9,0x839);
-    in_stack_fffffe20 = &cf_launcher_cloud_1_png;
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                           &cf_LauncherSonicboom,0x3da3d70a,&cf_launcher_cloud_1_png,
-                           &cf_launcher_cloud_2_png,&cf_launcher_cloud_3_png,
-                           &cf_launcher_cloud_4_png,&cf_launcher_cloud_5_png,&cf_common_none_png,0);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Repeat,"actionWithAction:times:",IVar10,1);
-    _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
-    fVar21 = (self->LauncherPos).y;
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                          &cf_LauncherSonicboom,0x3da3d70a,&cf_launcher_cloud_1_png,
+                          &cf_launcher_cloud_2_png,&cf_launcher_cloud_3_png,&cf_launcher_cloud_4_png
+                          ,&cf_launcher_cloud_5_png,&cf_common_none_png,0);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Repeat,"actionWithAction:times:",IVar9,1);
+    _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
+    fVar20 = (self->LauncherPos).y;
     (self->pSantaView).x = (self->LauncherPos).x + 2.0;
-    (self->pSantaView).y = fVar21 + 9.0;
+    (self->pSantaView).y = fVar20 + 9.0;
     break;
   case 0x21:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x836);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x838);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    fVar20 = (self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
-              (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,fVar20,
-               self->LauncherAngle,100.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,
-               local_34.field1_0x4,fVar20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+              (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
+               (self->LauncherPos).y,self->LauncherAngle,100.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,local_34.field1_0x4);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_launcher_fire_5_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 157.0,
@@ -3347,28 +3315,24 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
                                    &cf_launcher_fire_effect_2_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 104.0,
                   (self->LauncherPos).y - 53.0);
-    in_stack_fffffe20 = (cfstringStruct *)0x838;
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,8,0x838);
-    fVar21 = (self->LauncherPos).y;
+    fVar20 = (self->LauncherPos).y;
     (self->pSantaView).x = (self->LauncherPos).x + 2.0;
-    (self->pSantaView).y = fVar21 + 9.0;
+    (self->pSantaView).y = fVar20 + 9.0;
     break;
   case 0x22:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x836);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x838);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    fVar20 = (self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
-              (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,fVar20,
-               self->LauncherAngle,40.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,
-               local_34.field1_0x4,fVar20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+              (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
+               (self->LauncherPos).y,self->LauncherAngle,40.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,local_34.field1_0x4);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_launcher_fire_5_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 157.0,
@@ -3378,28 +3342,24 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
                                    &cf_launcher_fire_effect_3_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 104.0,
                   (self->LauncherPos).y - 53.0);
-    in_stack_fffffe20 = (cfstringStruct *)0x838;
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,8,0x838);
-    fVar21 = (self->LauncherPos).y;
+    fVar20 = (self->LauncherPos).y;
     (self->pSantaView).x = (self->LauncherPos).x + 2.0;
-    (self->pSantaView).y = fVar21 + 9.0;
+    (self->pSantaView).y = fVar20 + 9.0;
     break;
   case 0x23:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x836);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x838);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    fVar20 = (self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
-              (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,fVar20,
-               self->LauncherAngle,36.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,
-               local_34.field1_0x4,fVar20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+              (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
+               (self->LauncherPos).y,self->LauncherAngle,36.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,local_34.field1_0x4);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_launcher_fire_6_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 157.0,
@@ -3409,120 +3369,96 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
                                    &cf_launcher_fire_effect_4_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->LauncherPos).x - 104.0,
                   (self->LauncherPos).y - 53.0);
-    in_stack_fffffe20 = (cfstringStruct *)0x838;
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,8,0x838);
-    fVar21 = (self->LauncherPos).y;
+    fVar20 = (self->LauncherPos).y;
     (self->pSantaView).x = (self->LauncherPos).x + 2.0 + 60.0;
-    (self->pSantaView).y = fVar21 + 9.0 + 40.0;
+    (self->pSantaView).y = fVar20 + 9.0 + 40.0;
     break;
   case 0x24:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x836);
-    fVar23 = 2.0;
+    fVar22 = 2.0;
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x838);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    CocosNode::setRotation_(pCVar8,"setRotation:",5.0);
+    CocosNode::setRotation_(pCVar6,"setRotation:",5.0);
     CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",
-               (char *)((self->LauncherPos).x - fVar23),(self->LauncherPos).y + 4.0,
-               (float)in_stack_fffffe20);
-    fVar21 = (self->LauncherPos).y;
-    (self->pSantaView).x = (self->LauncherPos).x + fVar23 + 100.0;
-    (self->pSantaView).y = fVar21 + 9.0 + 80.0;
+              (pCVar6,"setPosition:",(self->LauncherPos).x - fVar22,(self->LauncherPos).y + 4.0);
+    fVar20 = (self->LauncherPos).y;
+    (self->pSantaView).x = (self->LauncherPos).x + fVar22 + 100.0;
+    (self->pSantaView).y = fVar20 + 9.0 + 80.0;
     break;
   case 0x25:
-    fVar21 = 6.0;
-    CocosNode::setRotation_(pCVar8,"setRotation:",6.0);
+    fVar20 = 6.0;
+    CocosNode::setRotation_(pCVar6,"setRotation:",6.0);
     CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",
-               (char *)((self->LauncherPos).x - fVar21),(self->LauncherPos).y + fVar21,
-               (float)in_stack_fffffe20);
+              (pCVar6,"setPosition:",(self->LauncherPos).x - fVar20,(self->LauncherPos).y + fVar20);
     break;
   case 0x26:
-    in_stack_fffffe20 = (cfstringStruct *)(self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
               (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
-               (float)in_stack_fffffe20,self->LauncherAngle,-10.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setRotation_(pCVar8,"setRotation:",0.0);
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)fVar21,fVar23,
-               (float)in_stack_fffffe20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+               (self->LauncherPos).y,self->LauncherAngle,-10.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setRotation_(pCVar6,"setRotation:",0.0);
+    CocosNode::setPosition_(pCVar6,"setPosition:",fVar20,fVar22);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     (self->LauncherBtnPos).y = (self->LauncherBtnPos).y - 15.0;
     pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",9000);
-    CocosNode::setPosition_
-              (pCVar6,(CocosNode *)"setPosition:",(char *)(self->LauncherBtnPos).x,
-               (self->LauncherBtnPos).y,(float)in_stack_fffffe20);
+    CocosNode::setPosition_(pCVar6,"setPosition:",(self->LauncherBtnPos).x,(self->LauncherBtnPos).y)
+    ;
     break;
   case 0x27:
-    in_stack_fffffe20 = (cfstringStruct *)(self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
               (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
-               (float)in_stack_fffffe20,self->LauncherAngle,-30.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,
-               local_34.field1_0x4,(float)in_stack_fffffe20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+               (self->LauncherPos).y,self->LauncherAngle,-30.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,local_34.field1_0x4);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     (self->LauncherBtnPos).y = (self->LauncherBtnPos).y - 15.0;
     pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",9000);
-    CocosNode::setPosition_
-              (pCVar6,(CocosNode *)"setPosition:",(char *)(self->LauncherBtnPos).x,
-               (self->LauncherBtnPos).y,(float)in_stack_fffffe20);
+    CocosNode::setPosition_(pCVar6,"setPosition:",(self->LauncherBtnPos).x,(self->LauncherBtnPos).y)
+    ;
     break;
   case 0x28:
-    in_stack_fffffe20 = (cfstringStruct *)(self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
               (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
-               (float)in_stack_fffffe20,self->LauncherAngle,-60.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,
-               local_34.field1_0x4,(float)in_stack_fffffe20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+               (self->LauncherPos).y,self->LauncherAngle,-60.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,local_34.field1_0x4);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     (self->LauncherBtnPos).y = (self->LauncherBtnPos).y - 15.0;
     pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",9000);
-    CocosNode::setPosition_
-              (pCVar6,(CocosNode *)"setPosition:",(char *)(self->LauncherBtnPos).x,
-               (self->LauncherBtnPos).y,(float)in_stack_fffffe20);
+    CocosNode::setPosition_(pCVar6,"setPosition:",(self->LauncherBtnPos).x,(self->LauncherBtnPos).y)
+    ;
     break;
   case 0x29:
-    in_stack_fffffe20 = (cfstringStruct *)(self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
               (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
-               (float)in_stack_fffffe20,self->LauncherAngle,-100.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,
-               local_34.field1_0x4,(float)in_stack_fffffe20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+               (self->LauncherPos).y,self->LauncherAngle,-100.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,local_34.field1_0x4);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     (self->LauncherBtnPos).y = (self->LauncherBtnPos).y - 15.0;
     pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",9000);
-    CocosNode::setPosition_
-              (pCVar6,(CocosNode *)"setPosition:",(char *)(self->LauncherBtnPos).x,
-               (self->LauncherBtnPos).y,(float)in_stack_fffffe20);
+    CocosNode::setPosition_(pCVar6,"setPosition:",(self->LauncherBtnPos).x,(self->LauncherBtnPos).y)
+    ;
     break;
   case 0x2a:
-    in_stack_fffffe20 = (cfstringStruct *)(self->LauncherPos).y;
     GetDistancePos2_Angle_Distance_
               (&local_34,self,"GetDistancePos2:Angle:Distance:",(self->LauncherPos).x,
-               (float)in_stack_fffffe20,self->LauncherAngle,-76.0);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,
-               local_34.field1_0x4,(float)in_stack_fffffe20);
-    (self->LauncherPos).x = fVar21;
-    (self->LauncherPos).y = fVar23;
+               (self->LauncherPos).y,self->LauncherAngle,-76.0);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,local_34.field1_0x4);
+    (self->LauncherPos).x = fVar20;
+    (self->LauncherPos).y = fVar22;
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",9000);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x2329);
@@ -3536,13 +3472,12 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
                                    &cf_side_char_fly_1_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->pSantaView).x,(self->pSantaView).y);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,5,100);
-    in_stack_fffffe20 = &cf_side_char_fly_1_png;
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                           &cf_SantaFly,0x3dcccccd,&cf_side_char_fly_1_png,&cf_side_char_fly_2_png,0
-                          );
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar10);
-    _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                          &cf_SantaFly,0x3dcccccd,&cf_side_char_fly_1_png,&cf_side_char_fly_2_png,0)
+    ;
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar9);
+    _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x834);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x835);
@@ -3555,36 +3490,36 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
       self->fGameSpeed = self->fGameStartSpeed;
     }
     self->fGameHeight = self->fStartHeight;
-    fVar21 = self->fGameHeight * 100.0;
-    uVar22 = uVar18 & 0xfffffff | (uint)(fVar21 < 200.0) << 0x1f | (uint)(fVar21 == 200.0) << 0x1e;
-    uVar18 = uVar22 | (uint)NAN(fVar21) << 0x1c;
-    bVar4 = (byte)(uVar22 >> 0x18);
-    if ((bool)(bVar4 >> 6 & 1) || bVar4 >> 7 != ((byte)(uVar18 >> 0x1c) & 1)) {
+    fVar20 = self->fGameHeight * 100.0;
+    uVar21 = uVar17 & 0xfffffff | (uint)(fVar20 < 200.0) << 0x1f | (uint)(fVar20 == 200.0) << 0x1e;
+    uVar17 = uVar21 | (uint)NAN(fVar20) << 0x1c;
+    bVar4 = (byte)(uVar21 >> 0x18);
+    if ((bool)(bVar4 >> 6 & 1) || bVar4 >> 7 != ((byte)(uVar17 >> 0x1c) & 1)) {
       (self->pWorldXY).x = 0.0;
       (self->pWorldXY).y = 0.0;
     }
     else {
       (self->pWorldXY).x = 0.0;
-      (self->pWorldXY).y = fVar21 - 200.0;
+      (self->pWorldXY).y = fVar20 - 200.0;
     }
-    iVar12 = (int)(self->fGameSpeed / 5.0);
-    if (iVar12 < 0x3d) {
-      if (iVar12 < 0) {
-        iVar12 = 0x3b6;
+    iVar11 = (int)(self->fGameSpeed / 5.0);
+    if (iVar11 < 0x3d) {
+      if (iVar11 < 0) {
+        iVar11 = 0x3b6;
       }
       else {
-        iVar12 = iVar12 + 0x3b6;
+        iVar11 = iVar11 + 0x3b6;
       }
     }
     else {
-      iVar12 = 0x3f2;
+      iVar11 = 0x3f2;
     }
-    fVar21 = (float)VectorSignedToFloat(iVar12,(byte)(uVar18 >> 0x16) & 3);
-    (self->SantaStartingPos).x = fVar21;
+    fVar20 = (float)VectorSignedToFloat(iVar11,(byte)(uVar17 >> 0x16) & 3);
+    (self->SantaStartingPos).x = fVar20;
     (self->SantaStartingPos).y = 200.0;
-    fVar21 = (self->SantaStartingPos).y;
+    fVar20 = (self->SantaStartingPos).y;
     (self->pSantaView).x = (self->SantaStartingPos).x;
-    (self->pSantaView).y = fVar21;
+    (self->pSantaView).y = fVar20;
     self->nGameMode = 2;
   default:
     goto switchD_0000fee4_default;
@@ -3592,33 +3527,29 @@ void GameLoop::GameMainLoop(GameLoop *self,char *_cmd)
   self->nLauncherFrames = self->nLauncherFrames + 1;
 switchD_0000fee4_default:
   if (self->nGameMode == 2) {
-    fVar21 = 40.0;
+    fVar20 = 40.0;
     (self->pWorldXY).x = (self->pWorldXY).x + (self->fGameSpeed + 40.0) * 0.5;
     if (self->nStartingFrames < 0x28) {
       if ((self->nStartingFrames == 0) && (DAT_00176dc0 != 0)) {
-        in_stack_fffffe20 = (cfstringStruct *)0x3f800000;
         _objc_msgSend(_soundEngine,"playSound:channelGroupId:pitch:pan:gain:loop:",6,0,0x3f800000,0,
                       0x3f800000,0);
       }
-      fVar21 = (float)VectorSignedToFloat(self->nStartingFrames * 0x14,(byte)(uVar18 >> 0x16) & 3);
-      (self->pSantaView).x = (self->SantaStartingPos).x - fVar21;
+      fVar20 = (float)VectorSignedToFloat(self->nStartingFrames * 0x14,(byte)(uVar17 >> 0x16) & 3);
+      (self->pSantaView).x = (self->SantaStartingPos).x - fVar20;
       (self->pSantaView).y = 200.0;
       pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
-      fVar21 = (float)VectorSignedToFloat(self->nStartingFrames * 5,(byte)(uVar18 >> 0x16) & 3);
+      fVar20 = (float)VectorSignedToFloat(self->nStartingFrames * 5,(byte)(uVar17 >> 0x16) & 3);
       CocosNode::setPosition_
-                (pCVar6,(CocosNode *)"setPosition:",(char *)self->cgpControl[0].x,
-                 fVar21 + self->cgpControl[0].y,(float)in_stack_fffffe20);
+                (pCVar6,"setPosition:",self->cgpControl[0].x,fVar20 + self->cgpControl[0].y);
       pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-      fVar21 = (float)VectorSignedToFloat(self->nStartingFrames * 5,(byte)(uVar18 >> 0x16) & 3);
+      fVar20 = (float)VectorSignedToFloat(self->nStartingFrames * 5,(byte)(uVar17 >> 0x16) & 3);
       CocosNode::setPosition_
-                (pCVar6,(CocosNode *)"setPosition:",(char *)self->cgpControl[1].x,
-                 fVar21 + self->cgpControl[1].y,(float)in_stack_fffffe20);
+                (pCVar6,"setPosition:",self->cgpControl[1].x,fVar20 + self->cgpControl[1].y);
       if (0 < DAT_00176d88) {
         pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-        fVar21 = (float)VectorSignedToFloat(self->nStartingFrames * 5,(byte)(uVar18 >> 0x16) & 3);
+        fVar20 = (float)VectorSignedToFloat(self->nStartingFrames * 5,(byte)(uVar17 >> 0x16) & 3);
         CocosNode::setPosition_
-                  (pCVar6,(CocosNode *)"setPosition:",(char *)(self->cgpControl[2].x - fVar21),
-                   self->cgpControl[2].y,(float)in_stack_fffffe20);
+                  (pCVar6,"setPosition:",self->cgpControl[2].x - fVar20,self->cgpControl[2].y);
       }
       (self->GameuiBoardPos).y = (self->GameuiBoardPos).y - 5.0;
       (self->GameuiSpeedPos).y = (self->GameuiSpeedPos).y - 5.0;
@@ -3627,31 +3558,24 @@ switchD_0000fee4_default:
     }
     else {
       if (DAT_00176dc0 != 0) {
-        in_stack_fffffe20 = (cfstringStruct *)0x3f800000;
         _objc_msgSend(_soundEngine,"playSound:channelGroupId:pitch:pan:gain:loop:",7,1,0x3f800000,0,
                       0x3f800000,0);
       }
       self->cgpControl[0].x = 198.0;
-      self->cgpControl[0].y = fVar21;
+      self->cgpControl[0].y = fVar20;
       self->cgpControl[1].x = 282.0;
-      self->cgpControl[1].y = fVar21;
+      self->cgpControl[1].y = fVar20;
       if (0 < DAT_00176d88) {
         self->cgpControl[2].x = 430.0;
         self->cgpControl[2].y = 90.0;
       }
       pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
-      CocosNode::setPosition_
-                (pCVar6,(CocosNode *)"setPosition:",(char *)self->cgpControl[0].x,
-                 self->cgpControl[0].y,(float)in_stack_fffffe20);
+      CocosNode::setPosition_(pCVar6,"setPosition:",self->cgpControl[0].x,self->cgpControl[0].y);
       pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-      CocosNode::setPosition_
-                (pCVar6,(CocosNode *)"setPosition:",(char *)self->cgpControl[1].x,
-                 self->cgpControl[1].y,(float)in_stack_fffffe20);
+      CocosNode::setPosition_(pCVar6,"setPosition:",self->cgpControl[1].x,self->cgpControl[1].y);
       if (0 < DAT_00176d88) {
         pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3ea);
-        CocosNode::setPosition_
-                  (pCVar6,(CocosNode *)"setPosition:",(char *)self->cgpControl[2].x,
-                   self->cgpControl[2].y,(float)in_stack_fffffe20);
+        CocosNode::setPosition_(pCVar6,"setPosition:",self->cgpControl[2].x,self->cgpControl[2].y);
       }
       (self->GameuiBoardPos).x = 388.0;
       (self->GameuiBoardPos).y = 278.0;
@@ -3664,12 +3588,11 @@ switchD_0000fee4_default:
       GetDistancePos_Angle_Distance_
                 (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                  (self->pSantaView).y,self->SantaPartsAngle[0],self->SantaPartsMag[0]);
-      fVar23 = local_34.field1_0x4;
-      fVar21 = local_34.field0_0x0;
+      fVar22 = local_34.field1_0x4;
+      fVar20 = local_34.field0_0x0;
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_face_normal_png);
-      _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
-      in_stack_fffffe20 = (cfstringStruct *)0x6e;
+      _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x6e);
       self->nGameMode = 3;
       self->bSantaFly = '\x01';
@@ -3683,126 +3606,114 @@ switchD_0000fee4_default:
                                    &cf_side_char_body_png);
     _objc_msgSend((ID)pvVar7,"setPosition:",(self->pSantaView).x,(self->pSantaView).y);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,5,100);
-    in_stack_fffffe20 = &cf_side_char_body_png;
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                           &cf_SantaDorp,0x3ecccccd,&cf_side_char_body_png,&cf_side_char_drop_png,0)
-    ;
-    IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-    IVar10 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar10);
-    _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                          &cf_SantaDorp,0x3ecccccd,&cf_side_char_body_png,&cf_side_char_drop_png,0);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+    IVar9 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar9);
+    _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
     self->bSantaFlyImg = '\0';
   }
-  fVar21 = self->fGameHeight * 100.0;
-  fVar23 = self->fGameSpeed;
-  iVar12 = (int)(fVar23 / 5.0);
-  if (iVar12 < 0x3d) {
-    if (iVar12 < 0) {
-      iVar12 = 0;
+  fVar20 = self->fGameHeight * 100.0;
+  fVar22 = self->fGameSpeed;
+  iVar11 = (int)(fVar22 / 5.0);
+  if (iVar11 < 0x3d) {
+    if (iVar11 < 0) {
+      iVar11 = 0;
     }
   }
   else {
-    iVar12 = 0x3c;
+    iVar11 = 0x3c;
   }
   if (2 < self->nGameMode) {
-    fVar20 = (self->pSantaWorld).y - fVar21;
-    uVar22 = uVar18 & 0xfffffff;
-    if (fVar20 < 0.0) {
-      pCVar14 = &self->pSantaView;
-      fVar19 = (self->pSantaView).y;
-      fVar24 = fVar19 - fVar20;
-      uVar18 = uVar22 | (uint)(fVar24 == 200.0) << 0x1e | (uint)(200.0 <= fVar24) << 0x1d;
-      bVar4 = (byte)(uVar18 >> 0x18);
+    fVar19 = (self->pSantaWorld).y - fVar20;
+    uVar21 = uVar17 & 0xfffffff;
+    if (fVar19 < 0.0) {
+      pCVar13 = &self->pSantaView;
+      fVar18 = (self->pSantaView).y;
+      fVar23 = fVar18 - fVar19;
+      uVar17 = uVar21 | (uint)(fVar23 == 200.0) << 0x1e | (uint)(200.0 <= fVar23) << 0x1d;
+      bVar4 = (byte)(uVar17 >> 0x18);
       if ((bool)(bVar4 >> 5 & 1) && !(bool)(bVar4 >> 6)) {
         (self->pSantaView).y = 200.0;
-        pCVar14 = &self->pWorldXY;
-        fVar24 = (self->pWorldXY).y - (fVar20 + (200.0 - fVar19));
+        pCVar13 = &self->pWorldXY;
+        fVar23 = (self->pWorldXY).y - (fVar19 + (200.0 - fVar18));
       }
     }
     else {
-      pCVar14 = &self->pSantaView;
-      fVar19 = (self->pSantaView).y;
-      fVar24 = fVar19 - fVar20;
-      uVar1 = uVar22 | (uint)(fVar24 < 100.0) << 0x1f;
-      uVar18 = uVar1 | (uint)NAN(fVar24) << 0x1c;
-      if ((byte)(uVar1 >> 0x1f) != ((byte)(uVar18 >> 0x1c) & 1)) {
+      pCVar13 = &self->pSantaView;
+      fVar18 = (self->pSantaView).y;
+      fVar23 = fVar18 - fVar19;
+      uVar1 = uVar21 | (uint)(fVar23 < 100.0) << 0x1f;
+      uVar17 = uVar1 | (uint)NAN(fVar23) << 0x1c;
+      if ((byte)(uVar1 >> 0x1f) != ((byte)(uVar17 >> 0x1c) & 1)) {
         (self->pSantaView).y = 100.0;
-        (self->pWorldXY).y = (self->pWorldXY).y - (fVar20 - (fVar19 - 100.0));
-        fVar20 = (self->pWorldXY).y;
-        uVar18 = uVar22 | (uint)(fVar20 < 0.0) << 0x1f;
-        if (SUB41(uVar18 >> 0x1f,0)) {
-          (self->pSantaView).y = fVar20 + (self->pSantaView).y;
+        (self->pWorldXY).y = (self->pWorldXY).y - (fVar19 - (fVar18 - 100.0));
+        fVar19 = (self->pWorldXY).y;
+        uVar17 = uVar21 | (uint)(fVar19 < 0.0) << 0x1f;
+        if (SUB41(uVar17 >> 0x1f,0)) {
+          (self->pSantaView).y = fVar19 + (self->pSantaView).y;
           (self->pWorldXY).y = 0.0;
         }
         goto LAB_0000eae0;
       }
     }
-    pCVar14->y = fVar24;
+    pCVar13->y = fVar23;
   }
 LAB_0000eae0:
   if (self->bSantaFly != '\0') {
     (self->pWorldXY).x =
-         (self->pWorldXY).x + ((fVar23 * 0.5) / 90.0) * (90.0 - ABS(self->fGameAngle));
-    fVar23 = (float)VectorSignedToFloat(iVar12 + 0x96,(byte)(uVar18 >> 0x16) & 3);
-    (self->pSantaView).x = fVar23;
+         (self->pWorldXY).x + ((fVar22 * 0.5) / 90.0) * (90.0 - ABS(self->fGameAngle));
+    fVar22 = (float)VectorSignedToFloat(iVar11 + 0x96,(byte)(uVar17 >> 0x16) & 3);
+    (self->pSantaView).x = fVar22;
   }
-  fVar23 = 40.0;
+  fVar22 = 40.0;
   (self->pSantaWorld).x = 150.0;
-  (self->pSantaWorld).y = fVar21;
-  pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",100);
-  CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
-  CocosNode::setPosition_
-            ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)(self->pSantaView).x,
-             (self->pSantaView).y + fVar23,(float)in_stack_fffffe20);
+  (self->pSantaWorld).y = fVar20;
+  pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",100);
+  CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
+  CocosNode::setPosition_(pCVar6,"setPosition:",(self->pSantaView).x,(self->pSantaView).y + fVar22);
   if (self->SantaPartsBe[0] != '\0') {
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x6e);
-    fVar19 = (self->pSantaView).y + fVar23;
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x6e);
     GetDistancePos_Angle_Distance_
-              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar19,
-               self->SantaPartsAngle[0],self->SantaPartsMag[0]);
-    fVar20 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)fVar21,fVar20,fVar19);
+              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
+               (self->pSantaView).y + fVar22,self->SantaPartsAngle[0],self->SantaPartsMag[0]);
+    fVar19 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
+    CocosNode::setPosition_(pCVar6,"setPosition:",fVar20,fVar19);
   }
   if (self->SantaPartsBe[1] != '\0') {
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x78);
-    fVar19 = (self->pSantaView).y + fVar23;
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x78);
     GetDistancePos_Angle_Distance_
-              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar19,
-               self->SantaPartsAngle[1],self->SantaPartsMag[1]);
-    fVar20 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)fVar21,fVar20,fVar19);
+              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
+               (self->pSantaView).y + fVar22,self->SantaPartsAngle[1],self->SantaPartsMag[1]);
+    fVar19 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
+    CocosNode::setPosition_(pCVar6,"setPosition:",fVar20,fVar19);
   }
   if (self->SantaPartsBe[2] == '\0') {
     if (self->SantaPartsBe[3] == '\0') goto LAB_0000ecf8;
 LAB_0000f8fc:
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x8c);
-    fVar23 = (self->pSantaView).y + fVar23;
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x8c);
     GetDistancePos_Angle_Distance_
-              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar23,
-               self->SantaPartsAngle[3],self->SantaPartsMag[3]);
-    fVar20 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)fVar21,fVar20,fVar23);
+              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
+               (self->pSantaView).y + fVar22,self->SantaPartsAngle[3],self->SantaPartsMag[3]);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
+    CocosNode::setPosition_(pCVar6,"setPosition:",fVar20,fVar22);
     cVar3 = self->SantaPartsBe[4];
   }
   else {
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x82);
-    fVar19 = (self->pSantaView).y + fVar23;
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x82);
     GetDistancePos_Angle_Distance_
-              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar19,
-               self->SantaPartsAngle[2],self->SantaPartsMag[2]);
-    fVar20 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)fVar21,fVar20,fVar19);
+              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
+               (self->pSantaView).y + fVar22,self->SantaPartsAngle[2],self->SantaPartsMag[2]);
+    fVar19 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
+    CocosNode::setPosition_(pCVar6,"setPosition:",fVar20,fVar19);
     if (self->SantaPartsBe[3] != '\0') goto LAB_0000f8fc;
 LAB_0000ecf8:
     cVar3 = self->SantaPartsBe[4];
@@ -3810,28 +3721,26 @@ LAB_0000ecf8:
   if (cVar3 != '\0') {
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x8d);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    iVar12 = 0x1d - (int)((self->fRoketRemainingOil / (self->fRoketOilLimit / 100.0)) * 0.29);
-    if (iVar12 < 0) {
-      iVar12 = 0;
+    iVar11 = 0x1d - (int)((self->fRoketRemainingOil / (self->fRoketOilLimit / 100.0)) * 0.29);
+    if (iVar11 < 0) {
+      iVar11 = 0;
     }
-    else if (0x1c < iVar12) {
-      iVar12 = 0x1d;
+    else if (0x1c < iVar11) {
+      iVar11 = 0x1d;
     }
-    IVar10 = NSString::stringWithFormat_
-                       ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",
-                        &cf_side_char_roket_energy__d_png,iVar12);
-    pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",IVar10);
+    IVar9 = NSString::stringWithFormat_
+                      ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",
+                       &cf_side_char_roket_energy__d_png,iVar11);
+    pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",IVar9);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x8d);
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x8d);
-    fVar20 = (self->pSantaView).y + 40.0;
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x8d);
     GetDistancePos_Angle_Distance_
-              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar20,
-               self->SantaPartsAngle[4],self->SantaPartsMag[4]);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)fVar21,fVar23,fVar20);
+              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
+               (self->pSantaView).y + 40.0,self->SantaPartsAngle[4],self->SantaPartsMag[4]);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
+    CocosNode::setPosition_(pCVar6,"setPosition:",fVar20,fVar22);
   }
   if (self->bControlRoket == '\0') {
 LAB_0000ed40:
@@ -3849,50 +3758,50 @@ LAB_0000ed40:
         case 1:
           pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
           CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-          fVar21 = (self->pSantaView).y;
+          fVar20 = (self->pSantaView).y;
           self->SantaPartsPos[5].x = (self->pSantaView).x - 87.0;
-          self->SantaPartsPos[5].y = fVar21 + 15.0;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          self->SantaPartsPos[5].y = fVar20 + 15.0;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsMag[5] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[5] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsAngle[5] = fVar21;
+          self->SantaPartsAngle[5] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                      (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-          fVar23 = local_34.field1_0x4;
-          fVar21 = local_34.field0_0x0;
+          fVar22 = local_34.field1_0x4;
+          fVar20 = local_34.field0_0x0;
           pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                          &cf_fire_lev1_6_png);
-          _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+          _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
           CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
           self->nRoketFrames = 100;
           break;
         case 2:
           pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
           CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-          fVar21 = (self->pSantaView).y;
+          fVar20 = (self->pSantaView).y;
           self->SantaPartsPos[5].x = (self->pSantaView).x - 90.0;
-          self->SantaPartsPos[5].y = fVar21 + 13.0;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          self->SantaPartsPos[5].y = fVar20 + 13.0;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsMag[5] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[5] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsAngle[5] = fVar21;
+          self->SantaPartsAngle[5] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                      (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-          fVar23 = local_34.field1_0x4;
-          fVar21 = local_34.field0_0x0;
+          fVar22 = local_34.field1_0x4;
+          fVar20 = local_34.field0_0x0;
           pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                          &cf_fire_lev2_6_png);
-          _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+          _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
           CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
           self->nRoketFrames = 100;
           break;
@@ -3901,58 +3810,56 @@ LAB_0000ed40:
         case 5:
           pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
           CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-          fVar21 = (self->pSantaView).y;
+          fVar20 = (self->pSantaView).y;
           self->SantaPartsPos[5].x = (self->pSantaView).x - 135.0;
-          self->SantaPartsPos[5].y = fVar21 + 14.0;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          self->SantaPartsPos[5].y = fVar20 + 14.0;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsMag[5] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[5] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsAngle[5] = fVar21;
+          self->SantaPartsAngle[5] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                      (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-          fVar23 = local_34.field1_0x4;
-          fVar21 = local_34.field0_0x0;
+          fVar22 = local_34.field1_0x4;
+          fVar20 = local_34.field0_0x0;
           pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                          &cf_fire_lev3_6_png);
-          _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+          _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
           CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
           self->nRoketFrames = 100;
         }
       }
     }
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
     fVar19 = 40.0;
-    fVar20 = (self->pSantaView).y + 40.0;
     GetDistancePos_Angle_Distance_
-              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar20,
-               self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
-    CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
-    CocosNode::setPosition_
-              ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)fVar21,fVar23,fVar20);
-    pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x97);
+              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
+               (self->pSantaView).y + 40.0,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
+    CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
+    CocosNode::setPosition_(pCVar6,"setPosition:",fVar20,fVar22);
+    pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x97);
     fVar19 = (self->pSantaView).y + fVar19;
-    fVar23 = self->SantaPartsAngle[6];
-    uVar9 = *(undefined4 *)(self->SantaPartsMag + 6);
-    uVar11 = *(undefined4 *)((int)self->SantaPartsMag + 0x34);
+    fVar22 = self->SantaPartsAngle[6];
+    uVar8 = *(undefined4 *)(self->SantaPartsMag + 6);
+    uVar10 = *(undefined4 *)((int)self->SantaPartsMag + 0x34);
     GetDistancePos_Angle_Distance_
-              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar19,fVar23,
+              (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar19,fVar22,
                self->SantaPartsMag[6]);
-    fVar21 = local_34.field1_0x4;
-    CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
+    fVar20 = local_34.field1_0x4;
+    CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
     goto LAB_0000eee4;
   }
-  fVar21 = self->fRoketRemainingOil;
-  uVar22 = uVar18 & 0xfffffff | (uint)(fVar21 < 0.0) << 0x1f | (uint)(fVar21 == 0.0) << 0x1e;
-  uVar18 = uVar22 | (uint)NAN(fVar21) << 0x1c;
-  bVar4 = (byte)(uVar22 >> 0x18);
-  if ((bool)(bVar4 >> 6 & 1) || bVar4 >> 7 != ((byte)(uVar18 >> 0x1c) & 1)) goto LAB_0000ed40;
+  fVar20 = self->fRoketRemainingOil;
+  uVar21 = uVar17 & 0xfffffff | (uint)(fVar20 < 0.0) << 0x1f | (uint)(fVar20 == 0.0) << 0x1e;
+  uVar17 = uVar21 | (uint)NAN(fVar20) << 0x1c;
+  bVar4 = (byte)(uVar21 >> 0x18);
+  if ((bool)(bVar4 >> 6 & 1) || bVar4 >> 7 != ((byte)(uVar17 >> 0x1c) & 1)) goto LAB_0000ed40;
   if (self->nRoketSound < 1) {
     if (DAT_00176dc0 != 0) {
       _objc_msgSend(_soundEngine,"playSound:channelGroupId:pitch:pan:gain:loop:",10,2,0x3f800000,0,
@@ -3963,83 +3870,83 @@ LAB_0000ed40:
   else {
     self->nRoketSound = self->nRoketSound + -1;
   }
-  iVar12 = self->nRoketFrames;
-  if (iVar12 == 100) {
+  iVar11 = self->nRoketFrames;
+  if (iVar11 == 100) {
     self->nRoketFrames = 0;
-    iVar12 = self->nRoketFrames;
+    iVar11 = self->nRoketFrames;
   }
-  switch(iVar12) {
+  switch(iVar11) {
   case 0:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x97);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    fVar21 = (self->pSantaView).y;
+    fVar20 = (self->pSantaView).y;
     self->SantaPartsPos[6].x = (self->pSantaView).x - 55.0;
-    self->SantaPartsPos[6].y = fVar21 + 9.0;
-    dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,(self->pSantaView).y,
+    self->SantaPartsPos[6].y = fVar20 + 9.0;
+    dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,(self->pSantaView).y,
                                 self->SantaPartsPos[6].x,self->SantaPartsPos[6].y);
-    self->SantaPartsMag[6] = dVar25;
-    fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,(self->pSantaView).y,
+    self->SantaPartsMag[6] = dVar24;
+    fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,(self->pSantaView).y,
                                 self->SantaPartsPos[6].x,self->SantaPartsPos[6].y);
-    self->SantaPartsAngle[6] = fVar21;
+    self->SantaPartsAngle[6] = fVar20;
     GetDistancePos_Angle_Distance_
               (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                (self->pSantaView).y,self->SantaPartsAngle[6],self->SantaPartsMag[6]);
-    pcVar13 = &cf_fire_lev1_effect_1_png;
+    pcVar12 = &cf_fire_lev1_effect_1_png;
     break;
   case 1:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x97);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    fVar21 = (self->pSantaView).y;
+    fVar20 = (self->pSantaView).y;
     self->SantaPartsPos[6].x = (self->pSantaView).x - 55.0;
-    self->SantaPartsPos[6].y = fVar21 + 9.0;
-    dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,(self->pSantaView).y,
+    self->SantaPartsPos[6].y = fVar20 + 9.0;
+    dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,(self->pSantaView).y,
                                 self->SantaPartsPos[6].x,self->SantaPartsPos[6].y);
-    self->SantaPartsMag[6] = dVar25;
-    fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,(self->pSantaView).y,
+    self->SantaPartsMag[6] = dVar24;
+    fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,(self->pSantaView).y,
                                 self->SantaPartsPos[6].x,self->SantaPartsPos[6].y);
-    self->SantaPartsAngle[6] = fVar21;
+    self->SantaPartsAngle[6] = fVar20;
     GetDistancePos_Angle_Distance_
               (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                (self->pSantaView).y,self->SantaPartsAngle[6],self->SantaPartsMag[6]);
-    pcVar13 = &cf_fire_lev1_effect_2_png;
+    pcVar12 = &cf_fire_lev1_effect_2_png;
     break;
   case 2:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x97);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    fVar21 = (self->pSantaView).y;
+    fVar20 = (self->pSantaView).y;
     self->SantaPartsPos[6].x = (self->pSantaView).x - 55.0;
-    self->SantaPartsPos[6].y = fVar21 + 9.0;
-    dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,(self->pSantaView).y,
+    self->SantaPartsPos[6].y = fVar20 + 9.0;
+    dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,(self->pSantaView).y,
                                 self->SantaPartsPos[6].x,self->SantaPartsPos[6].y);
-    self->SantaPartsMag[6] = dVar25;
-    fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,(self->pSantaView).y,
+    self->SantaPartsMag[6] = dVar24;
+    fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,(self->pSantaView).y,
                                 self->SantaPartsPos[6].x,self->SantaPartsPos[6].y);
-    self->SantaPartsAngle[6] = fVar21;
+    self->SantaPartsAngle[6] = fVar20;
     GetDistancePos_Angle_Distance_
               (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                (self->pSantaView).y,self->SantaPartsAngle[6],self->SantaPartsMag[6]);
-    pcVar13 = &cf_fire_lev1_effect_3_png;
+    pcVar12 = &cf_fire_lev1_effect_3_png;
     break;
   case 3:
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x97);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-    fVar21 = (self->pSantaView).y;
+    fVar20 = (self->pSantaView).y;
     self->SantaPartsPos[6].x = (self->pSantaView).x - 55.0;
-    self->SantaPartsPos[6].y = fVar21 + 9.0;
-    dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,(self->pSantaView).y,
+    self->SantaPartsPos[6].y = fVar20 + 9.0;
+    dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,(self->pSantaView).y,
                                 self->SantaPartsPos[6].x,self->SantaPartsPos[6].y);
-    self->SantaPartsMag[6] = dVar25;
-    fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,(self->pSantaView).y,
+    self->SantaPartsMag[6] = dVar24;
+    fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,(self->pSantaView).y,
                                 self->SantaPartsPos[6].x,self->SantaPartsPos[6].y);
-    self->SantaPartsAngle[6] = fVar21;
+    self->SantaPartsAngle[6] = fVar20;
     GetDistancePos_Angle_Distance_
               (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                (self->pSantaView).y,self->SantaPartsAngle[6],self->SantaPartsMag[6]);
-    fVar23 = local_34.field1_0x4;
-    fVar21 = local_34.field0_0x0;
+    fVar22 = local_34.field1_0x4;
+    fVar20 = local_34.field0_0x0;
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                    &cf_fire_lev1_effect_4_png);
-    _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+    _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
     _objc_msgSend((ID)pvVar7,"setOpacity:",0x96);
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x97);
     goto LAB_0000f250;
@@ -4051,392 +3958,385 @@ LAB_0000f250:
   default:
     goto switchD_0000f014_default;
   }
-  fVar23 = local_34.field1_0x4;
-  fVar21 = local_34.field0_0x0;
-  pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",pcVar13);
-  _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+  fVar22 = local_34.field1_0x4;
+  fVar20 = local_34.field0_0x0;
+  pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",pcVar12);
+  _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
   _objc_msgSend((ID)pvVar7,"setOpacity:",0x96);
   CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x97);
 switchD_0000f014_default:
   switch(self->nRoketLev) {
   case 1:
-    iVar12 = self->nRoketFrames;
-    if (iVar12 == 1) {
+    iVar11 = self->nRoketFrames;
+    if (iVar11 == 1) {
       pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
       CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-      fVar21 = (self->pSantaView).y;
+      fVar20 = (self->pSantaView).y;
       self->SantaPartsPos[5].x = (self->pSantaView).x - 87.0;
-      self->SantaPartsPos[5].y = fVar21 + 15.0;
-      dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+      self->SantaPartsPos[5].y = fVar20 + 15.0;
+      dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsMag[5] = dVar25;
-      fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+      self->SantaPartsMag[5] = dVar24;
+      fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsAngle[5] = fVar21;
+      self->SantaPartsAngle[5] = fVar20;
       GetDistancePos_Angle_Distance_
                 (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                  (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-      fVar23 = local_34.field1_0x4;
-      fVar21 = local_34.field0_0x0;
+      fVar22 = local_34.field1_0x4;
+      fVar20 = local_34.field0_0x0;
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_fire_lev1_2_png);
-      _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+      _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
     }
     else {
-      if (iVar12 != 2) {
-        if (iVar12 == 0) {
+      if (iVar11 != 2) {
+        if (iVar11 == 0) {
           pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
-          fVar20 = 87.0;
-          fVar19 = 15.0;
+          fVar19 = 87.0;
+          fVar18 = 15.0;
           CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
           CVar5 = self->pSantaView;
-          self->SantaPartsPos[5].x = CVar5.x - fVar20;
-          self->SantaPartsPos[5].y = CVar5.y + fVar19;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          self->SantaPartsPos[5].x = CVar5.x - fVar19;
+          self->SantaPartsPos[5].y = CVar5.y + fVar18;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsMag[5] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[5] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsAngle[5] = fVar21;
+          self->SantaPartsAngle[5] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                      (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-          fVar23 = local_34.field1_0x4;
-          fVar21 = local_34.field0_0x0;
+          fVar22 = local_34.field1_0x4;
+          fVar20 = local_34.field0_0x0;
           pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                          &cf_fire_lev1_1_png);
-          _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+          _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
           CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
-          fVar21 = (self->pSantaView).y;
-          self->SantaPartsPos[7].x = ((self->pSantaView).x - fVar20) + 11.0;
-          self->SantaPartsPos[7].y = fVar21 + fVar19;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          fVar20 = (self->pSantaView).y;
+          self->SantaPartsPos[7].x = ((self->pSantaView).x - fVar19) + 11.0;
+          self->SantaPartsPos[7].y = fVar20 + fVar18;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[7].x,
                                       self->SantaPartsPos[7].y);
-          self->SantaPartsMag[7] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[7] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[7].x,
                                       self->SantaPartsPos[7].y);
-          self->SantaPartsAngle[7] = fVar21;
-          fVar21 = self->SantaPartsAngle[7];
+          self->SantaPartsAngle[7] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
-                     (self->pSantaView).y,fVar21,self->SantaPartsMag[7]);
+                     (self->pSantaView).y,self->SantaPartsAngle[7],self->SantaPartsMag[7]);
           InsertSonicboom_Angle_
-                    ((GameLoop *)self,(GameLoop *)"InsertSonicboom:Angle:",
-                     (char *)local_34.field0_0x0,local_34.field1_0x4,self->fGameAngle,fVar21);
+                    (self,"InsertSonicboom:Angle:",local_34.field0_0x0,local_34.field1_0x4,
+                     self->fGameAngle);
           self->nRoketFrames = self->nRoketFrames + 1;
         }
         break;
       }
       pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
       CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-      fVar21 = (self->pSantaView).y;
+      fVar20 = (self->pSantaView).y;
       self->SantaPartsPos[5].x = (self->pSantaView).x - 87.0;
-      self->SantaPartsPos[5].y = fVar21 + 15.0;
-      dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+      self->SantaPartsPos[5].y = fVar20 + 15.0;
+      dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsMag[5] = dVar25;
-      fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+      self->SantaPartsMag[5] = dVar24;
+      fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsAngle[5] = fVar21;
+      self->SantaPartsAngle[5] = fVar20;
       GetDistancePos_Angle_Distance_
                 (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                  (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-      fVar23 = local_34.field1_0x4;
-      fVar21 = local_34.field0_0x0;
+      fVar22 = local_34.field1_0x4;
+      fVar20 = local_34.field0_0x0;
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_fire_lev1_3_png);
-      _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+      _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                             &cf_RoketAni,0x3dcccccd,&cf_fire_lev1_3_png,&cf_fire_lev1_4_png,
-                             &cf_fire_lev1_5_png,&cf_fire_lev1_4_png,0);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar10);
-      _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                            &cf_RoketAni,0x3dcccccd,&cf_fire_lev1_3_png,&cf_fire_lev1_4_png,
+                            &cf_fire_lev1_5_png,&cf_fire_lev1_4_png,0);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar9);
+      _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
     }
     self->nRoketFrames = self->nRoketFrames + 1;
     break;
   case 2:
-    iVar12 = self->nRoketFrames;
-    if (iVar12 == 1) {
+    iVar11 = self->nRoketFrames;
+    if (iVar11 == 1) {
       pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
       CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-      fVar21 = (self->pSantaView).y;
+      fVar20 = (self->pSantaView).y;
       self->SantaPartsPos[5].x = (self->pSantaView).x - 90.0;
-      self->SantaPartsPos[5].y = fVar21 + 13.0;
-      dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+      self->SantaPartsPos[5].y = fVar20 + 13.0;
+      dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsMag[5] = dVar25;
-      fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+      self->SantaPartsMag[5] = dVar24;
+      fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsAngle[5] = fVar21;
+      self->SantaPartsAngle[5] = fVar20;
       GetDistancePos_Angle_Distance_
                 (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                  (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-      fVar23 = local_34.field1_0x4;
-      fVar21 = local_34.field0_0x0;
+      fVar22 = local_34.field1_0x4;
+      fVar20 = local_34.field0_0x0;
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_fire_lev2_2_png);
-      _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+      _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
     }
     else {
-      if (iVar12 != 2) {
-        if (iVar12 == 0) {
+      if (iVar11 != 2) {
+        if (iVar11 == 0) {
           pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
-          fVar20 = 90.0;
-          fVar19 = 13.0;
+          fVar19 = 90.0;
+          fVar18 = 13.0;
           CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
           CVar5 = self->pSantaView;
-          self->SantaPartsPos[5].x = CVar5.x - fVar20;
-          self->SantaPartsPos[5].y = CVar5.y + fVar19;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          self->SantaPartsPos[5].x = CVar5.x - fVar19;
+          self->SantaPartsPos[5].y = CVar5.y + fVar18;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsMag[5] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[5] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsAngle[5] = fVar21;
+          self->SantaPartsAngle[5] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                      (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-          fVar23 = local_34.field1_0x4;
-          fVar21 = local_34.field0_0x0;
+          fVar22 = local_34.field1_0x4;
+          fVar20 = local_34.field0_0x0;
           pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                          &cf_fire_lev2_1_png);
-          _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+          _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
           CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
-          fVar21 = (self->pSantaView).y;
-          self->SantaPartsPos[7].x = ((self->pSantaView).x - fVar20) + 4.0;
-          self->SantaPartsPos[7].y = fVar21 + fVar19;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          fVar20 = (self->pSantaView).y;
+          self->SantaPartsPos[7].x = ((self->pSantaView).x - fVar19) + 4.0;
+          self->SantaPartsPos[7].y = fVar20 + fVar18;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[7].x,
                                       self->SantaPartsPos[7].y);
-          self->SantaPartsMag[7] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[7] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[7].x,
                                       self->SantaPartsPos[7].y);
-          self->SantaPartsAngle[7] = fVar21;
-          fVar21 = self->SantaPartsAngle[7];
+          self->SantaPartsAngle[7] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
-                     (self->pSantaView).y,fVar21,self->SantaPartsMag[7]);
+                     (self->pSantaView).y,self->SantaPartsAngle[7],self->SantaPartsMag[7]);
           InsertSonicboom_Angle_
-                    ((GameLoop *)self,(GameLoop *)"InsertSonicboom:Angle:",
-                     (char *)local_34.field0_0x0,local_34.field1_0x4,self->fGameAngle,fVar21);
+                    (self,"InsertSonicboom:Angle:",local_34.field0_0x0,local_34.field1_0x4,
+                     self->fGameAngle);
           self->nRoketFrames = self->nRoketFrames + 1;
         }
         break;
       }
       pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
       CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-      fVar21 = (self->pSantaView).y;
+      fVar20 = (self->pSantaView).y;
       self->SantaPartsPos[5].x = (self->pSantaView).x - 90.0;
-      self->SantaPartsPos[5].y = fVar21 + 13.0;
-      dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+      self->SantaPartsPos[5].y = fVar20 + 13.0;
+      dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsMag[5] = dVar25;
-      fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+      self->SantaPartsMag[5] = dVar24;
+      fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsAngle[5] = fVar21;
+      self->SantaPartsAngle[5] = fVar20;
       GetDistancePos_Angle_Distance_
                 (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                  (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-      fVar23 = local_34.field1_0x4;
-      fVar21 = local_34.field0_0x0;
+      fVar22 = local_34.field1_0x4;
+      fVar20 = local_34.field0_0x0;
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_fire_lev2_3_png);
-      _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+      _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                             &cf_RoketAni,0x3dcccccd,&cf_fire_lev2_3_png,&cf_fire_lev2_4_png,
-                             &cf_fire_lev2_5_png,&cf_fire_lev2_4_png,0);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar10);
-      _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                            &cf_RoketAni,0x3dcccccd,&cf_fire_lev2_3_png,&cf_fire_lev2_4_png,
+                            &cf_fire_lev2_5_png,&cf_fire_lev2_4_png,0);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar9);
+      _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
     }
     self->nRoketFrames = self->nRoketFrames + 1;
     break;
   case 3:
   case 4:
   case 5:
-    iVar12 = self->nRoketFrames;
-    if (iVar12 == 1) {
+    iVar11 = self->nRoketFrames;
+    if (iVar11 == 1) {
       pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
       CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-      fVar21 = (self->pSantaView).y;
+      fVar20 = (self->pSantaView).y;
       self->SantaPartsPos[5].x = (self->pSantaView).x - 135.0;
-      self->SantaPartsPos[5].y = fVar21 + 14.0;
-      dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+      self->SantaPartsPos[5].y = fVar20 + 14.0;
+      dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsMag[5] = dVar25;
-      fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+      self->SantaPartsMag[5] = dVar24;
+      fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsAngle[5] = fVar21;
+      self->SantaPartsAngle[5] = fVar20;
       GetDistancePos_Angle_Distance_
                 (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                  (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-      fVar23 = local_34.field1_0x4;
-      fVar21 = local_34.field0_0x0;
+      fVar22 = local_34.field1_0x4;
+      fVar20 = local_34.field0_0x0;
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_fire_lev3_2_png);
-      _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+      _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
     }
     else {
-      if (iVar12 != 2) {
-        if (iVar12 == 0) {
+      if (iVar11 != 2) {
+        if (iVar11 == 0) {
           pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
-          fVar20 = 135.0;
+          fVar19 = 135.0;
           CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-          fVar21 = (self->pSantaView).y;
-          self->SantaPartsPos[5].x = (self->pSantaView).x - fVar20;
-          self->SantaPartsPos[5].y = fVar21 + 14.0;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          fVar20 = (self->pSantaView).y;
+          self->SantaPartsPos[5].x = (self->pSantaView).x - fVar19;
+          self->SantaPartsPos[5].y = fVar20 + 14.0;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsMag[5] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[5] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[5].x,
                                       self->SantaPartsPos[5].y);
-          self->SantaPartsAngle[5] = fVar21;
+          self->SantaPartsAngle[5] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                      (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-          fVar23 = local_34.field1_0x4;
-          fVar21 = local_34.field0_0x0;
+          fVar22 = local_34.field1_0x4;
+          fVar20 = local_34.field0_0x0;
           pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                          &cf_fire_lev3_1_png);
-          _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+          _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
           CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
-          fVar21 = (self->pSantaView).y;
-          self->SantaPartsPos[7].x = ((self->pSantaView).x - fVar20) + 36.0;
-          self->SantaPartsPos[7].y = fVar21 + 12.0;
-          dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+          fVar20 = (self->pSantaView).y;
+          self->SantaPartsPos[7].x = ((self->pSantaView).x - fVar19) + 36.0;
+          self->SantaPartsPos[7].y = fVar20 + 12.0;
+          dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[7].x,
                                       self->SantaPartsPos[7].y);
-          self->SantaPartsMag[7] = dVar25;
-          fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+          self->SantaPartsMag[7] = dVar24;
+          fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                       (self->pSantaView).y,self->SantaPartsPos[7].x,
                                       self->SantaPartsPos[7].y);
-          self->SantaPartsAngle[7] = fVar21;
-          fVar21 = self->SantaPartsAngle[7];
+          self->SantaPartsAngle[7] = fVar20;
           GetDistancePos_Angle_Distance_
                     (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
-                     (self->pSantaView).y,fVar21,self->SantaPartsMag[7]);
+                     (self->pSantaView).y,self->SantaPartsAngle[7],self->SantaPartsMag[7]);
           InsertSonicboom_Angle_
-                    ((GameLoop *)self,(GameLoop *)"InsertSonicboom:Angle:",
-                     (char *)local_34.field0_0x0,local_34.field1_0x4,self->fGameAngle,fVar21);
+                    (self,"InsertSonicboom:Angle:",local_34.field0_0x0,local_34.field1_0x4,
+                     self->fGameAngle);
           self->nRoketFrames = self->nRoketFrames + 1;
         }
         break;
       }
       pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
       CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
-      fVar21 = (self->pSantaView).y;
+      fVar20 = (self->pSantaView).y;
       self->SantaPartsPos[5].x = (self->pSantaView).x - 135.0;
-      self->SantaPartsPos[5].y = fVar21 + 14.0;
-      dVar25 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
+      self->SantaPartsPos[5].y = fVar20 + 14.0;
+      dVar24 = GetMagnitude_Pos2_(self,"GetMagnitude:Pos2:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsMag[5] = dVar25;
-      fVar21 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
+      self->SantaPartsMag[5] = dVar24;
+      fVar20 = GetPointAngle_Pos_(self,"GetPointAngle:Pos:",(self->pSantaView).x,
                                   (self->pSantaView).y,self->SantaPartsPos[5].x,
                                   self->SantaPartsPos[5].y);
-      self->SantaPartsAngle[5] = fVar21;
+      self->SantaPartsAngle[5] = fVar20;
       GetDistancePos_Angle_Distance_
                 (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
                  (self->pSantaView).y,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-      fVar23 = local_34.field1_0x4;
-      fVar21 = local_34.field0_0x0;
+      fVar22 = local_34.field1_0x4;
+      fVar20 = local_34.field0_0x0;
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_fire_lev3_3_png);
-      _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,fVar23);
+      _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,fVar22);
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,6,0x96);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
-                             &cf_RoketAni,0x3dcccccd,&cf_fire_lev3_3_png,&cf_fire_lev3_4_png,
-                             &cf_fire_lev3_5_png,&cf_fire_lev3_4_png,0);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar10);
-      IVar10 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar10);
-      _objc_msgSend((ID)pvVar7,"runAction:",IVar10);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::Animation,"animationWithName:delay:images:",
+                            &cf_RoketAni,0x3dcccccd,&cf_fire_lev3_3_png,&cf_fire_lev3_4_png,
+                            &cf_fire_lev3_5_png,&cf_fire_lev3_4_png,0);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::Animate,"actionWithAnimation:",IVar9);
+      IVar9 = _objc_msgSend((ID)&objc::class_t::RepeatForever,"actionWithAction:",IVar9);
+      _objc_msgSend((ID)pvVar7,"runAction:",IVar9);
     }
     self->nRoketFrames = self->nRoketFrames + 1;
   }
-  pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
+  pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x96);
   fVar19 = 40.0;
-  fVar20 = (self->pSantaView).y + 40.0;
   GetDistancePos_Angle_Distance_
-            (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar20,
-             self->SantaPartsAngle[5],self->SantaPartsMag[5]);
-  fVar23 = local_34.field1_0x4;
-  fVar21 = local_34.field0_0x0;
-  CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
-  CocosNode::setPosition_
-            ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)fVar21,fVar23,fVar20);
-  pCVar8 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x97);
+            (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,
+             (self->pSantaView).y + 40.0,self->SantaPartsAngle[5],self->SantaPartsMag[5]);
+  fVar22 = local_34.field1_0x4;
+  fVar20 = local_34.field0_0x0;
+  CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
+  CocosNode::setPosition_(pCVar6,"setPosition:",fVar20,fVar22);
+  pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x97);
   fVar19 = (self->pSantaView).y + fVar19;
-  fVar23 = self->SantaPartsAngle[6];
-  uVar9 = *(undefined4 *)(self->SantaPartsMag + 6);
-  uVar11 = *(undefined4 *)((int)self->SantaPartsMag + 0x34);
+  fVar22 = self->SantaPartsAngle[6];
+  uVar8 = *(undefined4 *)(self->SantaPartsMag + 6);
+  uVar10 = *(undefined4 *)((int)self->SantaPartsMag + 0x34);
   GetDistancePos_Angle_Distance_
-            (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar19,fVar23,
+            (&local_34,self,"GetDistancePos:Angle:Distance:",(self->pSantaView).x,fVar19,fVar22,
              self->SantaPartsMag[6]);
-  fVar21 = local_34.field1_0x4;
-  CocosNode::setRotation_(pCVar8,"setRotation:",self->fGameAngle);
+  fVar20 = local_34.field1_0x4;
+  CocosNode::setRotation_(pCVar6,"setRotation:",self->fGameAngle);
 LAB_0000eee4:
-  CocosNode::setPosition_
-            ((CocosNode *)pCVar8,(CocosNode *)"setPosition:",(char *)local_34.field0_0x0,fVar21,
-             fVar19);
-  IVar10 = _objc_msgSend((ID)&objc::class_t::Director,"sharedDirector");
-  _objc_msgSend_stret((undefined *)&local_34,IVar10,"displaySize");
+  CocosNode::setPosition_(pCVar6,"setPosition:",local_34.field0_0x0,fVar20);
+  IVar9 = _objc_msgSend((ID)&objc::class_t::Director,"sharedDirector");
+  _objc_msgSend_stret((undefined *)&local_34,IVar9,"displaySize");
   if (self->nGameMode != 4) goto switchD_0000f804_default;
-  iVar12 = self->nGameDropType;
-  if (iVar12 == 2) {
+  iVar11 = self->nGameDropType;
+  if (iVar11 == 2) {
     switch(self->nGameAniFrames) {
     case 0:
-      fVar21 = local_34.field1_0x4;
+      fVar20 = local_34.field1_0x4;
       if (DAT_00176dc0 != 0) {
-        fVar23 = 0.0;
+        fVar22 = 0.0;
         fVar19 = 1.0;
-        uVar9 = 0x3f800000;
-        uVar11 = 0;
+        uVar8 = 0x3f800000;
+        uVar10 = 0;
         _objc_msgSend(_soundEngine,"playSound:channelGroupId:pitch:pan:gain:loop:",0xb,3,0x3f800000,
                       0,0x3f800000,0);
-        fVar21 = local_34.field1_0x4;
+        fVar20 = local_34.field1_0x4;
       }
       self->fGameSpeed = 0.0;
-      pfVar15 = &self->fGameSpeed;
-      if (100.0 <= *pfVar15) {
-        IVar10 = _objc_msgSend((ID)self,"camera",&fGameSpeed,pfVar15,fVar19,fVar23,uVar9,uVar11);
-        _objc_msgSend(IVar10,"setEyeX:eyeY:eyeZ:",0x43200000,0x437a0000,fVar21 / 1.1566);
-        IVar10 = _objc_msgSend((ID)self,"camera");
-        uVar9 = 0x437a0000;
+      pfVar14 = &self->fGameSpeed;
+      if (100.0 <= *pfVar14) {
+        IVar9 = _objc_msgSend((ID)self,"camera",&fGameSpeed,pfVar14,fVar19,fVar22,uVar8,uVar10);
+        _objc_msgSend(IVar9,"setEyeX:eyeY:eyeZ:",0x43200000,0x437a0000,fVar20 / 1.1566);
+        IVar9 = _objc_msgSend((ID)self,"camera");
+        uVar8 = 0x437a0000;
       }
       else {
-        IVar10 = _objc_msgSend((ID)self,"camera",&fGameSpeed,pfVar15,fVar19,fVar23,uVar9,uVar11);
-        _objc_msgSend(IVar10,"setEyeX:eyeY:eyeZ:",0x43200000,0x43760000,fVar21 / 1.1566);
-        IVar10 = _objc_msgSend((ID)self,"camera");
-        uVar9 = 0x43760000;
+        IVar9 = _objc_msgSend((ID)self,"camera",&fGameSpeed,pfVar14,fVar19,fVar22,uVar8,uVar10);
+        _objc_msgSend(IVar9,"setEyeX:eyeY:eyeZ:",0x43200000,0x43760000,fVar20 / 1.1566);
+        IVar9 = _objc_msgSend((ID)self,"camera");
+        uVar8 = 0x43760000;
       }
-      _objc_msgSend(IVar10,"setCenterX:centerY:centerZ:",0x43200000,uVar9,0);
-      IVar10 = _objc_msgSend((ID)self,"camera");
-      _objc_msgSend(IVar10,"setUpX:upY:upZ:",0,0x3f800000,0);
+      _objc_msgSend(IVar9,"setCenterX:centerY:centerZ:",0x43200000,uVar8,0);
+      IVar9 = _objc_msgSend((ID)self,"camera");
+      _objc_msgSend(IVar9,"setUpX:upY:upZ:",0,0x3f800000,0);
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                      &cf_map_dorpsnow_01_png);
       _objc_msgSend((ID)pvVar7,"setPosition:",(self->pSantaView).x,0x42200000);
@@ -4447,8 +4347,8 @@ LAB_0000eee4:
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,9,0xfa1);
       break;
     case 1:
-      IVar10 = _objc_msgSend((ID)self,"camera");
-      _objc_msgSend(IVar10,"restore");
+      IVar9 = _objc_msgSend((ID)self,"camera");
+      _objc_msgSend(IVar9,"restore");
       pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",4000);
       CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
       pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xfa1);
@@ -4507,22 +4407,22 @@ LAB_00013ea0:
     self->nGameAniFrames = self->nGameAniFrames + 1;
     goto switchD_0000f804_default;
   }
-  if (iVar12 != 3) {
-    if (iVar12 != 1) goto switchD_0000f804_default;
+  if (iVar11 != 3) {
+    if (iVar11 != 1) goto switchD_0000f804_default;
     switch(self->nGameAniFrames) {
     case 0:
       if (DAT_00176dc0 != 0) {
-        fVar23 = 0.0;
+        fVar22 = 0.0;
         fVar19 = 1.0;
-        uVar9 = 0x3f800000;
-        uVar11 = 0;
+        uVar8 = 0x3f800000;
+        uVar10 = 0;
         _objc_msgSend(_soundEngine,"playSound:channelGroupId:pitch:pan:gain:loop:",0xc,3,0x3f800000,
                       0,0x3f800000,0);
       }
       self->fGameSpeed = 0.0;
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
-                                     &cf_map_dorpsnow_01_png,&self->fGameSpeed,fVar19,fVar23,uVar9,
-                                     uVar11);
+                                     &cf_map_dorpsnow_01_png,&self->fGameSpeed,fVar19,fVar22,uVar8,
+                                     uVar10);
       _objc_msgSend((ID)pvVar7,"setPosition:",(self->pSantaView).x,0x42200000);
       CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,9,4000);
       pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
@@ -4590,19 +4490,19 @@ LAB_00013ea0:
   switch(self->nGameAniFrames) {
   case 0:
     if (DAT_00176dc0 != 0) {
-      fVar23 = 0.0;
-      uVar9 = 0x3f800000;
-      uVar11 = 0;
+      fVar22 = 0.0;
+      uVar8 = 0x3f800000;
+      uVar10 = 0;
       _objc_msgSend(_soundEngine,"playSound:channelGroupId:pitch:pan:gain:loop:",0xd,3,0x3f800000,0,
                     0x3f800000,0);
     }
-    IVar10 = _objc_msgSend((ID)self,"camera");
-    _objc_msgSend(IVar10,"setEyeX:eyeY:eyeZ:",0x43200000,0x43720000,local_34.field1_0x4 / 1.1566,
-                  fVar23,uVar9,uVar11);
-    IVar10 = _objc_msgSend((ID)self,"camera");
-    _objc_msgSend(IVar10,"setCenterX:centerY:centerZ:",0x43200000,0x43720000,0);
-    IVar10 = _objc_msgSend((ID)self,"camera");
-    _objc_msgSend(IVar10,"setUpX:upY:upZ:",0,0x3f800000,0);
+    IVar9 = _objc_msgSend((ID)self,"camera");
+    _objc_msgSend(IVar9,"setEyeX:eyeY:eyeZ:",0x43200000,0x43720000,local_34.field1_0x4 / 1.1566,
+                  fVar22,uVar8,uVar10);
+    IVar9 = _objc_msgSend((ID)self,"camera");
+    _objc_msgSend(IVar9,"setCenterX:centerY:centerZ:",0x43200000,0x43720000,0);
+    IVar9 = _objc_msgSend((ID)self,"camera");
+    _objc_msgSend(IVar9,"setUpX:upY:upZ:",0,0x3f800000,0);
     _gMapDropsnow = 0x1004;
     DAT_00176700 = (self->pWorldXY).x + (self->pSantaView).x;
     DAT_00176704 = 40.0;
@@ -4619,8 +4519,8 @@ LAB_00013ea0:
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,9,DAT_00176708);
     break;
   case 1:
-    IVar10 = _objc_msgSend((ID)self,"camera");
-    _objc_msgSend(IVar10,"restore");
+    IVar9 = _objc_msgSend((ID)self,"camera");
+    _objc_msgSend(IVar9,"restore");
     pvVar7 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",DAT_00176708);
     CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar7,'\x01');
     pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
@@ -4671,38 +4571,38 @@ LAB_00013ea0:
 switchD_000112b0_default:
   if (0 < self->nGameAniFrames) {
     if (self->nGameDropSlideNow < self->nGameDropSlideCnt) {
-      fVar21 = self->fGameSpeed;
-      fVar23 = fVar21 / 5.0;
-      fVar20 = self->fGameAngle;
-      uVar18 = uVar18 & 0xfffffff;
-      uVar22 = uVar18 | (uint)(fVar20 < 25.0) << 0x1f | (uint)(fVar20 == 25.0) << 0x1e;
-      bVar4 = (byte)(uVar22 >> 0x18);
-      if (((!(bool)(bVar4 >> 6 & 1) && (bool)(bVar4 >> 7) == NAN(fVar20)) &&
-          (uVar22 = uVar18 | (uint)(fVar20 < 45.0) << 0x1f, SUB41(uVar22 >> 0x1f,0))) &&
-         (uVar22 = uVar18 | (uint)(fVar21 < 80.0) << 0x1f | (uint)(fVar21 == 80.0) << 0x1e,
-         bVar4 = (byte)(uVar22 >> 0x18),
-         !(bool)(bVar4 >> 6 & 1) && (bool)(bVar4 >> 7) == NAN(fVar21))) {
-        uVar22 = uVar18 | (uint)(fVar20 < 35.0) << 0x1f;
-        if (SUB41(uVar22 >> 0x1f,0)) {
-          fVar23 = fVar23 + (25.0 - (35.0 - fVar20));
+      fVar20 = self->fGameSpeed;
+      fVar22 = fVar20 / 5.0;
+      fVar19 = self->fGameAngle;
+      uVar17 = uVar17 & 0xfffffff;
+      uVar21 = uVar17 | (uint)(fVar19 < 25.0) << 0x1f | (uint)(fVar19 == 25.0) << 0x1e;
+      bVar4 = (byte)(uVar21 >> 0x18);
+      if (((!(bool)(bVar4 >> 6 & 1) && (bool)(bVar4 >> 7) == NAN(fVar19)) &&
+          (uVar21 = uVar17 | (uint)(fVar19 < 45.0) << 0x1f, SUB41(uVar21 >> 0x1f,0))) &&
+         (uVar21 = uVar17 | (uint)(fVar20 < 80.0) << 0x1f | (uint)(fVar20 == 80.0) << 0x1e,
+         bVar4 = (byte)(uVar21 >> 0x18),
+         !(bool)(bVar4 >> 6 & 1) && (bool)(bVar4 >> 7) == NAN(fVar20))) {
+        uVar21 = uVar17 | (uint)(fVar19 < 35.0) << 0x1f;
+        if (SUB41(uVar21 >> 0x1f,0)) {
+          fVar22 = fVar22 + (25.0 - (35.0 - fVar19));
         }
         else {
-          fVar23 = fVar23 + (25.0 - (fVar20 - 35.0));
+          fVar22 = fVar22 + (25.0 - (fVar19 - 35.0));
         }
       }
-      fVar21 = fVar23 + (self->pSantaView).x;
-      uVar22 = uVar22 & 0xfffffff | (uint)(fVar21 < 350.0) << 0x1f;
-      if (SUB41(uVar22 >> 0x1f,0)) {
-        (self->pSantaView).x = fVar21;
+      fVar20 = fVar22 + (self->pSantaView).x;
+      uVar21 = uVar21 & 0xfffffff | (uint)(fVar20 < 350.0) << 0x1f;
+      if (SUB41(uVar21 >> 0x1f,0)) {
+        (self->pSantaView).x = fVar20;
       }
       else {
-        (self->pWorldXY).x = fVar23 + (self->pWorldXY).x;
+        (self->pWorldXY).x = fVar22 + (self->pWorldXY).x;
       }
-      fVar21 = (float)VectorSignedToFloat(self->nDecelerateSpeed,(byte)(uVar22 >> 0x16) & 3);
-      self->fGameSpeed = self->fGameSpeed - fVar21;
-      self->fGameSkiddedDistance = fVar23 / 1200.0 + self->fGameSkiddedDistance;
-      uVar18 = _rand();
-      if ((uVar18 & 1) == 0) {
+      fVar20 = (float)VectorSignedToFloat(self->nDecelerateSpeed,(byte)(uVar21 >> 0x16) & 3);
+      self->fGameSpeed = self->fGameSpeed - fVar20;
+      self->fGameSkiddedDistance = fVar22 / 1200.0 + self->fGameSkiddedDistance;
+      uVar17 = _rand();
+      if ((uVar17 & 1) == 0) {
         pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                        &cf_map_dorpsnow_slide_last_02_png);
       }
@@ -4710,48 +4610,48 @@ switchD_000112b0_default:
         pvVar7 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
                                        &cf_map_dorpsnow_slide_last_01_png);
       }
-      iVar12 = self->nGameDropSlideNow;
-      if (iVar12 == self->nGameDropSlideCnt + -1) {
-        (&DAT_00176714)[iVar12 * 3] = self->nGameDropSlideCnt + 0x1005;
-        iVar12 = self->nGameDropSlideNow + 2;
-        (&DAT_00176700)[iVar12 * 3] = (self->pWorldXY).x + (self->pSantaView).x + 40.0;
-        (&DAT_00176704)[iVar12 * 3] = 36.0;
-        iVar12 = self->nGameDropSlideNow + 2;
-        uVar9 = (&DAT_00176704)[iVar12 * 3];
-        fVar21 = (&DAT_00176700)[iVar12 * 3] - (self->pWorldXY).x;
+      iVar11 = self->nGameDropSlideNow;
+      if (iVar11 == self->nGameDropSlideCnt + -1) {
+        (&DAT_00176714)[iVar11 * 3] = self->nGameDropSlideCnt + 0x1005;
+        iVar11 = self->nGameDropSlideNow + 2;
+        (&DAT_00176700)[iVar11 * 3] = (self->pWorldXY).x + (self->pSantaView).x + 40.0;
+        (&DAT_00176704)[iVar11 * 3] = 36.0;
+        iVar11 = self->nGameDropSlideNow + 2;
+        uVar8 = (&DAT_00176704)[iVar11 * 3];
+        fVar20 = (&DAT_00176700)[iVar11 * 3] - (self->pWorldXY).x;
       }
       else {
-        (&DAT_00176714)[iVar12 * 3] = iVar12 + 0x1006;
-        iVar16 = self->nGameDropSlideNow + 2;
-        fVar21 = (self->pWorldXY).x + (self->pSantaView).x + 30.0;
-        iVar12 = _rand();
-        uVar9 = VectorSignedToFloat(iVar12 % 10 + 0x14,(byte)(uVar22 >> 0x16) & 3);
-        (&DAT_00176700)[iVar16 * 3] = fVar21;
-        (&DAT_00176704)[iVar16 * 3] = (float)uVar9;
-        iVar12 = self->nGameDropSlideNow + 2;
-        uVar9 = (&DAT_00176704)[iVar12 * 3];
-        fVar21 = (&DAT_00176700)[iVar12 * 3] - (self->pWorldXY).x;
+        (&DAT_00176714)[iVar11 * 3] = iVar11 + 0x1006;
+        iVar15 = self->nGameDropSlideNow + 2;
+        fVar20 = (self->pWorldXY).x + (self->pSantaView).x + 30.0;
+        iVar11 = _rand();
+        uVar8 = VectorSignedToFloat(iVar11 % 10 + 0x14,(byte)(uVar21 >> 0x16) & 3);
+        (&DAT_00176700)[iVar15 * 3] = fVar20;
+        (&DAT_00176704)[iVar15 * 3] = (float)uVar8;
+        iVar11 = self->nGameDropSlideNow + 2;
+        uVar8 = (&DAT_00176704)[iVar11 * 3];
+        fVar20 = (&DAT_00176700)[iVar11 * 3] - (self->pWorldXY).x;
       }
-      _objc_msgSend((ID)pvVar7,"setPosition:",fVar21,uVar9);
-      fVar21 = (float)(&DAT_00176714)[self->nGameDropSlideNow * 3];
-      CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar7,7,(int)fVar21);
+      _objc_msgSend((ID)pvVar7,"setPosition:",fVar20,uVar8);
+      CocosNode::addChild_z_tag_
+                ((CocosNode *)self,"addChild:z:tag:",pvVar7,7,
+                 (&DAT_00176714)[self->nGameDropSlideNow * 3]);
       pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",_gMapDropsnow);
       CocosNode::setPosition_
-                (pCVar6,(CocosNode *)"setPosition:",(char *)(DAT_00176700 - (self->pWorldXY).x),
-                 DAT_00176704 - (self->pWorldXY).y,fVar21);
+                (pCVar6,"setPosition:",DAT_00176700 - (self->pWorldXY).x,
+                 DAT_00176704 - (self->pWorldXY).y);
       if (2 < self->nGameDropSlideNow + 2) {
-        puVar17 = &_gMapDropsnow;
-        iVar12 = 2;
+        puVar16 = &_gMapDropsnow;
+        iVar11 = 2;
         do {
-          pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",puVar17[6]);
-          puVar2 = (undefined8 *)(puVar17 + 7);
-          iVar12 = iVar12 + 1;
-          puVar17 = puVar17 + 3;
+          pCVar6 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",puVar16[6]);
+          puVar2 = (undefined8 *)(puVar16 + 7);
+          iVar11 = iVar11 + 1;
+          puVar16 = puVar16 + 3;
           CocosNode::setPosition_
-                    (pCVar6,(CocosNode *)"setPosition:",
-                     (char *)((float)*puVar2 - (self->pWorldXY).x),
-                     (float)((ulonglong)*puVar2 >> 0x20) - (self->pWorldXY).y,fVar21);
-        } while (iVar12 < self->nGameDropSlideNow + 2);
+                    (pCVar6,"setPosition:",(float)*puVar2 - (self->pWorldXY).x,
+                     (float)((ulonglong)*puVar2 >> 0x20) - (self->pWorldXY).y);
+        } while (iVar11 < self->nGameDropSlideNow + 2);
       }
       self->nGameDropSlideNow = self->nGameDropSlideNow + 1;
     }
@@ -5813,100 +5713,94 @@ void GameLoop::ShowInputWindow(GameLoop *self,char *_cmd)
 void GameLoop::GameUILoop(GameLoop *self,char *_cmd)
 
 {
-  CocosNode *this;
-  CocosNode *self_00;
-  void *pvVar1;
-  ID IVar2;
+  CocosNode *pCVar1;
+  void *pvVar2;
+  ID IVar3;
   uint in_fpscr;
   undefined4 in_cr8;
-  float fVar3;
-  int iVar4;
-  undefined4 uVar5;
-  float fVar6;
-  float in_stack_ffffffb8;
-  undefined4 uVar7;
-  void *pvVar8;
+  float fVar4;
+  int iVar5;
+  undefined4 uVar6;
+  float fVar7;
+  undefined4 uVar8;
+  void *pvVar9;
   undefined1 auStack_2c [12];
   
   coprocessor_store(0xb,in_cr8,auStack_2c);
-  this = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x5dc);
-  CocosNode::setPosition_
-            (this,(CocosNode *)"setPosition:",(char *)(self->GameuiBoardPos).x,
-             (self->GameuiBoardPos).y,in_stack_ffffffb8);
-  uVar5 = VectorFloatToSigned((double)self->fGameSpeed / -1.66,3);
-  self_00 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x5dd);
-  fVar6 = (float)VectorSignedToFloat(uVar5,(byte)(in_fpscr >> 0x16) & 3);
-  CocosNode::setPosition_
-            ((CocosNode *)self_00,(CocosNode *)"setPosition:",(char *)(self->GameuiSpeedPos).x,
-             (self->GameuiSpeedPos).y,in_stack_ffffffb8);
-  CocosNode::setRotation_(self_00,"setRotation:",fVar6);
-  pvVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x5de);
-  CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar1,'\x01');
-  pvVar1 = (void *)_objc_msgSend((ID)&objc::class_t::AtlasSpriteManager,
+  pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x5dc);
+  CocosNode::setPosition_(pCVar1,"setPosition:",(self->GameuiBoardPos).x,(self->GameuiBoardPos).y);
+  uVar6 = VectorFloatToSigned((double)self->fGameSpeed / -1.66,3);
+  pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x5dd);
+  fVar7 = (float)VectorSignedToFloat(uVar6,(byte)(in_fpscr >> 0x16) & 3);
+  CocosNode::setPosition_(pCVar1,"setPosition:",(self->GameuiSpeedPos).x,(self->GameuiSpeedPos).y);
+  CocosNode::setRotation_(pCVar1,"setRotation:",fVar7);
+  pvVar2 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x5de);
+  CocosNode::removeChild_cleanup_((CocosNode *)self,"removeChild:cleanup:",pvVar2,'\x01');
+  pvVar2 = (void *)_objc_msgSend((ID)&objc::class_t::AtlasSpriteManager,
                                  "spriteManagerWithFile:capacity:",&cf_gameui_height_png,2);
-  CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar1,9,0x5de);
-  uVar5 = 0x43c80000;
-  iVar4 = (int)(self->fGameHeight * -4.0 + 400.0);
-  if (iVar4 < 0) {
-    uVar5 = 0;
+  CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",pvVar2,9,0x5de);
+  uVar6 = 0x43c80000;
+  iVar5 = (int)(self->fGameHeight * -4.0 + 400.0);
+  if (iVar5 < 0) {
+    uVar6 = 0;
   }
-  else if (iVar4 < 0x191) {
-    uVar5 = VectorSignedToFloat(iVar4,(byte)(in_fpscr >> 0x16) & 3);
+  else if (iVar5 < 0x191) {
+    uVar6 = VectorSignedToFloat(iVar5,(byte)(in_fpscr >> 0x16) & 3);
   }
-  fVar6 = 0.0;
-  uVar7 = 0x42a00000;
-  pvVar8 = pvVar1;
-  IVar2 = _objc_msgSend((ID)&objc::class_t::AtlasSprite,"spriteWithRect:spriteManager:",0,uVar5,
-                        0x41d00000,0x42a00000,pvVar1);
-  _objc_msgSend(IVar2,"setPosition:",(self->GameuiHeightPos).x,(self->GameuiHeightPos).y);
-  _objc_msgSend((ID)pvVar1,"addChild:",IVar2);
+  fVar7 = 0.0;
+  uVar8 = 0x42a00000;
+  pvVar9 = pvVar2;
+  IVar3 = _objc_msgSend((ID)&objc::class_t::AtlasSprite,"spriteWithRect:spriteManager:",0,uVar6,
+                        0x41d00000,0x42a00000,pvVar2);
+  _objc_msgSend(IVar3,"setPosition:",(self->GameuiHeightPos).x,(self->GameuiHeightPos).y);
+  _objc_msgSend((ID)pvVar2,"addChild:",IVar3);
   if (self->nGameInfotextCnt < 0) {
-    uVar5 = (undefined4)((ulonglong)(double)self->fGameFlyTime >> 0x20);
-    IVar2 = NSString::stringWithFormat_
+    uVar6 = (undefined4)((ulonglong)(double)self->fGameFlyTime >> 0x20);
+    IVar3 = NSString::stringWithFormat_
                       ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_FlightDuration___1f,
-                       SUB84((double)self->fGameFlyTime,0),uVar5);
-    _objc_msgSend((ID)self->laGameInfo2[0],"setString:",IVar2,&PTR_s_setString__0013f9fc,uVar5,uVar7
-                  ,pvVar8);
-    _objc_msgSend((ID)self->laGameInfo2[2],"setString:",IVar2);
-    fVar3 = self->fGameFlyTime;
-    if (1000.0 <= fVar3) {
-      fVar6 = 15.0;
+                       SUB84((double)self->fGameFlyTime,0),uVar6);
+    _objc_msgSend((ID)self->laGameInfo2[0],"setString:",IVar3,&PTR_s_setString__0013f9fc,uVar6,uVar8
+                  ,pvVar9);
+    _objc_msgSend((ID)self->laGameInfo2[2],"setString:",IVar3);
+    fVar4 = self->fGameFlyTime;
+    if (1000.0 <= fVar4) {
+      fVar7 = 15.0;
     }
-    else if (100.0 <= fVar3) {
-      fVar6 = 10.0;
+    else if (100.0 <= fVar4) {
+      fVar7 = 10.0;
     }
-    else if (10.0 <= fVar3) {
-      fVar6 = 5.0;
+    else if (10.0 <= fVar4) {
+      fVar7 = 5.0;
     }
-    _objc_msgSend((ID)self->laGameInfo2[0],"setPosition:",fVar6 + self->GameInfoPos[0].x,
+    _objc_msgSend((ID)self->laGameInfo2[0],"setPosition:",fVar7 + self->GameInfoPos[0].x,
                   self->GameInfoPos[0].y);
-    _objc_msgSend((ID)self->laGameInfo2[2],"setPosition:",fVar6 + self->GameInfoPos[0].x + 2.0,
+    _objc_msgSend((ID)self->laGameInfo2[2],"setPosition:",fVar7 + self->GameInfoPos[0].x + 2.0,
                   self->GameInfoPos[0].y - 3.0);
-    IVar2 = NSString::stringWithFormat_
+    IVar3 = NSString::stringWithFormat_
                       ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf_Distance___2f,
                        SUB84((double)self->fGameDistance,0),
                        (int)((ulonglong)(double)self->fGameDistance >> 0x20));
-    _objc_msgSend((ID)self->laGameInfo2[1],"setString:",IVar2);
-    _objc_msgSend((ID)self->laGameInfo2[3],"setString:",IVar2);
-    fVar6 = self->fGameDistance;
-    if (10000.0 <= fVar6) {
-      fVar3 = 20.0;
+    _objc_msgSend((ID)self->laGameInfo2[1],"setString:",IVar3);
+    _objc_msgSend((ID)self->laGameInfo2[3],"setString:",IVar3);
+    fVar7 = self->fGameDistance;
+    if (10000.0 <= fVar7) {
+      fVar4 = 20.0;
     }
-    else if (1000.0 <= fVar6) {
-      fVar3 = 15.0;
+    else if (1000.0 <= fVar7) {
+      fVar4 = 15.0;
     }
-    else if (100.0 <= fVar6) {
-      fVar3 = 10.0;
+    else if (100.0 <= fVar7) {
+      fVar4 = 10.0;
     }
     else {
-      fVar3 = 5.0;
-      if (fVar6 < 10.0) {
-        fVar3 = 0.0;
+      fVar4 = 5.0;
+      if (fVar7 < 10.0) {
+        fVar4 = 0.0;
       }
     }
-    _objc_msgSend((ID)self->laGameInfo2[1],"setPosition:",fVar3 + self->GameInfoPos[1].x,
+    _objc_msgSend((ID)self->laGameInfo2[1],"setPosition:",fVar4 + self->GameInfoPos[1].x,
                   self->GameInfoPos[1].y);
-    _objc_msgSend((ID)self->laGameInfo2[3],"setPosition:",fVar3 + self->GameInfoPos[1].x + 2.0,
+    _objc_msgSend((ID)self->laGameInfo2[3],"setPosition:",fVar4 + self->GameInfoPos[1].x + 2.0,
                   self->GameInfoPos[1].y - 3.0);
     self->nGameInfotextCnt = 2;
   }

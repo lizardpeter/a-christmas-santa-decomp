@@ -377,22 +377,21 @@ char FBSession::isConnected(FBSession *self,char *_cmd)
 
 /* Function Stack Size: 0x1c bytes */
 
-void __thiscall
-FBSession::begin_sessionKey_sessionSecret_expires_
-          (FBSession *this,FBSession *self,char *_cmd,ulonglong a1,void *a2,void *a3,void *a4)
+void FBSession::begin_sessionKey_sessionSecret_expires_
+               (FBSession *self,char *_cmd,ulonglong a1,void *a2,void *a3,void *a4)
 
 {
-  ID IVar1;
+  void *pvVar1;
   
-  *(char **)(this + 0x14) = _cmd;
-  *(void **)(this + 0x18) = a2;
-  IVar1 = _objc_msgSend((ID)a1,"copy");
-  *(ID *)(this + 0x1c) = IVar1;
-  IVar1 = _objc_msgSend(a1._4_4_,"copy");
-  *(ID *)(this + 0x20) = IVar1;
-  IVar1 = _objc_msgSend((ID)a3,"retain");
-  *(ID *)(this + 0x24) = IVar1;
-  save((FBSession *)this,"save");
+  *(void **)&self->_uid = a2;
+  *(void **)((int)&self->_uid + 4) = a3;
+  pvVar1 = (void *)_objc_msgSend((ID)a1,"copy");
+  self->_sessionKey = pvVar1;
+  pvVar1 = (void *)_objc_msgSend(a1._4_4_,"copy");
+  self->_sessionSecret = pvVar1;
+  pvVar1 = (void *)_objc_msgSend((ID)a4,"retain");
+  self->_expirationDate = pvVar1;
+  save(self,"save");
   return;
 }
 

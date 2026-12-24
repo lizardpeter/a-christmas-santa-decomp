@@ -558,21 +558,18 @@ bool OFNotificationView::canReceiveCallbacksNow(OFNotificationView *self,char *_
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-OFNotificationView::hitTest_withEvent_
-          (OFNotificationView *this,OFNotificationView *self,char *_cmd,float a1_0,float a1_1,
-          void *a2)
+void * OFNotificationView::hitTest_withEvent_
+                 (OFNotificationView *self,char *_cmd,float a1_0,float a1_1,void *a2)
 
 {
   OFNotificationView *pOVar1;
   objc_super oStack_18;
   
   oStack_18.super_class = &objc::class_t::OFNotificationView;
-  oStack_18.receiver = (ID)this;
-  pOVar1 = (OFNotificationView *)_objc_msgSendSuper2(&oStack_18,"hitTest:withEvent:",_cmd,a1_0,a1_1)
-  ;
-  if (pOVar1 == this) {
-    _objc_msgSend(*(ID *)(pOVar1 + 0x30),"respondToInput");
+  oStack_18.receiver = (ID)self;
+  pOVar1 = (OFNotificationView *)_objc_msgSendSuper2(&oStack_18,"hitTest:withEvent:",a1_0,a1_1,a2);
+  if (pOVar1 == self) {
+    _objc_msgSend((ID)pOVar1->mInputResponse,"respondToInput");
   }
   return pOVar1;
 }

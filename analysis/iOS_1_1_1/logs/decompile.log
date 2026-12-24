@@ -1,16 +1,16 @@
-2026-12-23 20:47:14 INFO  (LoggingInitialization) Using log config file: jar:file:/home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
-2026-12-23 20:47:14 INFO  (LoggingInitialization) Using log file: build/ghidra/iOS_1_1_1/raw/decompile.log  
-2026-12-23 20:47:14 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
-2026-12-23 20:47:14 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
-2026-12-23 20:47:14 INFO  (ClassSearcher) Searching for classes...  
-2026-12-23 20:47:15 INFO  (ClassSearcher) Class search complete (1331 ms)  
-2026-12-23 20:47:15 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
-2026-12-23 20:47:15 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
-2026-12-23 20:47:15 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
-2026-12-23 20:47:15 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
-2026-12-23 20:47:16 INFO  (AnalyzeHeadless) Headless startup complete (2797 ms)  
-2026-12-23 20:47:16 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
-2026-12-23 20:47:16 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+2026-12-23 21:19:21 INFO  (LoggingInitialization) Using log config file: jar:file:/home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-23 21:19:21 INFO  (LoggingInitialization) Using log file: build/ghidra/iOS_1_1_1/raw/decompile.log  
+2026-12-23 21:19:21 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-23 21:19:21 INFO  (Preferences) Loading user preferences: /root/.config/ghidra/ghidra_12.1.4_PUBLIC/preferences  
+2026-12-23 21:19:21 INFO  (ClassSearcher) Searching for classes...  
+2026-12-23 21:19:22 INFO  (ClassSearcher) Class search complete (989 ms)  
+2026-12-23 21:19:22 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-23 21:19:22 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-23 21:19:22 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-23 21:19:22 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-12-23 21:19:23 INFO  (AnalyzeHeadless) Headless startup complete (2387 ms)  
+2026-12-23 21:19:23 INFO  (ClassSearcher) Class searcher loaded 59 extension points (20 false positives)  
+2026-12-23 21:19:23 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
     /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/SystemEmulation/ghidra_scripts
     /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/BytePatterns/ghidra_scripts
     /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/BSim/ghidra_scripts
@@ -34,17 +34,17 @@
     /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/VersionTracking/ghidra_scripts
     /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Processors/JVM/ghidra_scripts
     /home/claude/ghidra/ghidra_12.1.4_PUBLIC/Ghidra/Features/WildcardAssembler/ghidra_scripts  
-2026-12-23 20:47:16 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
-2026-12-23 20:47:16 INFO  (HeadlessAnalyzer) Opening existing project: /home/claude/a-christmas-santa-decomp/build/ghidra/iOS_1_1_1/proj/santa  
-2026-12-23 20:47:16 INFO  (HeadlessProject) Opening project: /home/claude/a-christmas-santa-decomp/build/ghidra/iOS_1_1_1/proj/santa  
-2026-12-23 20:47:18 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /iOS_1_1_1.macho  
-2026-12-23 20:47:19 INFO  (HeadlessAnalyzer) REPORT: Execute script: Decompile.java 'build/ghidra/iOS_1_1_1/raw/decomp-0.jsonl' '0' '1' '90'   
-2026-12-23 20:47:19 INFO  (HeadlessAnalyzer) SCRIPT: /home/claude/a-christmas-santa-decomp/tools/ghidra/Decompile.java  
-2026-12-23 20:47:33 INFO  (GhidraScript) Decompile.java> shard 0: 1000 ok, 0 failed, 14s  
-2026-12-23 20:47:41 INFO  (GhidraScript) Decompile.java> shard 0: 2000 ok, 0 failed, 21s  
-2026-12-23 20:47:43 WARN  (DecompileCallback) Decompiling 00086734, pcode error at 000868b4: Unable to resolve constructor at 000868b4  
-2026-12-23 20:47:50 INFO  (GhidraScript) Decompile.java> shard 0: 3000 ok, 0 failed, 31s  
-2026-12-23 20:47:58 INFO  (GhidraScript) Decompile.java> shard 0: 4000 ok, 0 failed, 38s  
-2026-12-23 20:48:06 INFO  (GhidraScript) Decompile.java> shard 0: 5000 ok, 0 failed, 47s  
-2026-12-23 20:48:15 INFO  (GhidraScript) Decompile.java> shard 0: 6000 ok, 0 failed, 55s  
-2026-12-23 20:48:21 INFO  (GhidraScript) Decompile.java> shard 0 done: 6752 ok, 0 failed  
+2026-12-23 21:19:23 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-23 21:19:23 INFO  (HeadlessAnalyzer) Opening existing project: /home/claude/a-christmas-santa-decomp/build/ghidra/iOS_1_1_1/proj/santa  
+2026-12-23 21:19:23 INFO  (HeadlessProject) Opening project: /home/claude/a-christmas-santa-decomp/build/ghidra/iOS_1_1_1/proj/santa  
+2026-12-23 21:19:25 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /iOS_1_1_1.macho  
+2026-12-23 21:19:25 INFO  (HeadlessAnalyzer) REPORT: Execute script: Decompile.java 'build/ghidra/iOS_1_1_1/raw/decomp-0.jsonl' '0' '1' '90'   
+2026-12-23 21:19:25 INFO  (HeadlessAnalyzer) SCRIPT: /home/claude/a-christmas-santa-decomp/tools/ghidra/Decompile.java  
+2026-12-23 21:19:39 INFO  (GhidraScript) Decompile.java> shard 0: 1000 ok, 0 failed, 13s  
+2026-12-23 21:19:46 INFO  (GhidraScript) Decompile.java> shard 0: 2000 ok, 0 failed, 19s  
+2026-12-23 21:19:48 WARN  (DecompileCallback) Decompiling 00086734, pcode error at 000868b4: Unable to resolve constructor at 000868b4  
+2026-12-23 21:19:55 INFO  (GhidraScript) Decompile.java> shard 0: 3000 ok, 0 failed, 29s  
+2026-12-23 21:20:02 INFO  (GhidraScript) Decompile.java> shard 0: 4000 ok, 0 failed, 36s  
+2026-12-23 21:20:10 INFO  (GhidraScript) Decompile.java> shard 0: 5000 ok, 0 failed, 44s  
+2026-12-23 21:20:18 INFO  (GhidraScript) Decompile.java> shard 0: 6000 ok, 0 failed, 52s  
+2026-12-23 21:20:24 INFO  (GhidraScript) Decompile.java> shard 0 done: 6752 ok, 0 failed  

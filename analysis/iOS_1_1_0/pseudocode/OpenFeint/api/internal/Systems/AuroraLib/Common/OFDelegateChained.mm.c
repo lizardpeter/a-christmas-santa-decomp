@@ -65,15 +65,13 @@ void OFDelegateChained::invokeWith_(OFDelegateChained *self,char *_cmd,void *a1)
 
 /* Function Stack Size: 0x14 bytes */
 
-void __thiscall
-OFDelegateChained::invokeWith_andDelay_
-          (OFDelegateChained *this,OFDelegateChained *self,char *_cmd,void *a1,double a2)
+void OFDelegateChained::invokeWith_andDelay_(OFDelegateChained *self,char *_cmd,void *a1,double a2)
 
 {
   undefined4 unaff_r7;
   undefined4 in_lr;
   
-  OFDelegate::invoke((NSObject *)(this + 4),(double)CONCAT44(in_lr,unaff_r7));
+  OFDelegate::invoke((NSObject *)&self->mChainedDelegate,(double)CONCAT44(in_lr,unaff_r7));
   return;
 }
 

@@ -22,25 +22,25 @@
     },
     {
       "file": "santa/functions-iOS_1_1_1.jsonl",
-      "sha256": "df1b16a2a0dfd96988c4098ed8a8553617d1aa7e73f4f224d13fa4b78276d542",
+      "sha256": "0f8049db8034259da6dc740b58e733dd10da358535b2cce9edbbcc55b431d4d4",
       "rows": 7563,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) WITH fn, r WHERE r.source <> '' MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[:DEFINED_IN]->(sf)"
     },
     {
       "file": "santa/functions-iOS_1_1_0.jsonl",
-      "sha256": "b228907ae5072e95530926c816fcf7550f2712eff3706f2775da069af1e8c9bc",
+      "sha256": "cc9b1730ff1827f51ff08e993f6eebd199220a3e60a23ab3063d281a0b06d7eb",
       "rows": 6071,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (b:Build {id:r.build}) MERGE (fn:Function {key:r.key}) SET fn.name = coalesce(fn.name, r.name), fn.symbol = r.symbol MERGE (fi:FunctionInstance {id:r.id}) SET fi.build=r.build, fi.va=r.va, fi.size=r.size, fi.status=r.status, fi.type=r.type, fi.src=r.src, fi.bytes_sha256=r.sha MERGE (fi)-[:INSTANCE_OF]->(fn) MERGE (fi)-[:IN_BUILD]->(b) WITH fn, r WHERE r.source <> '' MATCH (sf:SourceFile {path:r.source}) MERGE (fn)-[:DEFINED_IN]->(sf)"
     },
     {
       "file": "santa/calls-iOS_1_1_1.jsonl",
-      "sha256": "c61d643c898375384615038029b04113e9eb25840c89dfbe76238b987490b823",
+      "sha256": "c1e308d4ec88e0ee50a606798e1a81ea9cda13d0f1ae97d2f2af743e478a1f70",
       "rows": 14638,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
     },
     {
       "file": "santa/calls-iOS_1_1_0.jsonl",
-      "sha256": "27c320ff69d4ad1736c8a6a2c2150e2906e16e35b6289fff9e0168a1e8cd774b",
+      "sha256": "40d8d1c3ee348b468607b883def143375d4ad89d556a0e1b099f4d66b002b086",
       "rows": 11648,
       "cypher": "UNWIND {{ROWS}} AS r MATCH (a:FunctionInstance {id:r.caller}) MATCH (c:FunctionInstance {id:r.callee}) MERGE (a)-[e:CALLS]->(c) SET e.kind=r.kind"
     }

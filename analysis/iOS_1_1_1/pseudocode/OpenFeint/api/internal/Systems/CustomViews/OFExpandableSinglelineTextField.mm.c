@@ -4,8 +4,7 @@
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-OFTextView::setContentSize_(OFTextView *this,OFTextView *self,char *_cmd,float a1_0,float a1_1)
+void OFTextView::setContentSize_(OFTextView *self,char *_cmd,float a1_0,float a1_1)
 
 {
   float fVar1;
@@ -15,11 +14,11 @@ OFTextView::setContentSize_(OFTextView *this,OFTextView *self,char *_cmd,float a
   undefined1 auStack_1c [12];
   
   coprocessor_store(0xb,in_cr8,auStack_1c);
-  fVar2 = *(float *)(this + 0x160);
-  fVar1 = (float)_floorf(a1_0 / fVar2);
+  fVar2 = self->lineHeight;
+  fVar1 = (float)_floorf(a1_1 / fVar2);
   local_24.super_class = &objc::class_t::OFTextView;
-  local_24.receiver = (ID)this;
-  _objc_msgSendSuper2(&local_24,"setContentSize:",_cmd,fVar2 * fVar1);
+  local_24.receiver = (ID)self;
+  _objc_msgSendSuper2(&local_24,"setContentSize:",a1_0,fVar2 * fVar1);
   coprocessor_load(0xb,in_cr8,auStack_1c);
   return;
 }
@@ -169,13 +168,10 @@ void OFExpandableSinglelineTextField::setText_
                (OFExpandableSinglelineTextField *self,char *_cmd,void *a1)
 
 {
-  void *unaff_r4;
-  
   _objc_msgSend((ID)self->internalTextView,"setText:");
   textView_shouldChangeTextInRange_replacementText_
-            ((OFExpandableSinglelineTextField *)self,
-             (OFExpandableSinglelineTextField *)"textView:shouldChangeTextInRange:replacementText:",
-             (char *)self->internalTextView,(void *)0x0,0,0x17abc0,unaff_r4);
+            (self,"textView:shouldChangeTextInRange:replacementText:",self->internalTextView,0,0,
+             &cf___);
   return;
 }
 
@@ -346,10 +342,9 @@ void OFExpandableSinglelineTextField::setMinLines_
 
 /* Function Stack Size: 0x18 bytes */
 
-char __thiscall
-OFExpandableSinglelineTextField::textView_shouldChangeTextInRange_replacementText_
-          (OFExpandableSinglelineTextField *this,OFExpandableSinglelineTextField *self,char *_cmd,
-          void *a1,uint a2_0,uint a2_1,void *a3)
+char OFExpandableSinglelineTextField::textView_shouldChangeTextInRange_replacementText_
+               (OFExpandableSinglelineTextField *self,char *_cmd,void *a1,uint a2_0,uint a2_1,
+               void *a3)
 
 {
   uint uVar1;
@@ -377,30 +372,29 @@ OFExpandableSinglelineTextField::textView_shouldChangeTextInRange_replacementTex
   undefined1 auStack_30 [12];
   
   coprocessor_store(0xb,in_cr8,auStack_30);
-  IVar3 = _objc_msgSend((ID)_cmd,"text");
-  IVar3 = _objc_msgSend(IVar3,"stringByReplacingCharactersInRange:withString:",a1,a2_0,a2_1);
+  IVar3 = _objc_msgSend((ID)a1,"text");
+  IVar3 = _objc_msgSend(IVar3,"stringByReplacingCharactersInRange:withString:",a2_0,a2_1,a3);
   IVar3 = _objc_msgSend(IVar3,"stringByAppendingString:",&cf_space_s_);
-  IVar4 = _objc_msgSend((ID)_cmd,"font");
-  _objc_msgSend_stret((undefined *)&local_58,(ID)_cmd,"contentSize");
+  IVar4 = _objc_msgSend((ID)a1,"font");
+  _objc_msgSend_stret((undefined *)&local_58,(ID)a1,"contentSize");
   fVar5 = local_58 - 14.0;
   uVar7 = 0x7f7fffff;
   _objc_msgSend_stret((undefined *)&local_58,IVar3,"sizeWithFont:constrainedToSize:",IVar4,fVar5,
                       0x7f7fffff);
-  fVar6 = (float)VectorSignedToFloat(*(undefined4 *)(this + 0xfc),(byte)(in_fpscr >> 0x16) & 3);
-  fVar6 = fVar6 * *(float *)(this + 0xf4);
+  fVar6 = (float)VectorSignedToFloat(self->maxLines,(byte)(in_fpscr >> 0x16) & 3);
+  fVar6 = fVar6 * self->lineHeight;
   uVar1 = in_fpscr & 0xfffffff | (uint)(fVar6 < local_54) << 0x1f |
           (uint)(fVar6 == local_54) << 0x1e;
   bVar2 = (byte)(uVar1 >> 0x18);
   if ((bool)(bVar2 >> 6 & 1) || (bool)(bVar2 >> 7) != (NAN(fVar6) || NAN(local_54))) {
     local_54 = fVar6;
   }
-  fVar6 = (float)VectorSignedToFloat(*(undefined4 *)(this + 0xf8),(byte)(uVar1 >> 0x16) & 3);
-  fVar6 = *(float *)(this + 0xf4) * fVar6;
+  fVar6 = (float)VectorSignedToFloat(self->minLines,(byte)(uVar1 >> 0x16) & 3);
+  fVar6 = self->lineHeight * fVar6;
   if (fVar6 <= local_54) {
     fVar6 = local_54;
   }
-  _objc_msgSend_stret((undefined *)&local_68,(ID)this,"frame",*(undefined4 *)(this + 0xf8),fVar5,
-                      uVar7);
+  _objc_msgSend_stret((undefined *)&local_68,(ID)self,"frame",self->minLines,fVar5,uVar7);
   local_44 = fVar6 + 7.0;
   local_50 = local_68;
   uStack_4c = uStack_64;
@@ -409,8 +403,8 @@ OFExpandableSinglelineTextField::textView_shouldChangeTextInRange_replacementTex
   uStack_3c = uStack_64;
   local_38 = uStack_60;
   fStack_34 = local_44;
-  _objc_msgSend((ID)this,"setFrame:",local_68,uStack_64,uStack_60,local_44);
-  _objc_msgSend(*(ID *)(this + 0x100),"multilineTextFieldDidResize:",this);
+  _objc_msgSend((ID)self,"setFrame:",local_68,uStack_64,uStack_60,local_44);
+  _objc_msgSend((ID)self->multilineTextFieldDelegate,"multilineTextFieldDidResize:",self);
   coprocessor_load(0xb,in_cr8,auStack_30);
   return '\x01';
 }

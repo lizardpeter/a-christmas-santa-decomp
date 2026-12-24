@@ -1,0 +1,17 @@
+build	first	last	reason
+iOS_1_1_1	00007B80	00007B80	the level is 1 to 5 here: the method has just checked and changed it
+iOS_1_1_1	00007EA0	00007EA0	the level is 1 to 5 here: the method has just checked and changed it
+iOS_1_1_1	00008CC4	00008CC4	the level is 1 to 5 here: the method has just checked and changed it
+iOS_1_1_1	00008FE0	00008FE0	the level is 1 to 5 here: the method has just checked and changed it
+iOS_1_1_1	00009DF4	00009DF4	the level is 1 to 5 here: the method has just checked and changed it
+iOS_1_1_1	0000A5D8	0000A5D8	the level is 1 to 5 here: the method has just checked and changed it
+iOS_1_1_1	0000DDC0	0000DDC0	a sonic boom only exists with a rocket of level 1 to 5
+iOS_1_1_1	0000DE94	0000DE94	as 0000DDC0
+iOS_1_1_1	000152FC	0001534C	fGameSpeed >= 100 is tested right after fGameSpeed = 0
+iOS_1_1_1	0001B868	0001B868	the option is read again right after playSound:, which never changes it
+iOS_1_1_1	00020168	00020380	for a number of digits none of the method's own goals has
+iOS_1_1_1	00020E98	00020F7C	for a number of digits none of the method's own goals has
+iOS_1_1_1	000210A8	000211B0	for a number of digits none of the method's own goals has
+iOS_1_1_1	000220F0	00022308	for a number of digits none of the method's own goals has
+iOS_1_1_1	00022E20	00022F04	for a number of digits none of the method's own goals has
+iOS_1_1_1	00023030	00023138	for a number of digits none of the method's own goals has

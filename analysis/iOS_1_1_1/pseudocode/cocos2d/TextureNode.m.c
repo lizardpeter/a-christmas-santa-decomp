@@ -51,16 +51,14 @@ void TextureNode::setTexture_(TextureNode *self,char *_cmd,void *a1)
 {
   Texture2D *pTVar1;
   ID IVar2;
-  char *in_stack_ffffffe4;
+  float local_1c;
   float fStack_18;
   
   _objc_msgSend((ID)self->texture_,"release");
   pTVar1 = (Texture2D *)_objc_msgSend((ID)a1,"retain");
   self->texture_ = pTVar1;
-  _objc_msgSend_stret(&stack0xffffffe4,(ID)a1,"contentSize");
-  CocosNode::setContentSize_
-            ((CocosNode *)self,(CocosNode *)"setContentSize:",in_stack_ffffffe4,fStack_18,
-             (float)in_stack_ffffffe4);
+  _objc_msgSend_stret((undefined *)&local_1c,(ID)a1,"contentSize");
+  CocosNode::setContentSize_((CocosNode *)self,"setContentSize:",local_1c,fStack_18);
   IVar2 = _objc_msgSend((ID)a1,"hasPremultipliedAlpha");
   if ((IVar2 & 0xff) == 0) {
     (self->blendFunc_).src = 0x302;
@@ -194,12 +192,11 @@ void TextureNode::blendFunc(_ccBlendFunc_conflict *ret,TextureNode *self,char *_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-TextureNode::setBlendFunc_(TextureNode *this,TextureNode *self,char *_cmd,uint a1_0,uint a1_1)
+void TextureNode::setBlendFunc_(TextureNode *self,char *_cmd,uint a1_0,uint a1_1)
 
 {
-  *(char **)(this + 0x98) = _cmd;
-  *(uint *)(this + 0x9c) = a1_0;
+  (self->blendFunc_).src = a1_0;
+  (self->blendFunc_).dst = a1_1;
   return;
 }
 

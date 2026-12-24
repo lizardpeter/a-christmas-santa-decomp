@@ -194,14 +194,14 @@ longlong FBFeedDialog::templateBundleId(FBFeedDialog *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-FBFeedDialog::setTemplateBundleId_(FBFeedDialog *this,FBFeedDialog *self,char *_cmd,longlong a1)
+void FBFeedDialog::setTemplateBundleId_(FBFeedDialog *self,char *_cmd,longlong a1)
 
 {
+  undefined4 in_r2;
   undefined4 in_r3;
   
-  *(char **)(this + 0x48) = _cmd;
-  *(undefined4 *)(this + 0x4c) = in_r3;
+  *(undefined4 *)&self->_templateBundleId = in_r2;
+  *(undefined4 *)((int)&self->_templateBundleId + 4) = in_r3;
   return;
 }
 

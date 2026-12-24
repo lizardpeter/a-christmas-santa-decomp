@@ -7,12 +7,12 @@
 void OFTabBar::_commonInit(OFTabBar *self,char *_cmd)
 
 {
-  ID IVar1;
-  void *pvVar2;
-  float a1_1;
+  undefined4 uVar1;
+  ID IVar2;
+  void *pvVar3;
   undefined4 local_70;
   undefined4 uStack_6c;
-  float fStack_68;
+  undefined4 uStack_68;
   undefined4 uStack_64;
   float local_60;
   float fStack_5c;
@@ -20,20 +20,20 @@ void OFTabBar::_commonInit(OFTabBar *self,char *_cmd)
   float fStack_54;
   undefined4 local_50;
   undefined4 local_4c;
-  float local_48;
+  undefined4 local_48;
   undefined4 local_44;
   undefined4 local_40;
   undefined4 uStack_3c;
-  float local_38;
+  undefined4 local_38;
   undefined4 uStack_34;
   undefined4 local_30;
   undefined4 uStack_2c;
-  float fStack_28;
+  undefined4 uStack_28;
   undefined4 local_24;
   
-  IVar1 = NSMutableArray::alloc((ID)&_OBJC_CLASS___NSMutableArray,"alloc");
-  pvVar2 = (void *)NSMutableArray::init(IVar1,"init");
-  self->items = pvVar2;
+  IVar2 = NSMutableArray::alloc((ID)&_OBJC_CLASS___NSMutableArray,"alloc");
+  pvVar3 = (void *)NSMutableArray::init(IVar2,"init");
+  self->items = pvVar3;
   setStyle_(self,"setStyle:",0);
   setChangeZOrderOnTap_(self,"setChangeZOrderOnTap:",'\x01');
   setLeftPadding_(self,"setLeftPadding:",0.0);
@@ -46,44 +46,44 @@ void OFTabBar::_commonInit(OFTabBar *self,char *_cmd)
   setLabelPadding_(self,"setLabelPadding:",local_60,fStack_5c,local_58,fStack_54);
   setPulse_(self,"setPulse:",'\0');
   setTextAlignment_(self,"setTextAlignment:",1);
-  IVar1 = UIColor::clearColor((ID)&_OBJC_CLASS___UIColor,"clearColor");
-  _objc_msgSend((ID)self,"setBackgroundColor:",IVar1);
+  IVar2 = UIColor::clearColor((ID)&_OBJC_CLASS___UIColor,"clearColor");
+  _objc_msgSend((ID)self,"setBackgroundColor:",IVar2);
   _objc_msgSend((ID)self,"setAutoresizingMask:",10);
-  IVar1 = UIImageView::alloc((ID)&_OBJC_CLASS___UIImageView,"alloc");
+  IVar2 = UIImageView::alloc((ID)&_OBJC_CLASS___UIImageView,"alloc");
   _objc_msgSend_stret((undefined *)&local_70,(ID)self,"frame");
-  a1_1 = fStack_68;
+  uVar1 = uStack_68;
   local_40 = local_70;
   uStack_3c = uStack_6c;
-  local_38 = fStack_68;
+  local_38 = uStack_68;
   uStack_34 = uStack_64;
   _objc_msgSend_stret((undefined *)&local_70,(ID)self,"frame");
-  local_48 = a1_1;
+  local_48 = uVar1;
   local_30 = local_70;
   uStack_2c = uStack_6c;
-  fStack_28 = fStack_68;
+  uStack_28 = uStack_68;
   local_24 = uStack_64;
   local_44 = uStack_64;
   local_4c = 0;
   local_50 = 0;
-  pvVar2 = (void *)UIImageView::initWithFrame_(IVar1,"initWithFrame:",0,0,a1_1,uStack_64);
-  self->backgroundImageView = pvVar2;
+  pvVar3 = (void *)UIImageView::initWithFrame_(IVar2,"initWithFrame:",0,0,uVar1,uStack_64);
+  self->backgroundImageView = pvVar3;
   _objc_msgSend((ID)self->backgroundImageView,"setContentMode:",0);
   _objc_msgSend((ID)self->backgroundImageView,"setAutoresizingMask:",0x12);
-  IVar1 = UIColor::clearColor((ID)&_OBJC_CLASS___UIColor,"clearColor");
-  _objc_msgSend((ID)self->backgroundImageView,"setBackgroundColor:",IVar1);
+  IVar2 = UIColor::clearColor((ID)&_OBJC_CLASS___UIColor,"clearColor");
+  _objc_msgSend((ID)self->backgroundImageView,"setBackgroundColor:",IVar2);
   _objc_msgSend((ID)self->backgroundImageView,"setOpaque:",0);
   _objc_msgSend((ID)self,"addSubview:",self->backgroundImageView);
-  pvVar2 = (void *)UIColor::colorWithWhite_alpha_
+  pvVar3 = (void *)UIColor::colorWithWhite_alpha_
                              ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3f000000,
                               0x3f800000);
-  setInactiveTextColor_(self,"setInactiveTextColor:",pvVar2);
-  pvVar2 = (void *)UIColor::whiteColor((ID)&_OBJC_CLASS___UIColor,"whiteColor");
-  setActiveTextColor_(self,"setActiveTextColor:",pvVar2);
-  pvVar2 = (void *)UIColor::colorWithWhite_alpha_
+  setInactiveTextColor_(self,"setInactiveTextColor:",pvVar3);
+  pvVar3 = (void *)UIColor::whiteColor((ID)&_OBJC_CLASS___UIColor,"whiteColor");
+  setActiveTextColor_(self,"setActiveTextColor:",pvVar3);
+  pvVar3 = (void *)UIColor::colorWithWhite_alpha_
                              ((ID)&_OBJC_CLASS___UIColor,"colorWithWhite:alpha:",0x3e800000,
                               0x3f800000);
-  setDisabledTextColor_(self,"setDisabledTextColor:",pvVar2);
-  setBadgeOffset_((OFTabBar *)self,(OFTabBar *)"setBadgeOffset:",(char *)0x41a00000,-15.0,a1_1);
+  setDisabledTextColor_(self,"setDisabledTextColor:",pvVar3);
+  setBadgeOffset_(self,"setBadgeOffset:",20.0,-15.0);
   self->placeBadgeTopRight = '\x01';
   return;
 }
@@ -1647,12 +1647,11 @@ void OFTabBar::badgeOffset(CGPoint_conflict *ret,OFTabBar *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-OFTabBar::setBadgeOffset_(OFTabBar *this,OFTabBar *self,char *_cmd,float a1_0,float a1_1)
+void OFTabBar::setBadgeOffset_(OFTabBar *self,char *_cmd,float a1_0,float a1_1)
 
 {
-  *(char **)(this + 0x44) = _cmd;
-  *(float *)(this + 0x48) = a1_0;
+  (self->badgeOffset).x = a1_0;
+  (self->badgeOffset).y = a1_1;
   return;
 }
 

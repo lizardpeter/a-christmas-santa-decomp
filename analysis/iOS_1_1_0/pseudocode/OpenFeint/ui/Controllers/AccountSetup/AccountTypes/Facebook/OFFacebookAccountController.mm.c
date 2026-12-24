@@ -35,25 +35,20 @@ void OFUIInvisibleKeyboardTrap::willRemoveSubview_
 
 /* Function Stack Size: 0x14 bytes */
 
-void * __thiscall
-OFUIInvisibleKeyboardTrap::hitTest_withEvent_
-          (OFUIInvisibleKeyboardTrap *this,OFUIInvisibleKeyboardTrap *self,char *_cmd,float a1_0,
-          float a1_1,void *a2)
+void * OFUIInvisibleKeyboardTrap::hitTest_withEvent_
+                 (OFUIInvisibleKeyboardTrap *self,char *_cmd,float a1_0,float a1_1,void *a2)
 
 {
   ID self_00;
-  OFUIInvisibleKeyboardTrap *this_00;
+  OFUIInvisibleKeyboardTrap *self_01;
   void *pvVar1;
-  OFUIInvisibleKeyboardTrap *a2_00;
-  char *local_20;
+  float local_20;
   float fStack_1c;
   
-  self_00 = _objc_msgSend((ID)this,"subviews");
-  this_00 = (OFUIInvisibleKeyboardTrap *)_objc_msgSend(self_00,"objectAtIndex:",0);
-  a2_00 = this_00;
-  _objc_msgSend_stret((undefined *)&local_20,(ID)this,"convertPoint:toView:",_cmd,a1_0);
-  pvVar1 = hitTest_withEvent_(this_00,(OFUIInvisibleKeyboardTrap *)"hitTest:withEvent:",local_20,
-                              fStack_1c,a1_1,a2_00);
+  self_00 = _objc_msgSend((ID)self,"subviews");
+  self_01 = (OFUIInvisibleKeyboardTrap *)_objc_msgSend(self_00,"objectAtIndex:",0);
+  _objc_msgSend_stret((undefined *)&local_20,(ID)self,"convertPoint:toView:",a1_0,a1_1,self_01);
+  pvVar1 = hitTest_withEvent_(self_01,"hitTest:withEvent:",local_20,fStack_1c,a2);
   return pvVar1;
 }
 
@@ -62,26 +57,20 @@ OFUIInvisibleKeyboardTrap::hitTest_withEvent_
 
 /* Function Stack Size: 0x14 bytes */
 
-char __thiscall
-OFUIInvisibleKeyboardTrap::pointInside_withEvent_
-          (OFUIInvisibleKeyboardTrap *this,OFUIInvisibleKeyboardTrap *self,char *_cmd,float a1_0,
-          float a1_1,void *a2)
+char OFUIInvisibleKeyboardTrap::pointInside_withEvent_
+               (OFUIInvisibleKeyboardTrap *self,char *_cmd,float a1_0,float a1_1,void *a2)
 
 {
   char cVar1;
   ID self_00;
-  OFUIInvisibleKeyboardTrap *this_00;
-  OFUIInvisibleKeyboardTrap *a2_00;
-  char *local_20;
+  OFUIInvisibleKeyboardTrap *self_01;
+  float local_20;
   float fStack_1c;
   
-  self_00 = _objc_msgSend((ID)this,"subviews");
-  this_00 = (OFUIInvisibleKeyboardTrap *)_objc_msgSend(self_00,"objectAtIndex:",0);
-  a2_00 = this_00;
-  _objc_msgSend_stret((undefined *)&local_20,(ID)this,"convertPoint:toView:",_cmd,a1_0);
-  cVar1 = pointInside_withEvent_
-                    (this_00,(OFUIInvisibleKeyboardTrap *)"pointInside:withEvent:",local_20,
-                     fStack_1c,a1_1,a2_00);
+  self_00 = _objc_msgSend((ID)self,"subviews");
+  self_01 = (OFUIInvisibleKeyboardTrap *)_objc_msgSend(self_00,"objectAtIndex:",0);
+  _objc_msgSend_stret((undefined *)&local_20,(ID)self,"convertPoint:toView:",a1_0,a1_1,self_01);
+  cVar1 = pointInside_withEvent_(self_01,"pointInside:withEvent:",local_20,fStack_1c,a2);
   return cVar1;
 }
 
@@ -304,8 +293,7 @@ void OFFacebookAccountController::logoutFromFacebook(OFFacebookAccountController
   
   self_00 = _objc_msgSend((ID)self,"fbSession");
   _objc_msgSend(self_00,"logout");
-  setFbuid_((OFFacebookAccountController *)self,(OFFacebookAccountController *)"setFbuid:",
-            (char *)0x0,CONCAT44(unaff_r7,unaff_r4));
+  setFbuid_(self,"setFbuid:",CONCAT44(unaff_r7,unaff_r4));
   setFbSession_(self,"setFbSession:",(void *)0x0);
   return;
 }
@@ -401,13 +389,11 @@ void OFFacebookAccountController::session_didLogin_
 {
   ID IVar1;
   ID self_00;
-  char *in_r3;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
   
   closeLoginDialog(self,"closeLoginDialog");
-  setFbuid_((OFFacebookAccountController *)self,(OFFacebookAccountController *)"setFbuid:",in_r3,
-            CONCAT44(unaff_r5,unaff_r4));
+  setFbuid_(self,"setFbuid:",CONCAT44(unaff_r5,unaff_r4));
   setFbSession_(self,"setFbSession:",a1);
   IVar1 = _objc_msgSend((ID)&objc::class_t::OFImageLoader,"loadImage:",
                         &cf_OpenFeintStatusIconNotificationSuccess_png);
@@ -580,8 +566,7 @@ void OFFacebookAccountController::dealloc(OFFacebookAccountController *self,char
   
   setUrlToLaunch_(self,"setUrlToLaunch:",(void *)0x0);
   setFbSession_(self,"setFbSession:",(void *)0x0);
-  setFbuid_((OFFacebookAccountController *)self,(OFFacebookAccountController *)"setFbuid:",
-            (char *)0x0,CONCAT44(in_stack_ffffffec,in_stack_ffffffe8));
+  setFbuid_(self,"setFbuid:",CONCAT44(in_stack_ffffffec,in_stack_ffffffe8));
   setFbLoggedInStatusImageView_(self,"setFbLoggedInStatusImageView:",(void *)0x0);
   _objc_msgSend((ID)self->loginDialog,"release");
   self->loginDialog = (FBLoginDialog *)0x0;
@@ -678,16 +663,15 @@ ulonglong OFFacebookAccountController::fbuid(OFFacebookAccountController *self,c
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-OFFacebookAccountController::setFbuid_
-          (OFFacebookAccountController *this,OFFacebookAccountController *self,char *_cmd,
-          ulonglong a1)
+void OFFacebookAccountController::setFbuid_
+               (OFFacebookAccountController *self,char *_cmd,ulonglong a1)
 
 {
+  undefined4 in_r2;
   undefined4 in_r3;
   
-  *(char **)(this + 0xa0) = _cmd;
-  *(undefined4 *)(this + 0xa4) = in_r3;
+  *(undefined4 *)&self->fbuid = in_r2;
+  *(undefined4 *)((int)&self->fbuid + 4) = in_r3;
   return;
 }
 

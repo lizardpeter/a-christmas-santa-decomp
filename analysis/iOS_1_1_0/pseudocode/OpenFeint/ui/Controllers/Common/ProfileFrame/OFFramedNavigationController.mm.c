@@ -1112,21 +1112,17 @@ void OFFramedNavigationController::refreshBottomView(OFFramedNavigationControlle
 
 /* Function Stack Size: 0x14 bytes */
 
-void __thiscall
-OFFramedNavigationController::adjustForKeyboard_ofSize_
-          (OFFramedNavigationController *this,OFFramedNavigationController *self,char *_cmd,char a1,
-          float a2_0,float a2_1)
+void OFFramedNavigationController::adjustForKeyboard_ofSize_
+               (OFFramedNavigationController *self,char *_cmd,char a1,float a2_0,float a2_1)
 
 {
   void *a1_00;
   
-  this[0x99] = SUB41(_cmd,0);
-  *(int *)(this + 0x9c) = (int)a1;
-  *(float *)(this + 0xa0) = a2_0;
-  a1_00 = (void *)_objc_msgSend((ID)this,"topViewController");
-  _positionViewsForController_animated_
-            ((OFFramedNavigationController *)this,"_positionViewsForController:animated:",a1_00,
-             '\x01');
+  self->isKeyboardShown = a1;
+  (self->keyboardSize).width = a2_0;
+  (self->keyboardSize).height = a2_1;
+  a1_00 = (void *)_objc_msgSend((ID)self,"topViewController");
+  _positionViewsForController_animated_(self,"_positionViewsForController:animated:",a1_00,'\x01');
   return;
 }
 

@@ -240,16 +240,14 @@ void MenuItemLabel::setLabel_(MenuItemLabel *self,char *_cmd,void *a1)
 
 {
   void *pvVar1;
-  char *in_stack_ffffffe4;
+  float local_1c;
   float fStack_18;
   
   _objc_msgSend((ID)self->label_,"release");
   pvVar1 = (void *)_objc_msgSend((ID)a1,"retain");
   self->label_ = pvVar1;
-  _objc_msgSend_stret(&stack0xffffffe4,(ID)self->label_,"contentSize");
-  CocosNode::setContentSize_
-            ((CocosNode *)self,(CocosNode *)"setContentSize:",in_stack_ffffffe4,fStack_18,
-             (float)in_stack_ffffffe4);
+  _objc_msgSend_stret((undefined *)&local_1c,(ID)self->label_,"contentSize");
+  CocosNode::setContentSize_((CocosNode *)self,"setContentSize:",local_1c,fStack_18);
   return;
 }
 
@@ -278,14 +276,12 @@ void MenuItemLabel::dealloc(MenuItemLabel *self,char *_cmd)
 void MenuItemLabel::setString_(MenuItemLabel *self,char *_cmd,void *a1)
 
 {
-  char *in_stack_ffffffe4;
+  float local_1c;
   float fStack_18;
   
   _objc_msgSend((ID)self->label_,"setString:");
-  _objc_msgSend_stret(&stack0xffffffe4,(ID)self->label_,"contentSize");
-  CocosNode::setContentSize_
-            ((CocosNode *)self,(CocosNode *)"setContentSize:",in_stack_ffffffe4,fStack_18,
-             (float)in_stack_ffffffe4);
+  _objc_msgSend_stret((undefined *)&local_1c,(ID)self->label_,"contentSize");
+  CocosNode::setContentSize_((CocosNode *)self,"setContentSize:",local_1c,fStack_18);
   return;
 }
 
@@ -1009,19 +1005,17 @@ void * MenuItemAtlasSprite::initFromNormalSprite_selectedSprite_disabledSprite_t
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-MenuItemAtlasSprite::setPosition_
-          (MenuItemAtlasSprite *this,MenuItemAtlasSprite *self,char *_cmd,float a1_0,float a1_1)
+void MenuItemAtlasSprite::setPosition_(MenuItemAtlasSprite *self,char *_cmd,float a1_0,float a1_1)
 
 {
   objc_super oStack_20;
   
   oStack_20.super_class = &objc::class_t::MenuItemAtlasSprite;
-  oStack_20.receiver = (ID)this;
+  oStack_20.receiver = (ID)self;
   _objc_msgSendSuper2(&oStack_20,"setPosition:");
-  _objc_msgSend(*(ID *)(this + 0x9c),"setPosition:",_cmd,a1_0);
-  _objc_msgSend(*(ID *)(this + 0xa0),"setPosition:",_cmd,a1_0);
-  _objc_msgSend(*(ID *)(this + 0xa4),"setPosition:",_cmd,a1_0);
+  _objc_msgSend((ID)self->normalImage_,"setPosition:",a1_0,a1_1);
+  _objc_msgSend((ID)self->selectedImage_,"setPosition:",a1_0,a1_1);
+  _objc_msgSend((ID)self->disabledImage_,"setPosition:",a1_0,a1_1);
   return;
 }
 
@@ -1666,8 +1660,7 @@ void MenuItemToggle::setSelectedIndex_(MenuItemToggle *self,char *_cmd,uint a1)
 {
   void *a1_00;
   undefined4 in_cr8;
-  float a1_1;
-  char *pcStack_2c;
+  float fStack_2c;
   float fStack_28;
   undefined1 auStack_24 [12];
   
@@ -1677,12 +1670,10 @@ void MenuItemToggle::setSelectedIndex_(MenuItemToggle *self,char *_cmd,uint a1)
     CocosNode::removeChildByTag_cleanup_
               ((CocosNode *)self,"removeChildByTag:cleanup:",-0x3f3fafff,'\0');
     a1_00 = (void *)_objc_msgSend((ID)self->subItems_,"objectAtIndex:",self->selectedIndex_);
-    a1_1 = -6.009766;
     CocosNode::addChild_z_tag_((CocosNode *)self,"addChild:z:tag:",a1_00,0,-0x3f3fafff);
-    _objc_msgSend_stret((undefined *)&pcStack_2c,(ID)a1_00,"contentSize");
-    CocosNode::setContentSize_
-              ((CocosNode *)self,(CocosNode *)"setContentSize:",pcStack_2c,fStack_28,a1_1);
-    _objc_msgSend((ID)a1_00,"setPosition:",(float)pcStack_2c * 0.5,fStack_28 * 0.5);
+    _objc_msgSend_stret((undefined *)&fStack_2c,(ID)a1_00,"contentSize");
+    CocosNode::setContentSize_((CocosNode *)self,"setContentSize:",fStack_2c,fStack_28);
+    _objc_msgSend((ID)a1_00,"setPosition:",fStack_2c * 0.5,fStack_28 * 0.5);
   }
   coprocessor_load(0xb,in_cr8,auStack_24);
   return;

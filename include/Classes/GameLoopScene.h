@@ -11,9 +11,9 @@
     Label *laGameInfo[15];  // +a4
     int nTextPrint;  // +e0
     int nGameInfotextCnt;  // +e4
-    char bBGM_ON;  // +e8
+    BOOL bBGM_ON;  // +e8
     int nRoketSound;  // +ec
-    char bControlHelp;  // +f0
+    BOOL bControlHelp;  // +f0
     float fGameWaitTime;  // +f4
     Label *laGameInfo2[4];  // +f8
     float fGameFlyTime;  // +108
@@ -50,15 +50,15 @@
     CGSize cgsControl;  // +260
     CGSize cgsRoket;  // +268
     CGPoint cgpControl[3];  // +270
-    char bControlImg[3];  // +288
-    char bControlLeft;  // +28b
-    char bControlRight;  // +28c
-    char bControlRoket;  // +28d
+    BOOL bControlImg[3];  // +288
+    BOOL bControlLeft;  // +28b
+    BOOL bControlRight;  // +28c
+    BOOL bControlRoket;  // +28d
     int nControlBtn;  // +290
     float fControlPower;  // +294
-    char bSantaShot;  // +298
-    char bSantaFly;  // +299
-    char bSantaFlyImg;  // +29a
+    BOOL bSantaShot;  // +298
+    BOOL bSantaFly;  // +299
+    BOOL bSantaFlyImg;  // +29a
     float fGameSpeed;  // +29c
     float fGameBestSpeed;  // +2a0
     float fGameStartSpeed;  // +2a4
@@ -77,21 +77,59 @@
     float fGameBestHeight;  // +2d8
     float fGameSkiddedDistance;  // +2dc
     int nGameControlCnt;  // +2e0
-    char bGameControlLife[5];  // +2e4
+    BOOL bGameControlLife[5];  // +2e4
     CGPoint pGameControlPoint[5];  // +2ec
     int nGameControlCommand[5];  // +314
 }
-- (void)SantaFlyLoop;
-- (void)ControlAcceleration;
-- (BOOL)CrushPointToBox:(CGPoint)pos boxpos:(CGPoint)boxpos width:(int)width height:(int)height;
-- (BOOL)CrushBoxToBox:(CGPoint)pos width:(int)width height:(int)height pos2:(CGPoint)pos2 width2:(int)width2 height2:(int)height2;
-- (BOOL)CrushPointToCircle:(CGPoint)pos Pos2:(CGPoint)pos2 Radius:(float)radius;
-- (BOOL)CrushCircleToCircle:(CGPoint)pos Radius:(float)radius Pos2:(CGPoint)pos2 Radius2:(float)radius2;
-- (float)GetPointAngle:(CGPoint)from Pos:(CGPoint)to;
-- (float)GetInnerProduct:(CGPoint)a Pos2:(CGPoint)b;
-- (double)GetMagnitude:(CGPoint)a Pos2:(CGPoint)b;
-- (CGPoint)GetDistancePos:(CGPoint)pos Angle:(float)angle Distance:(double)distance;
-- (CGPoint)GetDistancePos2:(CGPoint)pos Angle:(float)angle Distance:(double)distance;
-- (void)SaveGameData;
++ (id)scene;
 - (void)SaveOpenfeint;
+- (void)SaveGameData;
+- (CGPoint)GetDistancePos2:(CGPoint)a1 Angle:(float)a2 Distance:(double)a3;
+- (CGPoint)GetDistancePos:(CGPoint)a1 Angle:(float)a2 Distance:(double)a3;
+- (double)GetMagnitude:(CGPoint)a1 Pos2:(CGPoint)a2;
+- (float)GetInnerProduct:(CGPoint)a1 Pos2:(CGPoint)a2;
+- (float)GetPointAngle:(CGPoint)a1 Pos:(CGPoint)a2;
+- (BOOL)CrushCircleToCircle:(CGPoint)a1 Radius:(float)a2 Pos2:(CGPoint)a3 Radius2:(float)a4;
+- (BOOL)CrushPointToCircle:(CGPoint)a1 Pos2:(CGPoint)a2 Radius:(float)a3;
+- (BOOL)CrushBoxToBox:(CGPoint)a1 width:(int)a2 height:(int)a3 pos2:(CGPoint)a4 width2:(int)a5 height2:(int)a6;
+- (BOOL)CrushPointToBox:(CGPoint)a1 boxpos:(CGPoint)a2 width:(int)a3 height:(int)a4;
+- (void)alertView:(id)a1 clickedButtonAtIndex:(int)a2;
+- (void)ControlAcceleration;
+- (void)ShowInputWindow;
+- (void)mTestRoket2btn:(id)a1;
+- (void)mTestRoket1btn:(id)a1;
+- (void)mTestWing2btn:(id)a1;
+- (void)mTestWing1btn:(id)a1;
+- (void)TestInput7Btn:(id)a1;
+- (void)TestInput6Btn:(id)a1;
+- (void)TestInput5Btn:(id)a1;
+- (void)TestInput4Btn:(id)a1;
+- (void)TestInput3Btn:(id)a1;
+- (void)TestInput2Btn:(id)a1;
+- (void)TestInput1Btn:(id)a1;
+- (void)TestBoosterBtn:(id)a1;
+- (void)TestRunBtn:(id)a1;
+- (void)GameNextBtn:(id)a1;
+- (void)LaunchBtn:(id)a1;
+- (void)ControlBtn:(id)a1;
+- (void)HelpBtn:(id)a1;
+- (void)ccTouchesEnded:(id)a1 withEvent:(id)a2;
+- (void)ccTouchesMoved:(id)a1 withEvent:(id)a2;
+- (void)ccTouchesBegan:(id)a1 withEvent:(id)a2;
+- (void)ImsiDropDelete;
+- (void)GameDebugPrint;
+- (void)InsertSonicboom:(CGPoint)a1 Angle:(float)a2;
+- (void)GameResultsLoop;
+- (void)SantaFlyLoop;
+- (void)MapObjectLoop;
+- (void)GameUILoop;
+- (void)GameMainLoop;
+- (void)TestImg;
+- (void)InitGameSanta;
+- (void)ResetGameMap;
+- (void)InitGameMap;
+- (void)InitGameUI;
+- (void)InitGameData;
+- (void)InitGameControl;
+- (void)GameTimer:(float)a1;
 @end

@@ -231,16 +231,15 @@ void objc::Categories::OFHighScoreService_Private_::setupOfflineSupport_
 
 /* Function Stack Size: 0x18 bytes */
 
-bool __thiscall
-objc::Categories::OFHighScoreService_Private_::localSetHighScore_forLeaderboard_forUser_
-          (OFHighScoreService_Private_ *this,void *self,char *_cmd,longlong a1,void *a2,void *a3)
+bool objc::Categories::OFHighScoreService_Private_::localSetHighScore_forLeaderboard_forUser_
+               (void *self,char *_cmd,longlong a1,void *a2,void *a3)
 
 {
   ID IVar1;
   
   IVar1 = _objc_msgSend((ID)&class_t::OFHighScoreService,
                         "localSetHighScore:forLeaderboard:forUser:displayText:serverDate:addToExisting:"
-                        ,_cmd,a2,(undefined4)a1,a1._4_4_,0,0,0);
+                        ,a2,a3,(undefined4)a1,a1._4_4_,0,0,0);
   return SUB41(IVar1,0);
 }
 
@@ -514,18 +513,17 @@ bool objc::Categories::OFHighScoreService_Private_::synchHighScore_(void *self,c
 
 /* Function Stack Size: 0x28 bytes */
 
-bool __thiscall
-objc::Categories::OFHighScoreService_Private_::
-localSetHighScore_forLeaderboard_forUser_displayText_customData_serverDate_addToExisting_
-          (OFHighScoreService_Private_ *this,void *self,char *_cmd,longlong a1,void *a2,void *a3,
-          void *a4,void *a5,void *a6,char a7)
+bool objc::Categories::OFHighScoreService_Private_::
+     localSetHighScore_forLeaderboard_forUser_displayText_customData_serverDate_addToExisting_
+               (void *self,char *_cmd,longlong a1,void *a2,void *a3,void *a4,void *a5,void *a6,
+               char a7)
 
 {
   ID IVar1;
   ID IVar2;
   NSString *pNVar3;
   NSString *pNVar4;
-  char *pcVar5;
+  void *pvVar5;
   NSString *pNVar6;
   void *pvVar7;
   undefined4 extraout_r1;
@@ -538,14 +536,13 @@ localSetHighScore_forLeaderboard_forUser_displayText_customData_serverDate_addTo
   
   IVar1 = _objc_msgSend((ID)&class_t::OFLeaderboardService,"getLeaderboardDetails:",(NSString *)a1);
   if ((IVar1 == 0) ||
-     ((IVar2 = _objc_msgSend(IVar1,"isAggregate"), (IVar2 & 0xff) != 0 && (((uint)a6 & 0xff) == 0)))
-     ) {
+     ((IVar2 = _objc_msgSend(IVar1,"isAggregate"), (IVar2 & 0xff) != 0 && (a7 == '\0')))) {
     cVar8 = '\0';
   }
   else {
     pNVar3 = (NSString *)0x0;
-    if (a5 != (void *)0x0) {
-      IVar2 = _objc_msgSend((ID)a5,"timeIntervalSince1970");
+    if (a6 != (void *)0x0) {
+      IVar2 = _objc_msgSend((ID)a6,"timeIntervalSince1970");
       uVar11 = VectorFloatToSigned(CONCAT44(extraout_r1,IVar2),3);
       pNVar3 = (NSString *)
                NSString::stringWithFormat_
@@ -554,23 +551,23 @@ localSetHighScore_forLeaderboard_forUser_displayText_customData_serverDate_addTo
     pNVar4 = (NSString *)
              _objc_msgSend((ID)&class_t::OFLeaderboardService,"getLastSyncDateUnixForUserId:",
                            a1._4_4_);
-    pcVar5 = (char *)_objc_msgSend((ID)&class_t::OFHighScoreService,"getPreviousHighScoreLocal:",
+    pvVar5 = (void *)_objc_msgSend((ID)&class_t::OFHighScoreService,"getPreviousHighScoreLocal:",
                                    (NSString *)a1);
-    if (((uint)a6 & 0xff) != 0) {
-      bVar10 = CARRY4((uint)_cmd,(uint)pcVar5);
-      _cmd = _cmd + (int)pcVar5;
-      a2 = (void *)((int)a2 + (uint)bVar10 + extraout_r1_00);
+    if (a7 != '\0') {
+      bVar10 = CARRY4((uint)a2,(uint)pvVar5);
+      a2 = (void *)((int)a2 + (int)pvVar5);
+      a3 = (void *)((int)a3 + (uint)bVar10 + extraout_r1_00);
     }
-    pvVar7 = a2;
+    pvVar7 = a3;
     pNVar6 = (NSString *)
              NSString::stringWithFormat_
-                       ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf__qi,_cmd,a2);
+                       ((ID)&_OBJC_CLASS___NSString,"stringWithFormat:",&cf__qi,a2,a3);
     OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery,"user_id",a1._4_4_);
     OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery,"leaderboard_id",
                      (NSString *)a1);
     OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery,"score",pNVar6);
-    OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery,"display_text",a3);
-    OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery,"custom_data",a4);
+    OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery,"display_text",a4);
+    OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery,"custom_data",a5);
     OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery,"server_sync_at",
                      pNVar3);
     OFSqlQuery::execute((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery);
@@ -580,14 +577,14 @@ localSetHighScore_forLeaderboard_forUser_displayText_customData_serverDate_addTo
     }
     OFSqlQuery::resetQuery((OFSqlQuery *)&(anonymous_namespace)::sSetHighScoreQuery);
     _objc_msgSend(IVar1,"descendingSortOrder");
-    _objc_msgSend((ID)this,"buildScoreToKeepQuery:");
+    _objc_msgSend((ID)self,"buildScoreToKeepQuery:");
     OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sScoreToKeepQuery,"leaderboard_id",
                      (NSString *)a1);
     OFSqlQuery::bind((OFSqlQuery *)&(anonymous_namespace)::sScoreToKeepQuery,"user_id",a1._4_4_);
     OFSqlQuery::execute((OFSqlQuery *)&(anonymous_namespace)::sScoreToKeepQuery);
     if ((anonymous_namespace)::sScoreToKeepQuery == 100) {
       _objc_msgSend(IVar1,"descendingSortOrder");
-      _objc_msgSend((ID)this,"buildDeleteScoresQuery:");
+      _objc_msgSend((ID)self,"buildDeleteScoresQuery:");
       uVar12 = OFSqlQuery::getInt64
                          ((OFSqlQuery *)&(anonymous_namespace)::sScoreToKeepQuery,"keep_score");
       pvVar7 = (void *)((ulonglong)uVar12 >> 0x20);
@@ -629,8 +626,8 @@ localSetHighScore_forLeaderboard_forUser_displayText_customData_serverDate_addTo
       IVar2 = NSDate::date((ID)&_OBJC_CLASS___NSDate,"date");
       _objc_msgSend((ID)&class_t::OFHighScoreService,
                     "localSetHighScore:forLeaderboard:forUser:displayText:customData:serverDate:addToExisting:"
-                    ,(int)_cmd - (int)pcVar5,(int)a2 - (extraout_r1_00 + (uint)(_cmd < pcVar5)),
-                    pvVar7,a1._4_4_,0,0,IVar2,1);
+                    ,(int)a2 - (int)pvVar5,(int)a3 - (extraout_r1_00 + (uint)(a2 < pvVar5)),pvVar7,
+                    a1._4_4_,0,0,IVar2,1);
     }
   }
   return (bool)cVar8;

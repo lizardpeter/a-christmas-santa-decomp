@@ -4,8 +4,7 @@
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall
-GridBase::initWithSize_(GridBase *this,GridBase *self,char *_cmd,int a1_0,int a1_1)
+void * GridBase::initWithSize_(GridBase *self,char *_cmd,int a1_0,int a1_1)
 
 {
   void *self_00;
@@ -26,13 +25,13 @@ GridBase::initWithSize_(GridBase *this,GridBase *self,char *_cmd,int a1_0,int a1
   
   coprocessor_store(0xb,in_cr8,auStack_28);
   local_30.super_class = &objc::class_t::GridBase;
-  local_30.receiver = (ID)this;
+  local_30.receiver = (ID)self;
   self_00 = (void *)_objc_msgSendSuper2(&local_30,"init");
   if (self_00 != (void *)0x0) {
     *(undefined1 *)((int)self_00 + 4) = 0;
     *(undefined4 *)((int)self_00 + 8) = 0;
-    *(char **)((int)self_00 + 0xc) = _cmd;
-    *(int *)((int)self_00 + 0x10) = a1_0;
+    *(int *)((int)self_00 + 0xc) = a1_0;
+    *(int *)((int)self_00 + 0x10) = a1_1;
     IVar1 = _objc_msgSend((ID)&objc::class_t::Director,"sharedDirector");
     _objc_msgSend_stret((undefined *)&local_38,IVar1,"winSize");
     IVar1 = _objc_msgSend((ID)self_00,"texture");
@@ -305,11 +304,11 @@ void GridBase::step(CGPoint_conflict *ret,GridBase *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall GridBase::setStep_(GridBase *this,GridBase *self,char *_cmd,float a1_0,float a1_1)
+void GridBase::setStep_(GridBase *self,char *_cmd,float a1_0,float a1_1)
 
 {
-  *(char **)(this + 0x18) = _cmd;
-  *(float *)(this + 0x1c) = a1_0;
+  (self->step).x = a1_0;
+  (self->step).y = a1_1;
   return;
 }
 
@@ -426,14 +425,14 @@ void GridBase::setActive_(GridBase *self,char *_cmd,char a1)
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall Grid3D::gridWithSize_(Grid3D *this,void *self,char *_cmd,int a1_0,int a1_1)
+void * Grid3D::gridWithSize_(void *self,char *_cmd,int a1_0,int a1_1)
 
 {
   ID IVar1;
   void *pvVar2;
   
   IVar1 = _objc_msgSend((ID)&objc::class_t::Grid3D,"alloc");
-  IVar1 = _objc_msgSend(IVar1,"initWithSize:",_cmd,a1_0);
+  IVar1 = _objc_msgSend(IVar1,"initWithSize:",a1_0,a1_1);
   pvVar2 = (void *)_objc_msgSend(IVar1,"autorelease");
   return pvVar2;
 }
@@ -506,21 +505,19 @@ void Grid3D::blit(Grid3D *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-Grid3D::vertex_(Grid3D *this,_ccVertex3F_conflict *ret,Grid3D *self,char *_cmd,int a1_0,int a1_1)
+void Grid3D::vertex_(_ccVertex3F_conflict *ret,Grid3D *self,char *_cmd,int a1_0,int a1_1)
 
 {
-  undefined4 uVar1;
-  undefined4 *puVar2;
-  undefined4 uVar3;
+  float fVar1;
+  float *pfVar2;
+  float fVar3;
   
-  puVar2 = (undefined4 *)
-           ((int)ret[3].field1_0x4 + (int)(_cmd + a1_0 + (int)_cmd * (int)ret[1].field1_0x4) * 0xc);
-  uVar1 = puVar2[1];
-  uVar3 = puVar2[2];
-  *(undefined4 *)this = *puVar2;
-  *(undefined4 *)(this + 4) = uVar1;
-  *(undefined4 *)(this + 8) = uVar3;
+  pfVar2 = (float *)((int)self->vertices + (a1_0 * (self->gridSize).y + a1_0 + a1_1) * 0xc);
+  fVar1 = pfVar2[1];
+  fVar3 = pfVar2[2];
+  ret->field0_0x0 = *pfVar2;
+  ret->field1_0x4 = fVar1;
+  ret->field2_0x8 = fVar3;
   return;
 }
 
@@ -529,22 +526,19 @@ Grid3D::vertex_(Grid3D *this,_ccVertex3F_conflict *ret,Grid3D *self,char *_cmd,i
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-Grid3D::originalVertex_
-          (Grid3D *this,_ccVertex3F_conflict *ret,Grid3D *self,char *_cmd,int a1_0,int a1_1)
+void Grid3D::originalVertex_(_ccVertex3F_conflict *ret,Grid3D *self,char *_cmd,int a1_0,int a1_1)
 
 {
-  undefined4 uVar1;
-  undefined4 *puVar2;
-  undefined4 uVar3;
+  float fVar1;
+  float *pfVar2;
+  float fVar3;
   
-  puVar2 = (undefined4 *)
-           ((int)ret[3].field2_0x8 + (int)(_cmd + a1_0 + (int)_cmd * (int)ret[1].field1_0x4) * 0xc);
-  uVar1 = puVar2[1];
-  uVar3 = puVar2[2];
-  *(undefined4 *)this = *puVar2;
-  *(undefined4 *)(this + 4) = uVar1;
-  *(undefined4 *)(this + 8) = uVar3;
+  pfVar2 = (float *)((int)self->originalVertices + (a1_0 * (self->gridSize).y + a1_0 + a1_1) * 0xc);
+  fVar1 = pfVar2[1];
+  fVar3 = pfVar2[2];
+  ret->field0_0x0 = *pfVar2;
+  ret->field1_0x4 = fVar1;
+  ret->field2_0x8 = fVar3;
   return;
 }
 
@@ -590,15 +584,14 @@ void Grid3D::reuse(Grid3D *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void * __thiscall
-TiledGrid3D::gridWithSize_(TiledGrid3D *this,void *self,char *_cmd,int a1_0,int a1_1)
+void * TiledGrid3D::gridWithSize_(void *self,char *_cmd,int a1_0,int a1_1)
 
 {
   ID IVar1;
   void *pvVar2;
   
   IVar1 = _objc_msgSend((ID)&objc::class_t::TiledGrid3D,"alloc");
-  IVar1 = _objc_msgSend(IVar1,"initWithSize:",_cmd,a1_0);
+  IVar1 = _objc_msgSend(IVar1,"initWithSize:",a1_0,a1_1);
   pvVar2 = (void *)_objc_msgSend(IVar1,"autorelease");
   return pvVar2;
 }
@@ -815,50 +808,46 @@ void TiledGrid3D::setTile_coords_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-TiledGrid3D::originalTile_
-          (TiledGrid3D *this,_ccQuad3 *ret,TiledGrid3D *self,char *_cmd,int a1_0,int a1_1)
+void TiledGrid3D::originalTile_(_ccQuad3 *ret,TiledGrid3D *self,char *_cmd,int a1_0,int a1_1)
 
 {
-  undefined4 *puVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  undefined4 uVar10;
-  undefined4 uVar11;
-  undefined4 uVar12;
+  float *pfVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
   
-  puVar1 = (undefined4 *)
-           ((int)(ret->field3_0x24).field2_0x8 +
-           ((int)_cmd * (int)(ret->field1_0xc).field1_0x4 + a1_0) * 0x30);
-  uVar4 = puVar1[1];
-  uVar7 = puVar1[2];
-  uVar10 = puVar1[3];
-  uVar2 = puVar1[4];
-  uVar5 = puVar1[5];
-  uVar8 = puVar1[6];
-  uVar11 = puVar1[7];
-  uVar3 = puVar1[8];
-  uVar6 = puVar1[9];
-  uVar9 = puVar1[10];
-  uVar12 = puVar1[0xb];
-  *(undefined4 *)this = *puVar1;
-  *(undefined4 *)(this + 4) = uVar4;
-  *(undefined4 *)(this + 8) = uVar7;
-  *(undefined4 *)(this + 0xc) = uVar10;
-  *(undefined4 *)(this + 0x10) = uVar2;
-  *(undefined4 *)(this + 0x14) = uVar5;
-  *(undefined4 *)(this + 0x18) = uVar8;
-  *(undefined4 *)(this + 0x1c) = uVar11;
-  *(undefined4 *)(this + 0x20) = uVar3;
-  *(undefined4 *)(this + 0x24) = uVar6;
-  *(undefined4 *)(this + 0x28) = uVar9;
-  *(undefined4 *)(this + 0x2c) = uVar12;
+  pfVar1 = (float *)((int)self->originalVertices + (a1_0 * (self->gridSize).y + a1_1) * 0x30);
+  fVar4 = pfVar1[1];
+  fVar7 = pfVar1[2];
+  fVar10 = pfVar1[3];
+  fVar2 = pfVar1[4];
+  fVar5 = pfVar1[5];
+  fVar8 = pfVar1[6];
+  fVar11 = pfVar1[7];
+  fVar3 = pfVar1[8];
+  fVar6 = pfVar1[9];
+  fVar9 = pfVar1[10];
+  fVar12 = pfVar1[0xb];
+  (ret->field0_0x0).field0_0x0 = *pfVar1;
+  (ret->field0_0x0).field1_0x4 = fVar4;
+  (ret->field0_0x0).field2_0x8 = fVar7;
+  (ret->field1_0xc).field0_0x0 = fVar10;
+  (ret->field1_0xc).field1_0x4 = fVar2;
+  (ret->field1_0xc).field2_0x8 = fVar5;
+  (ret->field2_0x18).field0_0x0 = fVar8;
+  (ret->field2_0x18).field1_0x4 = fVar11;
+  (ret->field2_0x18).field2_0x8 = fVar3;
+  (ret->field3_0x24).field0_0x0 = fVar6;
+  (ret->field3_0x24).field1_0x4 = fVar9;
+  (ret->field3_0x24).field2_0x8 = fVar12;
   return;
 }
 
@@ -867,49 +856,46 @@ TiledGrid3D::originalTile_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-TiledGrid3D::tile_(TiledGrid3D *this,_ccQuad3 *ret,TiledGrid3D *self,char *_cmd,int a1_0,int a1_1)
+void TiledGrid3D::tile_(_ccQuad3 *ret,TiledGrid3D *self,char *_cmd,int a1_0,int a1_1)
 
 {
-  undefined4 *puVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  undefined4 uVar10;
-  undefined4 uVar11;
-  undefined4 uVar12;
+  float *pfVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
   
-  puVar1 = (undefined4 *)
-           ((int)(ret->field3_0x24).field1_0x4 +
-           ((int)_cmd * (int)(ret->field1_0xc).field1_0x4 + a1_0) * 0x30);
-  uVar4 = puVar1[1];
-  uVar7 = puVar1[2];
-  uVar10 = puVar1[3];
-  uVar2 = puVar1[4];
-  uVar5 = puVar1[5];
-  uVar8 = puVar1[6];
-  uVar11 = puVar1[7];
-  uVar3 = puVar1[8];
-  uVar6 = puVar1[9];
-  uVar9 = puVar1[10];
-  uVar12 = puVar1[0xb];
-  *(undefined4 *)this = *puVar1;
-  *(undefined4 *)(this + 4) = uVar4;
-  *(undefined4 *)(this + 8) = uVar7;
-  *(undefined4 *)(this + 0xc) = uVar10;
-  *(undefined4 *)(this + 0x10) = uVar2;
-  *(undefined4 *)(this + 0x14) = uVar5;
-  *(undefined4 *)(this + 0x18) = uVar8;
-  *(undefined4 *)(this + 0x1c) = uVar11;
-  *(undefined4 *)(this + 0x20) = uVar3;
-  *(undefined4 *)(this + 0x24) = uVar6;
-  *(undefined4 *)(this + 0x28) = uVar9;
-  *(undefined4 *)(this + 0x2c) = uVar12;
+  pfVar1 = (float *)((int)self->vertices + (a1_0 * (self->gridSize).y + a1_1) * 0x30);
+  fVar4 = pfVar1[1];
+  fVar7 = pfVar1[2];
+  fVar10 = pfVar1[3];
+  fVar2 = pfVar1[4];
+  fVar5 = pfVar1[5];
+  fVar8 = pfVar1[6];
+  fVar11 = pfVar1[7];
+  fVar3 = pfVar1[8];
+  fVar6 = pfVar1[9];
+  fVar9 = pfVar1[10];
+  fVar12 = pfVar1[0xb];
+  (ret->field0_0x0).field0_0x0 = *pfVar1;
+  (ret->field0_0x0).field1_0x4 = fVar4;
+  (ret->field0_0x0).field2_0x8 = fVar7;
+  (ret->field1_0xc).field0_0x0 = fVar10;
+  (ret->field1_0xc).field1_0x4 = fVar2;
+  (ret->field1_0xc).field2_0x8 = fVar5;
+  (ret->field2_0x18).field0_0x0 = fVar8;
+  (ret->field2_0x18).field1_0x4 = fVar11;
+  (ret->field2_0x18).field2_0x8 = fVar3;
+  (ret->field3_0x24).field0_0x0 = fVar6;
+  (ret->field3_0x24).field1_0x4 = fVar9;
+  (ret->field3_0x24).field2_0x8 = fVar12;
   return;
 }
 

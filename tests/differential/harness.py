@@ -8,17 +8,20 @@ therefore produce the same log.
 """
 import csv
 import math
+import random
+import re
 import struct
 import sys
 from pathlib import Path
 
-from unicorn import (UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_INVALID, UC_MODE_ARM, Uc, UcError)
+from unicorn import (UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_INVALID, UC_HOOK_MEM_WRITE, UC_MODE_ARM, Uc, UcError)
 from unicorn.arm_const import (UC_ARM_REG_C1_C0_2, UC_ARM_REG_FPEXC, UC_ARM_REG_FPSCR, UC_ARM_REG_LR, UC_ARM_REG_PC,
                                UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R7, UC_ARM_REG_SP, UC_CPU_ARM_1176)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from macho.image import Image  # noqa: E402
+from messages import ENCODINGS, FORMAT, UNTIL_NIL  # noqa: E402
 
 RECON, TRAMP, FAKE, HEAP, STACK = 0x10000000, 0x20000000, 0x30000000, 0x40000000, 0x50000000
 STACK_SIZE, RETURN = 0x40000, 0x2FFF0000
@@ -58,27 +61,26 @@ def split_types(enc):
     return out
 
 
+def size_of(t):
+    if t[0] == "{":
+        return sum(size_of(x) for x in split_types(t[t.index("=") + 1:-1])) if "=" in t else 0
+    return {"v": 0, "c": 1, "C": 1, "B": 1, "s": 2, "S": 2, "d": 8, "q": 8, "Q": 8}.get(t[0], 4)
+
+
 def words(t):
     """32-bit argument words of a type (this ABI packs arguments without alignment)."""
-    if t[0] in "dqQ":
-        return 2
-    if t[0] == "{":
-        body, n, i = t[t.index("=") + 1:-1] if "=" in t else "", 0, 0
-        while i < len(body):
-            sub = split_types(body[i:])
-            return sum(words(x) for x in sub)
-        return n
-    return 0 if t == "v" else 1
+    return (size_of(t) + 3) // 4
 
 
 class Machine:
     # imported C functions: argument kinds (s string, w word, d double, f float, o output buffer, b data of size*count)
-    C = {"NSSearchPathForDirectoriesInDomains": "www", "fopen": "ss", "fclose": "w", "fwrite": "bwww", "sprintf": "oss",
-         "rand": "", "srand": "w", "time": "w"}
+    C = {"NSSearchPathForDirectoriesInDomains": "www", "fopen": "ss", "fclose": "w", "fwrite": "bwww", "fread": "owww", "srand": "w", "sprintf": "oss",
+         "rand": "", "time": "w", "UIApplicationMain": "wwww", "objc_setProperty": "wswwcc"}
     MATH = {"sin": math.sin, "cos": math.cos, "sqrt": math.sqrt, "fabs": math.fabs, "tan": math.tan, "atan": math.atan}
     MATHF = {"acosf": math.acos, "sqrtf": math.sqrt, "fabsf": math.fabs, "sinf": math.sin, "cosf": math.cos}
 
-    def __init__(self, build, objects):
+    def __init__(self, build, objects, replies=()):
+        self.replies = dict(replies)
         self.img = Image(ROOT / ".work" / "originals" / f"{build}.macho")
         self.mu = mu = Uc(UC_ARCH_ARM, UC_MODE_ARM)
         mu.ctl_set_cpu_model(UC_CPU_ARM_1176)
@@ -94,9 +96,19 @@ class Machine:
         for a, name in self.img.imports.items():
             if self.img.section_at(a).flags & 0xFF != 8:  # pointer slots; stubs jump through them
                 self.put(a, self.import_addr(name))
-        self.data_sections = [(s.addr, s.size) for s in self.img.sections
-                              if s.segment == "__DATA" and s.name in ("__data", "__common", "__bss")]
+        self.img._extern_ref(0)
+        # relocation addresses count from the image's start or from its first writable segment; the slots to fill are 0
+        ext = self.img._ext
+        bases = [0] + [va for _n, va, *_r in self.img.segments]
+        base = max(bases, key=lambda b: sum(self.img.section_at(b + a) is not None and self.img.u32(b + a) == 0 for a in ext))
+        for a, name in ext.items():
+            sect = self.img.section_at(base + a)
+            if sect and sect.name in ("__objc_classrefs", "__objc_superrefs", "__objc_data"):
+                self.put(base + a, self.import_addr(name))
+        self.class_names = {a: n for a, n in self.img.symbols.items() if n.startswith("_OBJC_CLASS_$_")}
         self.cfstrings = []
+        s = self.img.section("__cstring")
+        self.cstrings = (s.addr, s.addr + s.size)
         s = self.img.section("__cfstring")
         self.cfstrings.append((s.addr, s.size))
         self.recon_symbols, self.recon_end = {}, RECON
@@ -107,12 +119,15 @@ class Machine:
             for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE):
                 self.methods[r["va"]] = r
                 self.encodings.setdefault(r["selector"], r["encoding"])
+        self.encodings.update(ENCODINGS)
         mu.reg_write(UC_ARM_REG_C1_C0_2, 0xF << 20)
         mu.reg_write(UC_ARM_REG_FPEXC, 1 << 30)
         mu.hook_add(UC_HOOK_CODE, self._import, begin=TRAMP, end=TRAMP + 0xFFFF)
         mu.hook_add(UC_HOOK_CODE, self._cover)
         mu.hook_add(UC_HOOK_MEM_INVALID, self._invalid)
-        self.clean = [(a, bytes(mu.mem_read(a, n))) for a, n in self.data_sections]
+        mu.hook_add(UC_HOOK_MEM_WRITE, self._written, begin=0, end=RECON - 1)
+        self.dirty = {}  # word address in the original's data -> value before the call
+        mu.mem_write(FAKE, b"fake\0" * 0x3333)
 
     # ---- memory
     def put(self, a, v):
@@ -149,7 +164,14 @@ class Machine:
             if s.name == "__cfstring":
                 self.cfstrings.append((base + s.addr, s.size))
             self.recon_end = max(self.recon_end, base + s.addr + s.size)
+        shared = []  # globals the object defines that the original has too: both sides must use the original's
         for a, n in obj.symbols.items():
+            if n.startswith("_OBJC_CLASS_$_"):
+                self.class_names[base + a] = n
+            sect = obj.section_at(a)
+            if sect and sect.segment == "__DATA" and n in self.img.addr and not n.startswith("_OBJC_"):
+                later = [x for x in obj.symbols if x > a] + [sect.addr + sect.size]
+                shared.append((a, min(later), self.img.addr[n]))
             if n.startswith(("-[", "+[", "_")) and not n.startswith("_OBJC_"):
                 self.recon_symbols[n] = base + a
         for a, name in obj.imports.items():  # non-lazy pointers to symbols of other files: no relocation entry
@@ -169,7 +191,10 @@ class Machine:
                             raise ValueError(f"{path}: scattered relocation; build with -mdynamic-no-pic")
                         kind, ext, sym, at = info >> 28, info >> 27 & 1, info & 0xFFFFFF, base + saddr + r
                         if kind == 0:      # ARM_RELOC_VANILLA
-                            self.put(at, self.get(at) + (self.resolve(obj.nlist[sym][0]) if ext else base))
+                            v = self.get(at)
+                            to = self.resolve(obj.nlist[sym][0]) if ext else \
+                                next((g - a for a, b, g in shared if a <= v < b), base)
+                            self.put(at, v + to)
                         elif kind == 5:    # ARM_RELOC_BR24
                             if ext:
                                 self._branch(at, self.resolve(obj.nlist[sym][0]))
@@ -197,6 +222,12 @@ class Machine:
 
     def canon(self, v):
         """A pointer that legitimately differs between the two sides, as what it stands for."""
+        if v in self.class_names:
+            return self.class_names[v]
+        if v in self.tramp_name:
+            return self.tramp_name[v]
+        if self.cstrings[0] <= v < self.cstrings[1]:
+            return "'" + self.cstr(v)
         for a, n in self.cfstrings:
             if a <= v < a + n:
                 return "@" + repr(self.cstr(self.get(v + 8)))
@@ -211,7 +242,7 @@ class Machine:
             x = float((n * 37 + self.seed) % 400 - 100) + 0.25
             return f32(x) if kind == "f" else struct.unpack("<2I", struct.pack("<d", x))
         if kind in ("c", "C", "B"):
-            return (n + self.seed) & 1
+            return random.Random(n * 1000003 + self.seed).getrandbits(1)
         if kind in "iIsSlL":
             return (n * 7 + self.seed) % 50
         return FAKE + 0x100 * (n % 0x1000) + 0x10
@@ -219,19 +250,59 @@ class Machine:
     def _import(self, mu, addr, _size, _):
         name = self.tramp_name.get(addr)
         ret = 0
-        if name in ("_objc_msgSend", "_objc_msgSend_stret"):
+        if name in ("_objc_msgSend", "_objc_msgSend_stret", "_objc_msgSendSuper2"):
             st = name.endswith("stret")
             out, recv, sel = (self._args(3) if st else [0] + self._args(2))
             sel = self.cstr(sel)
+            if name.endswith("Super2"):
+                cls = self.canon(self.get(recv + 4))
+                self.log.append(("super", self.get(recv), cls))
+                recv = self.get(recv)
             enc = self.encodings.get(sel)
             types = split_types(enc) if enc else ["@", "@", ":"] + ["@"] * sel.count(":")
             args = self._args(sum(words(t) for t in types[3:]), 3 if st else 2)
-            self.log.append(("msg", self.canon(recv), sel, tuple(self.canon(a) for a in args)))
+            if sel in UNTIL_NIL:
+                while args[-1]:
+                    args += self._args(1, 2 + len(args))
+            elif sel in FORMAT:
+                kinds = re.findall(r"%[-0-9.]*l*([a-zA-Z@])", str(self.canon(args[0])))
+                args += self._args(sum(2 if c in "feg" else 1 for c in kinds), 3)
+            # callers may leave the upper bits of a small argument undefined
+            k = 0
+            for t in types[3:]:
+                if t == ":":
+                    args[k] = "@selector " + self.cstr(args[k])
+                elif t[0] in "cCB":
+                    args[k] &= 0xFF
+                elif t[0] in "sS":
+                    args[k] &= 0xFFFF
+                k += words(t)
+            self.log.append(("msg", self.canon(recv), sel, tuple(a if isinstance(a, str) else self.canon(a) for a in args)))
             if st:
                 for i in range(words(types[0])):
                     self.put(out + 4 * i, f32(float((len(self.log) * 31 + i * 7 + self.seed) % 300)))
             else:
-                ret = self._answer(types[0][0])
+                ret = self.replies[sel][(len(self.log) + self.seed) % len(self.replies[sel])] if sel in self.replies else \
+                    recv if name.endswith("Super2") and sel == "init" and self.seed % 7 else \
+                    0 if name.endswith("Super2") and sel == "init" else self._answer(types[0][0])
+        elif name in ("__Unwind_SjLj_Register", "__Unwind_SjLj_Unregister"):
+            pass  # exception bookkeeping of the original's compiler; nothing throws here
+        elif name == "_NSLog":
+            a = self._args(4)
+            n = len(re.findall(r"%[^%]", str(self.canon(a[0]))))
+            self.log.append(("NSLog", self.canon(a[0]), *a[1:1 + n]))
+        elif name == "_CGAffineTransformMakeTranslation":  # returned through a pointer
+            out, tx, ty = self._args(3)
+            for i, v in enumerate((f32(1.0), 0, 0, f32(1.0), tx, ty)):
+                self.put(out + 4 * i, v)
+            ret = out
+        elif name in ("___divsi3", "___modsi3"):
+            a, b = (struct.unpack("<i", struct.pack("<I", v))[0] for v in self._args(2))
+            q = abs(a) // abs(b) * (1 if (a < 0) == (b < 0) else -1) if b else 0
+            ret = (q if name == "___divsi3" else a - q * b) & 0xFFFFFFFF
+        elif name in ("___udivsi3", "___umodsi3"):
+            a, b = self._args(2)
+            ret = (a // b if name == "___udivsi3" else a % b) if b else 0
         elif name and name[1:] in self.MATH:
             a, b = self._args(2)
             x = struct.unpack("<d", struct.pack("<2I", a, b))[0]
@@ -243,17 +314,21 @@ class Machine:
             raw = self._args(len(spec))
             for k, v in zip(spec, raw):
                 vals.append(self.cstr(v) if k == "s" else "out" if k == "o" else
-                            bytes(mu.mem_read(v, raw[1] * raw[2])) if k == "b" else self.canon(v))
+                            bytes(mu.mem_read(v, raw[1] * raw[2])) if k == "b" else v & 0xFF if k == "c" else self.canon(v))
             self.log.append((name[1:], *vals))
             if name == "_sprintf":
                 if vals[1] != "%s":
                     raise NotImplementedError("sprintf format " + vals[1])
                 mu.mem_write(raw[0], vals[2].encode("latin1") + b"\0")
                 ret = len(vals[2])
+            elif name == "_fread":
+                self._touch(raw[0], raw[1] * raw[2])
+                mu.mem_write(raw[0], bytes((self.seed * 13 + 7 * i) & 0xFF for i in range(raw[1] * raw[2])))
+                ret = raw[2]
             elif name == "_fopen" and self.seed % 5 == 0:
                 ret = 0  # the file can't be opened
             elif name in ("_rand", "_time"):
-                ret = (len(self.log) * 7919 + self.seed * 104729) & 0x7FFFFFFF
+                ret = random.Random(len(self.log) * 1000003 + self.seed).getrandbits(31)
             else:
                 ret = self._answer()
         else:
@@ -276,6 +351,15 @@ class Machine:
     def _cover(self, _mu, addr, _size, _):
         self.covered.add(addr)
 
+    def _written(self, _mu, _access, addr, size, _value, _):
+        for a in range(addr & ~3, addr + size, 4):
+            self.dirty.setdefault(a, self.get(a))
+
+    def _touch(self, addr, size):
+        """Data the harness itself writes on the code's behalf (fread)."""
+        if addr < RECON:
+            self._written(None, None, addr, size, None, None)
+
     def _invalid(self, mu, access, addr, size, value, _):
         self.error = f"bad memory access at {addr:#x} from {mu.reg_read(UC_ARM_REG_PC):#x}"
         return False
@@ -284,16 +368,14 @@ class Machine:
     def call(self, entry, args, obj, globals_, seed, ret_words, sret):
         """Returns (result words, object bytes, changed globals, log), or raises RuntimeError if the code faulted."""
         mu = self.mu
-        for a, b in self.clean:
-            mu.mem_write(a, b)
         for a, v in globals_:
             self.put(a, v)
-        mu.mem_write(FAKE, b"fake\0" * 0x3333)
+        self.dirty = {}
         mu.mem_write(HEAP, obj)
         out = HEAP + 0x80000
         mu.mem_write(out, b"\xCC" * 64)
-        mu.mem_write(STACK, b"\0" * STACK_SIZE)
         sp = STACK + STACK_SIZE - 0x1000
+        mu.mem_write(sp - 0x2000, b"\0" * 0x3000)
         w = ([out] if sret else []) + args
         for i, v in enumerate(w):
             if i < 4:
@@ -308,6 +390,8 @@ class Machine:
         try:
             mu.emu_start(entry, RETURN, count=MAX_STEPS)
         except UcError as e:
+            for a, before in self.dirty.items():
+                self.put(a, before)
             raise RuntimeError(self.error or str(e)) from None
         if self.error or mu.reg_read(UC_ARM_REG_PC) != RETURN:
             raise RuntimeError(self.error or "did not return")
@@ -318,8 +402,9 @@ class Machine:
         else:
             result = tuple(mu.reg_read(UC_ARM_REG_R0 + i) for i in range(ret_words))
         changed = {}
-        for a, before in self.clean:
-            now = bytes(mu.mem_read(a, len(before)))
+        for a, before in self.dirty.items():
+            now = self.get(a)
             if now != before:
-                changed.update({a + i: now[i:i + 4] for i in range(0, len(now), 4) if now[i:i + 4] != before[i:i + 4]})
+                changed[a] = now
+            self.put(a, before)
         return result, bytes(mu.mem_read(HEAP, len(obj))), changed, self.log

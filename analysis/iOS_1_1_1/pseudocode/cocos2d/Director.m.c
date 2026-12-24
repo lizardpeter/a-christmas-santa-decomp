@@ -1137,21 +1137,21 @@ void Director::setNextScene(Director *self,char *_cmd)
 
 /* Function Stack Size: 0x8 bytes */
 
-void __thiscall Director::pause(Director *this,Director *self,char *_cmd)
+void Director::pause(Director *self,char *_cmd)
 
 {
+  undefined4 uVar1;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
   
-  if (this[0x40] != (Director)0x0) {
+  if (self->isPaused_ != '\0') {
     return;
   }
-  *(undefined4 *)(this + 0x14) = *(undefined4 *)(this + 0xc);
-  *(undefined4 *)(this + 0x18) = *(undefined4 *)(this + 0x10);
-  setAnimationInterval_
-            (this,(Director *)"setAnimationInterval:",(char *)0x0,
-             (double)CONCAT44(unaff_r5,unaff_r4));
-  this[0x40] = (Director)0x1;
+  uVar1 = *(undefined4 *)((int)&self->animationInterval + 4);
+  *(undefined4 *)&self->oldAnimationInterval = *(undefined4 *)&self->animationInterval;
+  *(undefined4 *)((int)&self->oldAnimationInterval + 4) = uVar1;
+  setAnimationInterval_(self,"setAnimationInterval:",(double)CONCAT44(unaff_r5,unaff_r4));
+  self->isPaused_ = '\x01';
   return;
 }
 
@@ -1168,9 +1168,8 @@ void Director::resume(Director *self,char *_cmd)
   undefined4 in_stack_ffffffec;
   
   if (self->isPaused_ != '\0') {
-    setAnimationInterval_
-              ((Director *)self,(Director *)"setAnimationInterval:",
-               *(char **)&self->oldAnimationInterval,(double)CONCAT44(unaff_r4,in_stack_ffffffec));
+    setAnimationInterval_(self,"setAnimationInterval:",(double)CONCAT44(unaff_r4,in_stack_ffffffec))
+    ;
     iVar1 = _gettimeofday((timeval *)&self->lastUpdate,(void *)0x0);
     if (iVar1 != 0) {
       NSException::exceptionWithName_reason_userInfo_
@@ -1244,18 +1243,19 @@ void Director::stopAnimation(Director *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall Director::setAnimationInterval_(Director *this,Director *self,char *_cmd,double a1)
+void Director::setAnimationInterval_(Director *self,char *_cmd,double a1)
 
 {
+  undefined4 in_r2;
   undefined4 in_r3;
   
-  *(char **)(this + 0xc) = _cmd;
-  *(undefined4 *)(this + 0x10) = in_r3;
-  if (*(int *)(this + 8) == 0) {
+  *(undefined4 *)&self->animationInterval = in_r2;
+  *(undefined4 *)((int)&self->animationInterval + 4) = in_r3;
+  if (self->animationTimer == (void *)0x0) {
     return;
   }
-  stopAnimation((Director *)this,"stopAnimation");
-  startAnimation((Director *)this,"startAnimation");
+  stopAnimation(self,"stopAnimation");
+  startAnimation(self,"startAnimation");
   return;
 }
 

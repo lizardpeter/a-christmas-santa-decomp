@@ -38,9 +38,8 @@ void OFTimerHeartbeat::pulse(OFTimerHeartbeat *self,char *_cmd)
 
 /* Function Stack Size: 0x18 bytes */
 
-void * __thiscall
-OFTimerHeartbeat::scheduledTimerWithInterval_target_selector_
-          (OFTimerHeartbeat *this,void *self,char *_cmd,double a1,void *a2,char *a3)
+void * OFTimerHeartbeat::scheduledTimerWithInterval_target_selector_
+                 (void *self,char *_cmd,double a1,void *a2,char *a3)
 
 {
   ID IVar1;
@@ -51,8 +50,8 @@ OFTimerHeartbeat::scheduledTimerWithInterval_target_selector_
   IVar1 = _objc_msgSend(IVar1,"autorelease");
   pvVar2 = (void *)NSTimer::scheduledTimerWithTimeInterval_target_selector_userInfo_repeats_
                              ((ID)&_OBJC_CLASS___NSTimer,
-                              "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",
-                              _cmd,a2,IVar1,"pulse",0,1);
+                              "scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:",a2,
+                              a3,IVar1,"pulse",0,1);
   return pvVar2;
 }
 

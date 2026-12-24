@@ -101,15 +101,14 @@ void OFPollerResourceType::clearLastSeenId(OFPollerResourceType *self,char *_cmd
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-OFPollerResourceType::forceLastSeenId_
-          (OFPollerResourceType *this,OFPollerResourceType *self,char *_cmd,longlong a1)
+void OFPollerResourceType::forceLastSeenId_(OFPollerResourceType *self,char *_cmd,longlong a1)
 
 {
+  undefined4 in_r2;
   undefined4 in_r3;
   
-  *(char **)(this + 8) = _cmd;
-  *(undefined4 *)(this + 0xc) = in_r3;
+  *(undefined4 *)&self->mLastSeenId = in_r2;
+  *(undefined4 *)((int)&self->mLastSeenId + 4) = in_r3;
   return;
 }
 
@@ -221,15 +220,14 @@ longlong OFPollerResourceType::lastSeenId(OFPollerResourceType *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-OFPollerResourceType::setLastSeenId_
-          (OFPollerResourceType *this,OFPollerResourceType *self,char *_cmd,longlong a1)
+void OFPollerResourceType::setLastSeenId_(OFPollerResourceType *self,char *_cmd,longlong a1)
 
 {
+  undefined4 in_r2;
   undefined4 in_r3;
   
-  *(char **)(this + 8) = _cmd;
-  *(undefined4 *)(this + 0xc) = in_r3;
+  *(undefined4 *)&self->mLastSeenId = in_r2;
+  *(undefined4 *)((int)&self->mLastSeenId + 4) = in_r3;
   return;
 }
 

@@ -77,9 +77,8 @@ void OFMultilineTextField::awakeFromNib(OFMultilineTextField *self,char *_cmd)
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-OFMultilineTextField::setContentOffset_
-          (OFMultilineTextField *this,OFMultilineTextField *self,char *_cmd,float a1_0,float a1_1)
+void OFMultilineTextField::setContentOffset_
+               (OFMultilineTextField *self,char *_cmd,float a1_0,float a1_1)
 
 {
   undefined4 uVar1;
@@ -98,21 +97,21 @@ OFMultilineTextField::setContentOffset_
   objc_super local_28;
   
   local_28.super_class = &objc::class_t::OFMultilineTextField;
-  local_28.receiver = (ID)this;
-  _objc_msgSendSuper2(&local_28,"setContentOffset:",_cmd,a1_0);
-  _objc_msgSend_stret((undefined *)&local_58,*(ID *)(this + 0x160),"frame");
+  local_28.receiver = (ID)self;
+  _objc_msgSendSuper2(&local_28,"setContentOffset:",a1_0,a1_1);
+  _objc_msgSend_stret((undefined *)&local_58,(ID)self->backgroundTextField,"frame");
   local_48 = local_58;
   local_44 = uStack_54;
   uStack_40 = uStack_50;
   uStack_3c = uStack_4c;
-  uVar1 = _floorf(a1_0);
-  local_48 = _floorf(_cmd);
+  uVar1 = _floorf(a1_1);
+  local_48 = _floorf(a1_0);
   local_30 = uStack_40;
   uStack_2c = uStack_3c;
   local_44 = uVar1;
   local_38 = local_48;
   uStack_34 = uVar1;
-  _objc_msgSend(*(ID *)(this + 0x160),"setFrame:",local_48,uVar1,uStack_40,uStack_3c);
+  _objc_msgSend((ID)self->backgroundTextField,"setFrame:",local_48,uVar1,uStack_40,uStack_3c);
   return;
 }
 

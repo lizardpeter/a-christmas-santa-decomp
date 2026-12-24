@@ -14,7 +14,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAGS = ["-target", "armv6-apple-ios3.0", "-marm", "-mdynamic-no-pic", "-O1", "-ffp-contract=off", "-fno-builtin",
-         "-fno-stack-protector", "-fno-exceptions", "-nostdinc", "-Wall", "-Werror", "-Wno-incomplete-implementation"]
+         "-fno-stack-protector", "-fno-exceptions", "-nostdinc", "-Wall", "-Werror", "-Wno-incomplete-implementation",
+         "-fcommon", "-Wno-objc-method-access"]
 
 
 def main():

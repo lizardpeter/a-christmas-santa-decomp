@@ -4,10 +4,8 @@
 
 /* Function Stack Size: 0x20 bytes */
 
-void * __thiscall
-Texture2D::initWithData_pixelFormat_pixelsWide_pixelsHigh_contentSize_
-          (Texture2D *this,Texture2D *self,char *_cmd,void *a1,int a2,uint a3,uint a4,float a5_0,
-          float a5_1)
+void * Texture2D::initWithData_pixelFormat_pixelsWide_pixelsHigh_contentSize_
+                 (Texture2D *self,char *_cmd,void *a1,int a2,uint a3,uint a4,float a5_0,float a5_1)
 
 {
   void *self_00;
@@ -21,30 +19,30 @@ Texture2D::initWithData_pixelFormat_pixelsWide_pixelsHigh_contentSize_
   
   coprocessor_store(0xb,in_cr8,auStack_2c);
   local_34.super_class = &objc::class_t::Texture2D;
-  local_34.receiver = (ID)this;
+  local_34.receiver = (ID)self;
   self_00 = (void *)_objc_msgSendSuper2(&local_34,"init");
   if (self_00 == (void *)0x0) goto LAB_0012ca84;
   _glGenTextures(1,(int)self_00 + 4);
   _glBindTexture(0xde1,*(undefined4 *)((int)self_00 + 4));
   _objc_msgSend((ID)self_00,"setAntiAliasTexParameters");
-  switch(a1) {
-  case (void *)0x1:
+  switch(a2) {
+  case 1:
     pcVar3 = "ework/OpenGLES";
     goto LAB_0012cae4;
-  case (void *)0x2:
+  case 2:
     uVar1 = 0x8363;
     pcVar3 = "mework/OpenGLES";
     break;
-  case (void *)0x3:
+  case 3:
     pcVar3 = "amework/OpenGLES";
 LAB_0012cae4:
     uVar1 = 0x1401;
     break;
-  case (void *)0x4:
+  case 4:
     pcVar3 = "ework/OpenGLES";
     uVar1 = 0x8033;
     break;
-  case (void *)0x5:
+  case 5:
     uVar1 = 0x8034;
     pcVar3 = "ework/OpenGLES";
     break;
@@ -53,17 +51,17 @@ LAB_0012cae4:
               ((ID)&_OBJC_CLASS___NSException,"raise:format:",*(undefined4 *)PTR_00179240,&cf___);
     goto LAB_0012ca04;
   }
-  _glTexImage2D(0xde1,0,pcVar3,a2,a3,0,pcVar3,uVar1,_cmd);
+  _glTexImage2D(0xde1,0,pcVar3,a3,a4,0,pcVar3,uVar1,a1);
 LAB_0012ca04:
-  fVar2 = (float)VectorUnsignedToFloat(a2,(byte)(in_fpscr >> 0x16) & 3);
-  *(uint *)((int)self_00 + 8) = a4;
-  *(float *)((int)self_00 + 0xc) = a5_0;
-  *(int *)((int)self_00 + 0x10) = a2;
-  *(uint *)((int)self_00 + 0x14) = a3;
-  *(void **)((int)self_00 + 0x18) = a1;
-  *(float *)((int)self_00 + 0x1c) = (float)a4 / fVar2;
   fVar2 = (float)VectorUnsignedToFloat(a3,(byte)(in_fpscr >> 0x16) & 3);
-  *(float *)((int)self_00 + 0x20) = a5_0 / fVar2;
+  *(float *)((int)self_00 + 8) = a5_0;
+  *(float *)((int)self_00 + 0xc) = a5_1;
+  *(uint *)((int)self_00 + 0x10) = a3;
+  *(uint *)((int)self_00 + 0x14) = a4;
+  *(int *)((int)self_00 + 0x18) = a2;
+  *(float *)((int)self_00 + 0x1c) = a5_0 / fVar2;
+  fVar2 = (float)VectorUnsignedToFloat(a4,(byte)(in_fpscr >> 0x16) & 3);
+  *(float *)((int)self_00 + 0x20) = a5_1 / fVar2;
   *(undefined1 *)((int)self_00 + 0x24) = 0;
 LAB_0012ca84:
   coprocessor_load(0xb,in_cr8,auStack_2c);
@@ -228,20 +226,18 @@ void * objc::Categories::Texture2D_Text_::initWithString_fontName_fontSize_
 
 /* Function Stack Size: 0x10 bytes */
 
-void __thiscall
-objc::Categories::Texture2D_Drawing_::drawAtPoint_
-          (Texture2D_Drawing_ *this,void *self,char *_cmd,float a1_0,float a1_1)
+void objc::Categories::Texture2D_Drawing_::drawAtPoint_(void *self,char *_cmd,float a1_0,float a1_1)
 
 {
   uint in_fpscr;
   float fVar1;
-  char *local_5c;
+  float local_5c;
   float local_58;
   undefined4 local_54;
   float local_50;
   float local_4c;
   undefined4 local_48;
-  char *local_44;
+  float local_44;
   float local_40;
   undefined4 local_3c;
   float local_38;
@@ -256,29 +252,31 @@ objc::Categories::Texture2D_Drawing_::drawAtPoint_
   float local_14;
   undefined4 local_10;
   
-  local_28 = *(float *)(this + 0x20);
-  local_24 = *(float *)(this + 0x1c);
+  local_28 = *(float *)((int)self + 0x20);
+  local_24 = *(float *)((int)self + 0x1c);
   local_2c = 0;
   local_1c = 0;
   local_18 = 0;
   local_10 = 0;
-  fVar1 = (float)VectorUnsignedToFloat(*(undefined4 *)(this + 0x10),(byte)(in_fpscr >> 0x16) & 3);
+  fVar1 = (float)VectorUnsignedToFloat
+                           (*(undefined4 *)((int)self + 0x10),(byte)(in_fpscr >> 0x16) & 3);
   local_54 = 0;
   local_48 = 0;
   local_3c = 0;
-  local_50 = (float)_cmd + fVar1 * local_24;
+  local_50 = a1_0 + fVar1 * local_24;
   local_30 = 0;
-  fVar1 = (float)VectorUnsignedToFloat(*(undefined4 *)(this + 0x14),(byte)(in_fpscr >> 0x16) & 3);
-  local_40 = a1_0 + fVar1 * local_28;
-  local_5c = _cmd;
-  local_58 = a1_0;
-  local_4c = a1_0;
-  local_44 = _cmd;
+  fVar1 = (float)VectorUnsignedToFloat
+                           (*(undefined4 *)((int)self + 0x14),(byte)(in_fpscr >> 0x16) & 3);
+  local_40 = a1_1 + fVar1 * local_28;
+  local_5c = a1_0;
+  local_58 = a1_1;
+  local_4c = a1_1;
+  local_44 = a1_0;
   local_38 = local_50;
   local_34 = local_40;
   local_20 = local_28;
   local_14 = local_24;
-  _glBindTexture(0xde1,*(undefined4 *)(this + 4));
+  _glBindTexture(0xde1,*(undefined4 *)((int)self + 4));
   _glVertexPointer(3,0x1406,0,&local_5c);
   _glTexCoordPointer(2,0x1406,0,&local_2c);
   _glDrawArrays(5,0,4);
@@ -521,10 +519,8 @@ void * objc::Categories::Texture2D_PVRTC_::initWithPVRTCData_level_bpp_hasAlpha_
 
 /* Function Stack Size: 0x20 bytes */
 
-void * __thiscall
-objc::Categories::Texture2D_Text_::initWithString_dimensions_alignment_fontName_fontSize_
-          (Texture2D_Text_ *this,void *self,char *_cmd,void *a1,float a2_0,float a2_1,int a3,
-          void *a4,float a5)
+void * objc::Categories::Texture2D_Text_::initWithString_dimensions_alignment_fontName_fontSize_
+                 (void *self,char *_cmd,void *a1,float a2_0,float a2_1,int a3,void *a4,float a5)
 
 {
   ID IVar1;
@@ -539,39 +535,40 @@ objc::Categories::Texture2D_Text_::initWithString_dimensions_alignment_fontName_
   size_t sVar8;
   uint uVar9;
   float fVar10;
-  undefined4 uVar11;
+  float fVar11;
+  undefined4 uVar12;
   undefined auStack_50 [8];
   undefined4 local_48;
   undefined4 local_44;
-  void *local_40;
+  float local_40;
   float local_3c;
   undefined1 auStack_38 [20];
   
   coprocessor_store(0xb,in_cr8,auStack_38);
-  IVar1 = UIFont::fontWithName_size_((ID)&_OBJC_CLASS___UIFont,"fontWithName:size:",a3,a4);
-  sVar8 = VectorFloatToUnsigned(a1,3);
+  IVar1 = UIFont::fontWithName_size_((ID)&_OBJC_CLASS___UIFont,"fontWithName:size:",a4,a5);
+  sVar8 = VectorFloatToUnsigned(a2_0,3);
   if ((sVar8 != 1) && ((sVar8 & sVar8 - 1) != 0)) {
     if (1 < sVar8) {
       uVar7 = 1;
       do {
         uVar7 = uVar7 * 2;
       } while (uVar7 < sVar8);
-      uVar9 = VectorFloatToUnsigned(a2_0,3);
+      uVar9 = VectorFloatToUnsigned(a2_1,3);
       goto joined_r0x0012d514;
     }
     sVar8 = 1;
   }
-  uVar9 = VectorFloatToUnsigned(a2_0,3);
+  uVar9 = VectorFloatToUnsigned(a2_1,3);
   uVar7 = sVar8;
 joined_r0x0012d514:
   if (uVar9 == 1) {
-    uVar11 = 0x3f800000;
+    uVar12 = 0x3f800000;
   }
   else if ((uVar9 & uVar9 - 1) == 0) {
-    uVar11 = VectorUnsignedToFloat(uVar9,(byte)(in_fpscr >> 0x16) & 3);
+    uVar12 = VectorUnsignedToFloat(uVar9,(byte)(in_fpscr >> 0x16) & 3);
   }
   else if (uVar9 < 2) {
-    uVar11 = 0x3f800000;
+    uVar12 = 0x3f800000;
     uVar9 = 1;
   }
   else {
@@ -579,29 +576,29 @@ joined_r0x0012d514:
     do {
       uVar6 = uVar6 * 2;
     } while (uVar6 < uVar9);
-    uVar11 = VectorUnsignedToFloat(uVar6,(byte)(in_fpscr >> 0x16) & 3);
+    uVar12 = VectorUnsignedToFloat(uVar6,(byte)(in_fpscr >> 0x16) & 3);
     uVar9 = uVar6;
   }
   uVar2 = _CGColorSpaceCreateDeviceGray();
-  pvVar5 = a1;
   fVar10 = a2_0;
+  fVar11 = a2_1;
   pvVar3 = _calloc(uVar9,uVar7);
   uVar4 = _CGBitmapContextCreate(pvVar3,uVar7,uVar9,8,uVar7,uVar2,0);
   _CGColorSpaceRelease(uVar2);
   _CGContextSetGrayFillColor(uVar4,0x3f800000,0x3f800000);
-  _CGContextTranslateCTM(uVar4,0,uVar11);
+  _CGContextTranslateCTM(uVar4,0,uVar12);
   _CGContextScaleCTM(uVar4,0x3f800000,0xbf800000);
   _UIGraphicsPushContext(uVar4);
   local_44 = 0;
   local_48 = 0;
-  local_40 = pvVar5;
-  local_3c = fVar10;
-  _objc_msgSend_stret(auStack_50,(ID)_cmd,"drawInRect:withFont:lineBreakMode:alignment:",0,0,pvVar5,
-                      fVar10,IVar1,0,a2_1);
+  local_40 = fVar10;
+  local_3c = fVar11;
+  _objc_msgSend_stret(auStack_50,(ID)a1,"drawInRect:withFont:lineBreakMode:alignment:",0,0,fVar10,
+                      fVar11,IVar1,0,a3);
   _UIGraphicsPopContext();
-  pvVar5 = (void *)_objc_msgSend((ID)this,
+  pvVar5 = (void *)_objc_msgSend((ID)self,
                                  "initWithData:pixelFormat:pixelsWide:pixelsHigh:contentSize:",
-                                 pvVar3,3,uVar7,uVar9,a1,a2_0);
+                                 pvVar3,3,uVar7,uVar9,a2_0,a2_1);
   _CGContextRelease(uVar4);
   _free(pvVar3);
   coprocessor_load(0xb,in_cr8,auStack_38);

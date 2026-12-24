@@ -151,9 +151,8 @@ void Opening::OpeningTimer_(Opening *self,char *_cmd,float a1)
   int iVar4;
   undefined4 uVar5;
   int a3;
-  char *_cmd_00;
   float a1_0;
-  float in_stack_ffffffc8;
+  float a1_1;
   
   iVar4 = self->nFrames;
   if (iVar4 < 0x14) {
@@ -169,19 +168,19 @@ void Opening::OpeningTimer_(Opening *self,char *_cmd,float a1)
     iVar4 = 1;
     goto LAB_0002bf68;
   case 0x15:
-    a1_0 = 300.0;
+    a1_1 = 300.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
-    _cmd_00 = (char *)0x43700000;
+    a1_0 = 240.0;
     break;
   case 0x16:
-    a1_0 = 260.0;
+    a1_1 = 260.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
-    _cmd_00 = (char *)0x43700000;
+    a1_0 = 240.0;
     break;
   case 0x17:
-    a1_0 = 270.0;
+    a1_1 = 270.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",1000);
-    _cmd_00 = (char *)0x43700000;
+    a1_0 = 240.0;
     break;
   case 0x18:
     pvVar2 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
@@ -191,19 +190,19 @@ void Opening::OpeningTimer_(Opening *self,char *_cmd,float a1)
     iVar4 = 1;
     goto LAB_0002bf68;
   case 0x19:
-    a1_0 = 200.0;
+    a1_1 = 200.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-    _cmd_00 = (char *)0x42c80000;
+    a1_0 = 100.0;
     break;
   case 0x1a:
-    a1_0 = 200.0;
+    a1_1 = 200.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-    _cmd_00 = (char *)0x43820000;
+    a1_0 = 260.0;
     break;
   case 0x1b:
-    a1_0 = 200.0;
+    a1_1 = 200.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x3e9);
-    _cmd_00 = (char *)0x43700000;
+    a1_0 = 240.0;
     break;
   default:
     goto switchD_0002be3c_caseD_1c;
@@ -253,27 +252,24 @@ LAB_0002c0d0:
     goto LAB_0002bf68;
   case 0x22:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43200000,132.0,in_stack_ffffffc8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",160.0,132.0);
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d2);
-    a1_0 = 280.0;
-    _cmd_00 = (char *)0x42c80000;
+    a1_1 = 280.0;
+    a1_0 = 100.0;
     break;
   case 0x23:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43820000,132.0,in_stack_ffffffc8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",260.0,132.0);
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d2);
-    a1_0 = 280.0;
-    _cmd_00 = (char *)0x43480000;
+    a1_1 = 280.0;
+    a1_0 = 200.0;
     break;
   case 0x24:
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
-    CocosNode::setPosition_
-              (pCVar1,(CocosNode *)"setPosition:",(char *)0x43960000,132.0,in_stack_ffffffc8);
+    CocosNode::setPosition_(pCVar1,"setPosition:",300.0,132.0);
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d2);
-    a1_0 = 280.0;
-    _cmd_00 = (char *)0x43700000;
+    a1_1 = 280.0;
+    a1_0 = 240.0;
     break;
   case 0x25:
     pvVar2 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
@@ -283,19 +279,19 @@ LAB_0002c0d0:
     iVar4 = 3;
     goto LAB_0002bf68;
   case 0x26:
-    a1_0 = 100.0;
+    a1_1 = 100.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d3);
-    _cmd_00 = (char *)0x43700000;
+    a1_0 = 240.0;
     break;
   case 0x27:
-    a1_0 = 250.0;
+    a1_1 = 250.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d3);
-    _cmd_00 = (char *)0x43700000;
+    a1_0 = 240.0;
     break;
   case 0x28:
-    a1_0 = 244.0;
+    a1_1 = 244.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d3);
-    _cmd_00 = (char *)0x43700000;
+    a1_0 = 240.0;
     break;
   case 0x2a:
     pvVar2 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0x7d1);
@@ -345,19 +341,19 @@ LAB_0002c5e4:
     iVar4 = 3;
     goto LAB_0002bf68;
   case 0x2f:
-    a1_0 = 135.0;
+    a1_1 = 135.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    _cmd_00 = (char *)0x43d20000;
+    a1_0 = 420.0;
     break;
   case 0x30:
-    a1_0 = 135.0;
+    a1_1 = 135.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    _cmd_00 = (char *)0x43a00000;
+    a1_0 = 320.0;
     break;
   case 0x31:
-    a1_0 = 135.0;
+    a1_1 = 135.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbb9);
-    _cmd_00 = (char *)0x43a50000;
+    a1_0 = 330.0;
     break;
   case 0x32:
     pvVar2 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
@@ -367,14 +363,14 @@ LAB_0002c5e4:
     iVar4 = 2;
     goto LAB_0002bf68;
   case 0x33:
-    a1_0 = 100.0;
+    a1_1 = 100.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    _cmd_00 = (char *)0x435c0000;
+    a1_0 = 220.0;
     break;
   case 0x34:
-    a1_0 = 120.0;
+    a1_1 = 120.0;
     pCVar1 = CocosNode::getChildByTag_((CocosNode *)self,"getChildByTag:",0xbba);
-    _cmd_00 = (char *)0x435c0000;
+    a1_0 = 220.0;
     break;
   case 0x35:
     pvVar2 = (void *)_objc_msgSend((ID)&objc::class_t::Sprite,"spriteWithFile:",
@@ -398,7 +394,7 @@ LAB_0002bf68:
     self->nFrames = self->nFrames + 1;
     goto switchD_0002be3c_caseD_1c;
   }
-  CocosNode::setPosition_(pCVar1,(CocosNode *)"setPosition:",_cmd_00,a1_0,in_stack_ffffffc8);
+  CocosNode::setPosition_(pCVar1,"setPosition:",a1_0,a1_1);
   self->nFrames = self->nFrames + 1;
 switchD_0002be3c_caseD_1c:
   return;
