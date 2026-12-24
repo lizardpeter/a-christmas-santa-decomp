@@ -6,7 +6,7 @@ on a computer, WebGPU or WebGL 2 in a browser. What changed from the original is
 It needs the original game's `.ipa` file (version 1.1.1) for pictures and sounds. None of that is in this repository.
 
 - **Computer:** put the `.ipa` next to the program, or drop it onto the window. The save stays next to the program too.
-- **Browser:** choose the file on the page. The browser keeps it, and nothing is uploaded.
+- **Browser:** open <https://lizardpeter.github.io/a-christmas-santa-decomp/> and choose the file. The browser keeps it, and nothing is uploaded.
 
 ## Controls
 
@@ -30,7 +30,7 @@ cargo build --release --target x86_64-pc-windows-msvc      # Windows; on Linux u
 cargo test                                                 # some tests need the .ipa, see tests/original.rs
 ```
 
-Linux needs the development packages of ALSA and udev. CI keeps the Windows and browser builds of every run as artifacts.
+Linux needs the development packages of ALSA and udev. CI publishes the browser version from main to GitHub Pages, and keeps the Windows and browser builds of every run as artifacts.
 
 ## Source
 
